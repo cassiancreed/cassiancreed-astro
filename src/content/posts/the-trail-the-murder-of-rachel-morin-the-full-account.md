@@ -2,16 +2,34 @@
 title: "The Trail: The Murder of Rachel Morin — the full account"
 description: "A mother of five walked a trail and never came home. Her killer left no name in any database — until genetic genealogy built his family tree from a stranger's DNA."
 pubDate: 2026-05-29
+updatedDate: 2026-11-29
 tag: "Case Files"
 featured: false
 victim: "Rachel Morin, 37"
 incidentDate: "August 2023"
 location: "Bel Air, Harford County, Maryland"
 jurisdiction: "Maryland state court"
-status: "Victor Martinez-Hernandez convicted (2025), life without parole; appeal pending"
+status: "Victor Martinez-Hernandez convicted (2025), life without parole; said at sentencing he would appeal"
 ---
 
 On a summer evening in August 2023, Rachel Morin — thirty-seven years old, a mother of five — left her home to walk a familiar trail in Harford County, Maryland, the kind of evening errand millions of people perform without a second thought. She did not come home. What began as a search would become one of the most consequential forensic investigations of the decade — and the man who killed her had left no name in any database on earth.
+
+<style>
+.status-box{border:1px solid var(--rule,#e4e0d9);border-left:4px solid var(--accent,#b91c1c);background:var(--card,#faf9f7);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:6px;font-size:.95rem}
+.status-box .status-box__k{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;margin:0 0 .5rem}
+.status-box ul{margin:.25rem 0 0;padding-left:1.1rem}
+.status-box li{margin:.2rem 0}
+</style>
+<aside class="status-box" id="where-it-stands" aria-label="Where it stands now">
+  <p class="status-box__k">Where it stands now — last checked November 29, 2026</p>
+  <p>Rachel Morin's killer, Victor Martinez-Hernandez, is serving life in prison without parole. He said at sentencing that he would appeal. No appeal ruling has been reported.</p>
+  <ul>
+    <li><strong>August 2023:</strong> Rachel Morin, 37, a mother of five, walks a trail in Bel Air, Maryland, and does not come home.</li>
+    <li><strong>April 14, 2025:</strong> A Harford County jury finds Victor Martinez-Hernandez guilty of first-degree murder, first-degree rape, kidnapping and a sex offense.</li>
+    <li><strong>August 11, 2025:</strong> Judge Yolanda Curtin sentences him to life without parole for the murder, plus a second life term and 40 years.</li>
+    <li><strong>Next:</strong> He told the judge he wants to appeal. No appeal filing or ruling had been reported as of November 29, 2026.</li>
+  </ul>
+</aside>
 
 ## A perfect profile, attached to no one
 
@@ -33,3 +51,8 @@ On April 14, 2025, a Maryland jury found Victor Martinez-Hernandez guilty on all
 <p class="solve__k">The Solve · law enforcement vs A.I. AL</p>
 <h3>Could AI have found Rachel's killer faster?</h3>
 <div class="solve__disc"><strong>Law enforcement solved this case with traditional investigative work. They 
+
+## Read next
+
+- [Rachel Morin: the Ma and Pa Trail murder, a complete case timeline](/post/rachel-morin-case-timeline/)
+- [Whose consent travels across borders: genetic genealogy and privacy](/post/whose-consent-travels-across-borders/)

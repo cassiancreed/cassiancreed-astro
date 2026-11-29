@@ -1,6 +1,7 @@
 ---
 title: "The Nestor Hernandez Melgar Case: What Happened to Lindsay Geary"
-description: "Lindsay Geary, 36, was found dead in her Everett apartment in 2024. Nestor Hernandez Melgar was convicted of aggravated first-degree murder and, on July 22, 2026, sentenced to life without the possibility of parole."
+seoTitle: "Lindsay Geary Case: Hernandez Melgar Sentenced to Life"
+description: "Lindsay Geary was killed in her Everett, Washington, home in November 2024. Nestor Hernandez Melgar was convicted, and on July 22, 2026, he was sentenced to life in prison."
 pubDate: 2026-07-15
 tag: Case Files
 featured: false
