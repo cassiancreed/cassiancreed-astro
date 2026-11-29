@@ -45,12 +45,7 @@ What followed was the unglamorous work of a historian: building family trees fro
 
 ## The verdict
 
-On April 14, 2025, a Maryland jury found Victor Martinez-Hernandez guilty on all counts — first-degree murder, first-degree rape, kidnapping, and a related sex offense. The verdict was unqualified. He was sentenced to life in prison without the possibility of parole. He has indicated an intention to appeal; as of this writing that appeal is unresolved, and the conviction stands. We note the pending appeal not because it casts doubt on the verdict, but because honesty requires acknowledging that the process is not entirely concluded.
-
-<section class="solve" aria-label="The Solve: law enforcement versus A.I. AL">
-<p class="solve__k">The Solve · law enforcement vs A.I. AL</p>
-<h3>Could AI have found Rachel's killer faster?</h3>
-<div class="solve__disc"><strong>Law enforcement solved this case with traditional investigative work. They 
+On April 14, 2025, a Maryland jury found Victor Martinez-Hernandez guilty on all counts — first-degree murder, first-degree rape, kidnapping, and a related sex offense. The verdict was unqualified. He was sentenced to life in prison without the possibility of parole. He said at sentencing that he would appeal. As of November 29, 2026, we found no appeal ruling, and the conviction stands.
 
 ## Read next
 
