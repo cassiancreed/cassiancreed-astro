@@ -1,6 +1,7 @@
 ---
 title: "The Killing of Rachel Nickell: How an Innocent Man Was Targeted, and DNA Found the Real Killer"
-description: "Rachel Nickell was killed on Wimbledon Common in 1992. Police wrongly pursued an innocent man, Colin Stagg; years later DNA identified the real killer, Robert Napper. A case about not creating a second victim."
+seoTitle: "Rachel Nickell Case: DNA Caught Napper, Cleared Colin Stagg"
+description: "Rachel Nickell, 23, was killed on Wimbledon Common in 1992. Police wrongly pursued Colin Stagg. Years later, DNA identified Robert Napper, who admitted her manslaughter in 2008."
 pubDate: 2026-06-03
 updatedDate: 2026-11-25
 tag: "Case Files"

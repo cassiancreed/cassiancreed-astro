@@ -2,12 +2,33 @@
 title: "Whose consent travels across borders"
 description: "Forensic genetic genealogy can restore a name from a cousin’s DNA. Understand the cross-border consent question — and why a match is a lead, not proof."
 pubDate: 2026-07-19
+updatedDate: 2026-11-29
 tag: "Explainers"
 featured: false
 capture: "dna"
 ---
 
 A DNA sample does not need a passport.
+
+<style>
+.status-box{border:1px solid var(--rule,#e4e0d9);border-left:4px solid var(--accent,#b91c1c);background:var(--card,#faf9f7);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:6px;font-size:.95rem}
+.status-box .status-box__k{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;margin:0 0 .5rem}
+.status-box ul{margin:.25rem 0 0;padding-left:1.1rem}
+.status-box li{margin:.2rem 0}
+</style>
+<aside class="status-box" id="where-it-stands" aria-label="Where it stands now">
+  <p class="status-box__k">Where it stands now — last checked November 29, 2026</p>
+  <p>There is still no single U.S. federal law on forensic genetic genealogy (FGG). A July 2025 Congressional Research Service report said so, and called the Justice Department's policy interim. We found no change since. A few states have their own laws.</p>
+  <ul>
+    <li><strong>April 27, 2016:</strong> The EU adopts the GDPR (its general data-protection law) and the Law Enforcement Directive (its rules for police data).</li>
+    <li><strong>May 2018:</strong> The GDPR applies from May 25. Countries had until May 6 to write the Law Enforcement Directive into their own law.</li>
+    <li><strong>November 1, 2019:</strong> The U.S. Justice Department's interim FGG policy takes effect. It limits federal use to serious violent crimes and unidentified remains.</li>
+    <li><strong>June 2021:</strong> INTERPOL launches I-Familia, a global family-DNA database for identifying missing people.</li>
+    <li><strong>2021:</strong> Maryland and Montana pass the first state laws limiting police use of genetic genealogy. Maryland's takes effect October 1, 2021.</li>
+    <li><strong>May 3, 2023:</strong> Utah's law setting rules for police genealogy searches takes effect.</li>
+    <li><strong>June 2026:</strong> The U.S. Senate passes the Carla Walker Act, which funds FGG work but does not set rules for it. No House vote has been reported.</li>
+  </ul>
+</aside>
 
 It can be recovered in one country, converted into a genetic profile, and compared with relatives whose family-history testing happened somewhere else. A match may point toward a person who never bought a kit, never uploaded a file, and never clicked "I agree."
 
@@ -84,3 +105,8 @@ The strongest way to protect them is not to dismiss consent concerns, but to mee
 ---
 
 **Sources:** [U.S. Department of Justice, Interim Policy on Forensic Genetic Genealogical DNA Analysis and Searching (2019)](https://www.justice.gov/olp/forensic-science) · [EU Directive 2016/680 (Law Enforcement Directive)](https://eur-lex.europa.eu/eli/dir/2016/680/oj) and [Regulation 2016/679 (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj) · [INTERPOL I-Familia](https://www.interpol.int/en/How-we-work/Forensics/I-Familia).
+
+## Read next
+
+- [How a family tree catches killers](/post/how-a-family-tree-catches-killers/)
+- [The Trail: the murder of Rachel Morin, the full account](/post/the-trail-the-murder-of-rachel-morin-the-full-account/)

@@ -3,6 +3,7 @@ title: "The Taylor Parker Case: The Murder of Reagan Simmons-Hancock and Where I
 seoTitle: "Taylor Parker: Death Sentence, Appeals & Where She Is Now"
 description: "Taylor Parker's outcome and sentence, and where she is now: her capital-murder conviction and death sentence, the May 2026 Supreme Court denial, and the pending Texas habeas review. Updated July 2026."
 pubDate: 2026-06-03
+updatedDate: 2026-11-29
 tag: "Case Files"
 featured: true
 victim: "Reagan Simmons-Hancock and her unborn daughter"
@@ -16,6 +17,25 @@ status: "Convicted of capital murder and sentenced to death (Nov. 9, 2022); sent
 *Updated July 2026 — reflects the U.S. Supreme Court's May 18, 2026 denial of review and the pending Texas state-habeas proceeding.*
 
 Netflix's documentary **_Maternal Instinct_** arrives June 12, 2026, and it will bring a wave of new attention to one of the most disturbing Texas cases of the decade. Before that happens, this case file does what the headlines rarely do: it puts the victims first, sticks to the record, and lays out exactly where the case stands today.
+
+<style>
+.status-box{border:1px solid var(--rule,#e4e0d9);border-left:4px solid var(--accent,#b91c1c);background:var(--card,#faf9f7);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:6px;font-size:.95rem}
+.status-box .status-box__k{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;margin:0 0 .5rem}
+.status-box ul{margin:.25rem 0 0;padding-left:1.1rem}
+.status-box li{margin:.2rem 0}
+</style>
+<aside class="status-box" id="where-it-stands" aria-label="Where it stands now">
+  <p class="status-box__k">Where it stands now — last checked November 29, 2026</p>
+  <p>Taylor Parker is on Texas death row for the murder of Reagan Simmons-Hancock and her unborn daughter. Her direct appeals are over. No execution date has been set.</p>
+  <ul>
+    <li><strong>October 9, 2020:</strong> Reagan Simmons-Hancock and her unborn daughter are killed in New Boston, Texas.</li>
+    <li><strong>October 3, 2022:</strong> A Bowie County jury finds Taylor Parker guilty of capital murder.</li>
+    <li><strong>November 9, 2022:</strong> She is sentenced to death.</li>
+    <li><strong>November 6, 2025:</strong> The Texas Court of Criminal Appeals upholds the conviction and the death sentence.</li>
+    <li><strong>May 18, 2026:</strong> The U.S. Supreme Court declines to hear her appeal (No. 25-7025).</li>
+    <li><strong>Next:</strong> A separate state habeas case (a later challenge to the conviction) was listed as pending in her March 2026 Supreme Court filing. No execution date as of November 29, 2026.</li>
+  </ul>
+</aside>
 
 Cassian Creed compiled this Neural Edge Publishing case file from court rulings and contemporaneous reporting, keeping Reagan Simmons-Hancock and her baby daughter at the center of the account rather than using renewed documentary attention as a reason to repeat graphic detail. Where the case posture changes, the court record—not the documentary's release cycle—controls the update.
 
@@ -128,3 +148,8 @@ It is easy, with a case this shocking, to remember the name of the person who di
 <p style="margin:0 0 1rem;color:var(--ink-2,#b8b1a8);font-size:.95rem">Victim-first true crime, sourced from the record. No spam, unsubscribe anytime.</p>
 <iframe class="capture__embed" src="https://subscribe-forms.beehiiv.com/v3/forms/4d0df7d0-f274-4901-a457-091f80cecef0?utm_source=website&amp;utm_medium=post_cta&amp;utm_campaign=lm_case_how-to-read-a-case" title="Get the free guide" loading="lazy" scrolling="no" frameborder="0" style="display:block;width:100%;max-width:460px;height:220px;border:0;margin:0;background:transparent;color-scheme:light"></iframe>
 </div>
+
+## Read next
+
+- [What the evidence in Maternal Instinct actually shows](/post/maternal-instinct-netflix-forensic-evidence-taylor-parker/)
+- [The 1979 SoHo disappearance: the Supreme Court reinstates a conviction](/post/soho-1979-disappearance-supreme-court-2026-conviction-reinstated/)

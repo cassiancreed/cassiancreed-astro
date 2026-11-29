@@ -2,7 +2,8 @@
 title: "The 1979 SoHo Disappearance — SCOTUS Reinstates Pedro Hernandez Conviction"
 description: "The milk carton kid who vanished in SoHo in 1979. The decades-long search. The confession of Pedro Hernandez. And the 6-3 Supreme Court ruling on June 22, 2026 that reinstated his conviction under AEDPA."
 pubDate: 2026-06-23
-tag: Verdict
+updatedDate: 2026-11-29
+tag: Case Files
 featured: false
 victim: A 6-year-old boy
 incidentDate: May 25, 1979
@@ -12,6 +13,25 @@ status: Conviction reinstated 6-3, June 22, 2026 (McCarthy v. Hernandez)
 ---
 
 ## The 1979 SoHo Disappearance: What Happened, Who Killed the Boy, and Why the Supreme Court Reinstated the Conviction in 2026
+
+<style>
+.status-box{border:1px solid var(--rule,#e4e0d9);border-left:4px solid var(--accent,#b91c1c);background:var(--card,#faf9f7);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:6px;font-size:.95rem}
+.status-box .status-box__k{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;margin:0 0 .5rem}
+.status-box ul{margin:.25rem 0 0;padding-left:1.1rem}
+.status-box li{margin:.2rem 0}
+</style>
+<aside class="status-box" id="where-it-stands" aria-label="Where it stands now">
+  <p class="status-box__k">Where it stands now — last checked November 29, 2026</p>
+  <p>A 6-year-old boy vanished in SoHo in 1979. Pedro Hernandez's murder conviction stands after the U.S. Supreme Court reinstated it. No court date is set.</p>
+  <ul>
+    <li><strong>May 25, 1979:</strong> A 6-year-old boy disappears in SoHo, Manhattan.</li>
+    <li><strong>2017:</strong> A Manhattan jury convicts Pedro Hernandez of murder at his second trial.</li>
+    <li><strong>July 21, 2025:</strong> A federal appeals court, the Second Circuit, orders a new trial or his release.</li>
+    <li><strong>June 22, 2026:</strong> The U.S. Supreme Court reverses that ruling in an unsigned decision, which reinstates his conviction. Three justices would not have taken the case.</li>
+    <li><strong>July 24, 2026:</strong> The Supreme Court's judgment issues, sending the case back to the Second Circuit.</li>
+    <li><strong>Next:</strong> No court date had been set as of November 29, 2026.</li>
+  </ul>
+</aside>
 
 On the morning of May 25, 1979, a six-year-old boy left his family's apartment in SoHo, Manhattan, and walked toward his school bus stop alone for the very first time. It was a two-block journey. He never arrived. For forty-seven years, the question of what happened to him haunted a city, reshaped how America protects its children, and wound through three trials and the highest court in the land.
 
@@ -63,3 +83,8 @@ What happened to this boy changed American childhood. Who killed him was answere
 
 > **Get the next case file the day it ships**  
 > [Get *How to Read a Case Like the Court Does*, our field guide to reading a case the way a court does →](https://cassiancreed.beehiiv.com/subscribe?utm_source=website&utm_medium=av_embed&utm_campaign=lm_case_how-to-read-a-case)
+
+## Read next
+
+- [Why do innocent people confess to crimes they didn't commit?](/post/why-do-innocent-people-confess-to-crimes-they-didn-t-commit/)
+- [The Taylor Parker case: death sentence, appeals and where it stands](/post/the-taylor-parker-case-the-murder-of-reagan-simmons-hancock-and-where-it-stands-now/)

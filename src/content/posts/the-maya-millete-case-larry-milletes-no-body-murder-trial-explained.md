@@ -3,6 +3,7 @@ title: "The Maya Millete Case: Larry Millete's 'No-Body' Murder Trial, Explained
 seoTitle: "Larry Millete Guilty Verdict: Maya Millete Case Update"
 description: "A jury found Larry Millete guilty of first-degree murder. Read the verified verdict, what happens next, and why the search for Maya Millete continues."
 pubDate: 2026-06-02
+updatedDate: 2026-11-29
 tag: "Case Files"
 featured: false
 victim: "Maya 'May' Millete, 39"
@@ -13,6 +14,23 @@ status: "Larry Millete convicted of first-degree murder July 9, 2026. KOGO repor
 ---
 
 Maya "May" Millete, a 39-year-old mother of three, vanished from her Chula Vista, California home on January 7, 2021. Her husband, Larry Millete, was arrested nine months later and charged with her murder — even though her body has never been found. A jury convicted Larry Millete of first-degree murder on July 9, 2026. Sentencing and potential post-trial review remain open; individual allegations and testimony described below should not be treated as separate court findings.
+
+<style>
+.status-box{border:1px solid var(--rule,#e4e0d9);border-left:4px solid var(--accent,#b91c1c);background:var(--card,#faf9f7);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:6px;font-size:.95rem}
+.status-box .status-box__k{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;margin:0 0 .5rem}
+.status-box ul{margin:.25rem 0 0;padding-left:1.1rem}
+.status-box li{margin:.2rem 0}
+</style>
+<aside class="status-box" id="where-it-stands" aria-label="Where it stands now">
+  <p class="status-box__k">Where it stands now — last checked November 29, 2026</p>
+  <p>Maya Millete has never been found. Her husband, Larry Millete, is serving 27 years to life for her murder. No appeal has been reported.</p>
+  <ul>
+    <li><strong>January 7, 2021:</strong> Maya Millete, 39, is last seen at her home in Chula Vista, California.</li>
+    <li><strong>July 9, 2026:</strong> A San Diego County jury finds Larry Millete guilty of first-degree murder.</li>
+    <li><strong>November 2, 2026:</strong> Judge Enrique Camarena denies his motion for a new trial. He sentences him to 25 years to life for the murder plus 2 years on a separate weapon count: 27 years to life in all.</li>
+    <li><strong>Next:</strong> The time to appeal is open. No appeal had been reported as of November 29, 2026.</li>
+  </ul>
+</aside>
 
 ## Who Maya Millete Was
 
@@ -117,3 +135,8 @@ Maya Millete was a mother of three who disappeared on an ordinary January evenin
 - [No signs of struggle found during initial police search of Millete home — CBS 8](https://www.cbs8.com/article/news/investigations/millete/larry-millete-murder-trial-day-5-chula-vista/509-c2fa6ef7-cc8e-49b7-8bbd-b3a866c8a9ea)
 - [Millete trial day 6: Spells, internet searches and attempts to hire a hitman — Fox 5 San Diego](https://fox5sandiego.com/news/local-news/larry-millete-trial-day-6-hitman-spells/)
 - [Murder trial begins for Larry Millete in death of Radford grad Maya Millete — Hawaii News Now](https://www.hawaiinewsnow.com/2026/05/19/murder-trial-begins-larry-millete-death-radford-grad-maya-millete/)
+
+## Read next
+
+- [Can someone be convicted of murder without a body?](/post/can-you-be-convicted-of-murder-without-a-body/)
+- [The Michelle Parker case: a murder charge when she has never been found](/post/michelle-parker-case-dale-smith-charged-no-body/)

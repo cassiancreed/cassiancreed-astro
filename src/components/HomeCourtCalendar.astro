@@ -180,6 +180,7 @@ const visibleDayEntries = (entries) => {
       <div>
         <p class="evidence evidence--accent">Updated {lastUpdated}</p>
         <CalendarHeading id="home-calendar-title">Court Calendar</CalendarHeading>
+        {fullPage && <p class="home-calendar__topline">See which cases have a hearing today, the upcoming trials, and when each defendant goes to trial. Every entry lists its sources and when we last checked it.</p>}
         {!fullPage && <p>Verified hearings, trials, and rulings worth following. Dates can change; each entry connects back to the public record and our related coverage.</p>}
       </div>
       {!fullPage && <a class="home-calendar__full-link" href="/court-calendar/">View the full calendar &rarr;</a>}

@@ -8,7 +8,7 @@ victim: "Rachel Morin, 37"
 incidentDate: "August 2023"
 location: "Bel Air, Harford County, Maryland"
 jurisdiction: "Maryland state court"
-status: "Victor Martinez-Hernandez convicted (April 2025), life without parole; appeal pending"
+status: "Victor Martinez-Hernandez convicted (April 2025), life without parole; said at sentencing he would appeal"
 listen:
   spotifyEpisode: "37J4OqhMHX4tVzjzjTFnuE"
   title: "The DNA Trail to Rachel Morin's Killer"
