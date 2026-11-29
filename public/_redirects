@@ -2,6 +2,22 @@
 /newsletter    https://cassiancreed.beehiiv.com/subscribe?utm_source=website&utm_medium=newsletter_redirect   302
 /newsletter/   https://cassiancreed.beehiiv.com/subscribe?utm_source=website&utm_medium=newsletter_redirect   302
 
+# 404 check fixes (Nov 29, 2026): old Wix addresses that still get visits
+/blog-feed.xml                          /rss.xml        301
+/privacy-policy                         /privacy/       301
+/privacy-policy/                        /privacy/       301
+/sitemap_index.xml                      /sitemap.xml    301
+/news-sitemap.xml                       /sitemap.xml    301
+/it_it-blog-categories-sitemap.xml      /sitemap.xml    301
+/shop                                   /books/         301
+/:lang/shop                             /books/         301
+/product-page/are-you-with-me-the-kouri-richins-story         /post/new-release-are-you-with-me-the-kouri-richins-story/   301
+/:lang/product-page/are-you-with-me-the-kouri-richins-story   /post/new-release-are-you-with-me-the-kouri-richins-story/   301
+# Crawlers asked for /<page>/null (the cause is fixed in Base.astro). Send any
+# saved copies of those addresses back to the page they came from.
+/:a/null                                /:a/            301
+/:a/:b/null                             /:a/:b/         301
+
 # Meta posts -> dedicated pages
 /post/start-here-a-reader-s-guide-to-cassian-creed   /start-here/   301
 /post/our-standard-how-we-tell-these-stories         /about/        301

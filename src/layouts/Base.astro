@@ -280,7 +280,9 @@ function navActive(href){
         var v = safeCampaignToken(q.get(k)); if (v) { inbound[k] = v; has = true; }
       });
       var KEY = 'nep_origin', stored = null;
-      try { stored = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch(e){}
+      // No quoted 'null' text here: crawlers that scan inline scripts for paths
+      // read it as a link and requested /<page>/null (404 check, Nov 29, 2026).
+      try { var rawOrigin = sessionStorage.getItem(KEY); stored = rawOrigin ? JSON.parse(rawOrigin) : null; } catch(e){}
       // Session storage is an input too: older or malformed values must not
       // bypass the same campaign-token checks applied to inbound URLs.
       if (stored && typeof stored === 'object' && !Array.isArray(stored)) {
