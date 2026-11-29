@@ -1,7 +1,7 @@
 ---
 title: "This Week in Court: November 30–December 4, 2026"
 seoTitle: "This Week in Court: Nov. 30–Dec. 4, 2026 Hearings"
-description: "Court dates Nov. 30–Dec. 4, 2026: Mario Fernandez Saldana's separate Florida charges, Brianna Moore, a Mangione sentencing filing, and the Dec. 7 Madison Brooks trial."
+description: "Court dates Nov. 30–Dec. 4, 2026: Fernandez Saldana's separate Florida charges, Brianna Moore, a Mangione sentencing filing and the Dec. 7 Madison Brooks trial."
 pubDate: 2026-11-27
 tag: "Case Files"
 featured: false
