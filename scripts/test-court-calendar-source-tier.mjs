@@ -205,8 +205,11 @@ test('recorded calendar rows keep the derived tiers and do not invent labels', (
   assert.deepEqual(ids('unclassified'), [...UNCLASSIFIED_IDS].sort());
   assert.deepEqual(ids('news-double'), [...NEWS_DOUBLE_IDS].sort());
   assert.equal(ids('social-only').length, 0);
-  const moser = domestic.entries.find((row) => row.id === 'moser-heintz-arraignment');
-  assert.equal(moser.dateISO, '2027-01-21');
+  // Owner order, Nov 29, 2026: Nov 30 canceled; the next date stays off the
+  // public calendar until a second source confirms it.
+  assert.equal(domestic.entries.find((row) => row.id === 'moser-heintz-arraignment'), undefined);
+  const moser = domestic.unconfirmed.find((row) => row.id === 'moser-heintz-arraignment');
+  assert.equal(moser.dateISO, null);
   assert.equal(moser.sourceTier, 'official-single');
   for (const row of rows) {
     if (row.sourceTier === 'official-single') assert.equal(row.sourceTierLabel, OFFICIAL_SINGLE_LABEL);
