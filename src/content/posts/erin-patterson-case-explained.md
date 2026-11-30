@@ -1,7 +1,7 @@
 ---
 title: "The Erin Patterson Case: Appeal Dismissed, Sentence Raised to Life Without Parole"
 seoTitle: "Erin Patterson: High Court Application and Appeal Status"
-description: "Don Patterson, Gail Patterson and Heather Wilkinson died after a family lunch in Victoria. Erin Patterson's convictions stand. Her lawyers reportedly asked Australia's High Court for permission to appeal."
+description: "Don Patterson, Gail Patterson and Heather Wilkinson died after a 2023 family lunch. Erin Patterson's convictions stand. A High Court appeal bid is reported."
 pubDate: 2026-10-19
 updatedDate: 2026-11-27
 tag: "Explainers"
