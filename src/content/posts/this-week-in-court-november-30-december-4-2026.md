@@ -1,14 +1,14 @@
 ---
 title: "This Week in Court: November 30–December 4, 2026"
 seoTitle: "This Week in Court: Nov. 30–Dec. 4, 2026 Hearings"
-description: "Court dates Nov. 30–Dec. 4, 2026: Fernandez Saldana's separate Florida charges, Brianna Moore, a Mangione sentencing filing and the Dec. 7 Madison Brooks trial."
+description: "Court dates Nov. 30–Dec. 4, 2026: Fernandez Saldana's separate Florida charges, Brianna Moore and a Mangione sentencing filing."
 pubDate: 2026-11-27
 tag: "Case Files"
 featured: false
 capture: "jury"
 ---
 
-**Status as of November 26, 2026; updated November 28 for the Karoline Heintz case:** This is a light week. Three cases have dates from Monday to Friday, including one filing deadline. A separate trial is reported for the Monday after. Most of these dates come from news reports, not from a court notice we could read. We say so in each section. Where we could not re-check a date today, we name the day we last checked it.
+**Status as of November 26, 2026; updated November 28 for the Karoline Heintz case:** This is a light week. Three cases have dates from Monday to Friday, including one filing deadline. Most of these dates come from news reports, not from a court notice we could read. We say so in each section. Where we could not re-check a date today, we name the day we last checked it.
 
 *Some of these cases involve the death of an infant, sexual assault charges, and a child-molestation charge. We do not give graphic details. Times are local court time. Courts can change dates at any time, so check the Court Calendar before you plan around one.*
 
@@ -59,16 +59,6 @@ Full details: https://cassiancreed.com/court-calendar/
 The court canceled the November 30 status conferences. Both are now scheduled for January 21, 2027, at 1 p.m. Eastern in Courtroom 7, according to the two Washington County court dockets. Both defendants pleaded not guilty and are presumed innocent.
 
 Court records: [docket ending 1628](https://ujsportal.pacourts.us/Report/CpDocketSheet?docketNumber=CP-63-CR-0001628-2026&dnh=Znm3b2fS5FqWBzTcxwTRpg%3D%3D) and [docket ending 1627](https://ujsportal.pacourts.us/Report/CpDocketSheet?docketNumber=CP-63-CR-0001627-2026&dnh=dQHeXtGFgXW6cXb%2BTp3XIw%3D%3D). See the [Court Calendar](https://cassiancreed.com/court-calendar/) for the current setting.
-
----
-
-### Looking ahead: Monday, Dec. 7 — Desmond Carter trial (Baton Rouge, Louisiana)
-
-**Time:** Not published. The time has not been publicly verified.
-
-Desmond Carter is charged with first-degree rape and third-degree rape in the case involving Madison Brooks. He is presumed innocent. On Nov. 23, WAFB and The Advocate reported, a judge denied a defense motion to dismiss the charges and kept the Dec. 7 jury trial date. WBRZ reports the district attorney plans to ask an appeals court to review sealed records, which could move the date. We last checked this on Nov. 24.
-
-**What to watch:** Whether the appeals request is filed this week, and whether Dec. 7 holds.
 
 Full details: https://cassiancreed.com/court-calendar/
 
