@@ -34,7 +34,7 @@ const toScheduled = (entry) => ({
   court: entry.court,
   docket: entry.docket,
   verified: entry.verified,
-  ongoing: false,
+  ongoing: entry.ongoing === true,
   groups: ['next'],
   status: entry.status,
   detail: entry.detail,

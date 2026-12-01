@@ -7,7 +7,10 @@ const COLUMNS = [
   'internal_link_text', 'faq_question',
 ];
 
-const VALID_SECTIONS = new Set(['meta', 'listed', 'monitoring', 'concluded']);
+const VALID_SECTIONS = new Set(['meta', 'listed', 'ongoing', 'monitoring', 'concluded']);
+// "ongoing" is a listed row whose proceeding is running now (a trial in session).
+// It passes every listed-row check and stays on the calendar after its date passes.
+const LISTED_SECTIONS = new Set(['listed', 'ongoing']);
 const VALID_TIME_STATUSES = new Set(['confirmed', 'tentative', 'reported only', 'not publicly verified']);
 const DATE_METADATA = new Set(['last_updated']);
 const TEXT_METADATA = new Set(['page_title', 'page_description']);
@@ -82,7 +85,7 @@ export function parseInternationalWatch(tsv) {
     // A row only reaches the "listed" section when a date exists AND a named
     // court or tribunal owns it. Media-reported dates belong in monitoring,
     // described in next_note, never rendered as a listed sitting.
-    if (row.section === 'listed') {
+    if (LISTED_SECTIONS.has(row.section)) {
       requireFields(row, ['date_iso', 'date_text', 'court'], line);
       if (!DATE_RE.test(row.date_iso)) fail(line, 'date_iso must be YYYY-MM-DD');
       if (Number.isNaN(Date.parse(`${row.date_iso}T00:00:00Z`))) fail(line, 'date_iso is not a real date');
@@ -125,10 +128,11 @@ export function parseInternationalWatch(tsv) {
     sourceTier: r.sourceTier, sourceTierLabel: r.sourceTierLabel,
     link: r.internal_link || null, linkText: r.internal_link_text || null,
     faqQuestion: r.faq_question || null,
+    ongoing: r.section === 'ongoing',
   });
 
   const bySection = (section) => parsed.filter((r) => r.section === section).map(shape);
-  const listed = bySection('listed').sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+  const listed = parsed.filter((r) => LISTED_SECTIONS.has(r.section)).map(shape).sort((a, b) => a.dateISO.localeCompare(b.dateISO));
 
   return {
     metadata,

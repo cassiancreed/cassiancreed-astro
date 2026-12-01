@@ -1,7 +1,7 @@
 {
   "updated": "2026-11-25",
   "updatedText": "Wednesday, Nov. 25, 2026",
-  "method": "Grouped by where each case is in its news cycle, not by guilt. Dates and statuses were re-checked Nov. 18 to 20, and all ten entries again on Nov. 25 against court coverage and our sourced court calendar. The outlets that reported each update are named in its card; where a date comes from fewer than three independent sources it is marked reported.",
+  "method": "Grouped by where each case is in its news cycle, not by guilt. Dates and statuses were re-checked Nov. 18 to 20, and all ten entries again on Nov. 25 against court coverage and our sourced court calendar. The outlets that reported each update are named in its card; where a date comes from fewer than three independent sources it is marked reported. The Rodrigo Duterte card was added Nov. 30 from the ICC, Human Rights Watch and GMA News.",
   "phases": [
     {
       "key": "buildup",
@@ -29,6 +29,17 @@
       "courtId": "murdaugh-retrial",
       "trendKey": "murdaugh",
       "certainty": "confirmed"
+    },
+    {
+      "phase": "spike",
+      "title": "The Rodrigo Duterte ICC case",
+      "status": "TRIAL OPENED NOV. 30 · PLEADED NOT GUILTY · FIRST WITNESSES EXPECTED BEFORE DEC. 18 RECESS",
+      "why": "Former Philippine President Rodrigo Duterte went on trial Nov. 30 at the International Criminal Court in The Hague. He is accused of three counts of crimes against humanity, murder and attempted murder, tied to the “war on drugs” in Davao City and across the Philippines from 2011 to 2019. He pleaded not guilty to all charges, the ICC and GMA News reported. Lawyers for more than 500 victims take part. The prosecution expects to call about 100 witnesses. He is presumed innocent until proven guilty.",
+      "courtId": "duterte-trial-opening",
+      "certainty": "confirmed",
+      "checked": "2026-11-30",
+      "sourceUrl": "https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court",
+      "sourceLabel": "ICC press release"
     },
     {
       "phase": "spike",
