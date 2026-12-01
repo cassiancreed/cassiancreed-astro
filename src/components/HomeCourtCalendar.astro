@@ -44,14 +44,14 @@ const buildDate = `${localDateParts.year}-${localDateParts.month}-${localDatePar
 const worldwideListed = international.listed.map((entry) => ({
   ...entry,
   proceeding: entry.matter,
-  ongoing: false,
+  ongoing: entry.ongoing === true,
   groups: ['next'],
   link: null,
   linkText: null,
 }));
 const visibleEntries = rankCalendarEntries([
   ...calendar.entries.filter((entry) => entry.ongoing || entry.dateISO >= buildDate),
-  ...worldwideListed.filter((entry) => entry.dateISO >= buildDate),
+  ...worldwideListed.filter((entry) => entry.ongoing || entry.dateISO >= buildDate),
 ]);
 const ongoingEntries = [...visibleEntries]
   .filter((entry) => entry.ongoing)
