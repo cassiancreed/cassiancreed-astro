@@ -67,13 +67,13 @@ In the Duterte case, the charges are murder and attempted murder as crimes again
 
 **7. A Trial Chamber is set up.** The ICC Presidency gives the case to a Trial Chamber. It set up Trial Chamber III on April 24, 2026. On May 27, 2026, the Chamber set the trial date. On Oct. 8, 2026, it decided Duterte is fit to stand trial. [[1]](#src-1)
 
-**8. Trial.** The trial opens with the charges read out loud. The accused enters a plea. The Prosecution gives its opening statement and calls its witnesses. Lawyers for the victims take part. The Defence can then present its case and call witnesses. On Nov. 30, 2026, the charges were read. The judges were satisfied Duterte understood them. He pleaded not guilty to all charges. The Prosecution began its opening statement. [[1]](#src-1)[[4]](#src-4)
+**8. Trial.** The trial opens with the charges read out loud. The accused enters a plea. The Prosecution gives its opening statement and calls its witnesses. Lawyers for the victims take part. The Defense can then present its case and call witnesses. On Nov. 30, 2026, the charges were read. The judges were satisfied Duterte understood them. He pleaded not guilty to all charges. The Prosecution began its opening statement. [[1]](#src-1)[[4]](#src-4)
 
 **9. Verdict.** The Trial judges decide if the Prosecution proved the charges. The ICC says a Trial Chamber will convict someone "only if it is satisfied that the charges have been proven beyond reasonable doubt." The Prosecutor must prove the case. [[1]](#src-1)[[2]](#src-2)
 
 **10. Sentence and reparations.** Only if a person is found guilty, the Trial judges set the sentence and announce it in public. They can also order reparations to victims, such as restitution, compensation and rehabilitation. [[3]](#src-3)
 
-**11. Appeal.** The Prosecution or the Defence can appeal. Five Appeals judges hear it. They can confirm, reverse or change the decision or the sentence. They can also order a new trial before different judges. [[2]](#src-2)[[3]](#src-3)
+**11. Appeal.** The Prosecution or the Defense can appeal. Five Appeals judges hear it. They can confirm, reverse or change the decision or the sentence. They can also order a new trial before different judges. [[2]](#src-2)[[3]](#src-3)
 
 ## What is Duterte charged with?
 
@@ -100,7 +100,7 @@ The Duterte trial is run by Trial Chamber III: Presiding Judge Joanna Korner, Ju
 ## Who else is in the courtroom?
 
 - **The Prosecution,** led by Deputy Prosecutor Nazhat Shameem Khan and Senior Trial Lawyer Julian Nicholls.
-- **The Defence,** led by Lead Counsel Peter Haynes KC and Associate Counsel Kate Gibson.
+- **The Defense,** led by Lead Counsel Peter Haynes KC and Associate Counsel Kate Gibson.
 - **Lawyers for the victims:** Joel Butuyan, Gilbert Andres and Paolina Massidda. The ICC says they represent more than 500 victims.
 
 [[1]](#src-1)
@@ -113,7 +113,7 @@ No one has set an end date. Here is what the ICC says about this trial: [[1]](#s
 
 - The Prosecutor expects to call about 100 witnesses.
 - The first 5 Prosecution witnesses are expected before the court's winter break starts on Dec. 18, 2026.
-- After the Prosecution's case, the victims' lawyers may make observations. Then the Defence can present its case and call witnesses.
+- After the Prosecution's case, the victims' lawyers may make observations. Then the Defense can present its case and call witnesses.
 - The schedule may change. The judges will announce any changes.
 - At the end, the judges will give their judgment "within a reasonable period of time."
 
@@ -133,7 +133,7 @@ Yes. The ICC posted video of the first session on its YouTube channel, in Englis
 
 ## What happens next?
 
-In the coming days, the judges will hear opening statements from the victims' lawyers. The Defence will not give a formal opening statement now, but it will give a short outline of its case. Then the first Prosecution witness is set to testify. [[1]](#src-1)
+In the coming days, the judges will hear opening statements from the victims' lawyers. The Defense will not give a formal opening statement now, but it will give a short outline of its case. Then the first Prosecution witness is set to testify. [[1]](#src-1)
 
 For dates as they are confirmed, see the [International Court Watch](/international-court-watch/) and the [court calendar](/court-calendar/). For legal terms, see the [courtroom glossary](/glossary/).
 
