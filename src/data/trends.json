@@ -1,6 +1,6 @@
 {
- "asOf": "2026-11-27",
- "asOfText": "Friday, Nov. 27, 2026, about 2:30 p.m. PT",
+ "asOf": "2026-12-02",
+ "asOfText": "Wednesday, Dec. 2, 2026, about 10:40 a.m. PT",
  "source": "Google Trends, U.S., past 30 days, daily",
  "sourceUrl": "https://trends.google.com/trends/",
  "note": "Nov. 22 is the last full day shown. Google counts days on its own clock, and its partial Nov. 26 point is not charted.",
@@ -407,7 +407,7 @@
    1,
    2,
    1,
-   3,
+   2,
    2,
    2,
    1,
@@ -417,13 +417,13 @@
    2,
    2,
    2,
-   1,
+   2,
    7,
-   7,
-   9,
+   6,
+   8,
    15,
    100,
-   53,
+   52,
    14,
    8
   ],
@@ -439,11 +439,11 @@
    19,
    19,
    16,
-   67,
+   66,
    34,
-   17,
+   16,
    15,
-   13,
+   12,
    14,
    11,
    15,
@@ -452,14 +452,14 @@
    15,
    17,
    15,
-   15,
-   60,
-   29,
-   15,
-   19,
-   19,
    14,
-   15
+   58,
+   29,
+   16,
+   18,
+   18,
+   13,
+   14
   ],
   "rinderknecht": [
    0,
@@ -492,7 +492,7 @@
    0,
    0,
    2,
-   27,
+   26,
    7
   ],
   "kosowski": [
@@ -513,7 +513,7 @@
    0,
    0,
    0,
-   0,
+   1,
    0,
    0,
    0,
@@ -526,7 +526,7 @@
    0,
    0,
    5,
-   21,
+   20,
    8
   ],
   "hall": [
@@ -556,10 +556,10 @@
    0,
    0,
    0,
-   2,
-   2,
-   2,
    3,
+   2,
+   2,
+   2,
    1,
    1
   ]
@@ -590,7 +590,7 @@
   "kosowski": "Tomasz Kosowski",
   "hall": "Dwain Hall"
  },
- "runNote": "Nov. 27, about 2:30 p.m. PT, scheduled run by the Lieutenant (Pink Chrome). One Google Trends comparison of five terms (Susan Smith, Lindsay Clancy, Jonathan Rinderknecht, Dwain Hall, Tomasz Kosowski), past 30 days, U.S.; Smith is 100 on Nov. 19, so the five share one scale. Google's window is Oct. 27 to Nov. 27; it re-scaled 12 earlier points by 1 to 3 and the charted points are updated. Nov. 22 is still the last full day charted. Google's Nov. 23 to Nov. 26 points are unchanged and logged, not charted; its partial Nov. 27 point is 2, 11, 0, 0, 1 (series only, order Smith, Clancy, Rinderknecht, Hall, Kosowski). X radar: not read this run. Verdict watch: 0 hits, 3 accounts read (Cathy Russon, Court TV, Law&Crime: no verdict-word posts found since Nov. 26 on x.com search). Headline check by search: Lindsay Clancy retrial set for March 2027 (Fox 4, Fox 32, Fox 9, Oxygen); Susan Smith second parole denial Nov. 19 (SC Daily Gazette, WBTV, WSOC, Court TV). Rinderknecht, Kosowski, Hall results not re-seen. No card wording changed.",
+ "runNote": "Dec. 2, about 10:40 a.m. PT, scheduled run by the Lieutenant (Pink Chrome). One Google Trends comparison of five terms (Susan Smith, Lindsay Clancy, Jonathan Rinderknecht, Dwain Hall, Tomasz Kosowski), past 30 days, U.S.; Smith is 100 on Nov. 19, so the five share one scale. Google's window is Nov. 2 to Dec. 2; no earlier charted point changed. Nov. 22 is still the last full day charted. Google's full days Nov. 23 to Dec. 1 (Smith, Clancy, Rinderknecht, Hall, Kosowski): Nov. 23 5, 12, 2, 1, 4; Nov. 24 3, 12, 1, 1, 3; Nov. 25 3, 12, 0, 1, 2; Nov. 26 2, 13, 0, 0, 1; Nov. 27 2, 13, 0, 0, 1; Nov. 28 2, 12, 0, 0, 1; Nov. 29 2, 10, 0, 0, 1; Nov. 30 2, 10, 0, 0, 0; Dec. 1 2, 12, 0, 0, 0. Partial Dec. 2 point is 1, 10, 0, 0, 0 (series only). X radar: not read this run. Verdict watch: 0 of 3 accounts read; x.com showed a security verification page and it was not bypassed. Headline check by search: Lindsay Clancy retrial March 2027 (Fox 4, Fox 32, Fox 9, Oxygen); Susan Smith second parole denial Nov. 19 (WLOS, SC Daily Gazette, ABC News 4, Local 12); Jonathan Rinderknecht found guilty Nov. 20 (KTVU, Scripps News); Tomasz Kosowski death sentence (CTV News, FOX 19, Local 12); Dwain Hall guilty (CBS12, Portsmouth News, Court TV). No card wording changed.",
  "xRadar": {
   "asOf": "2026-11-24",
   "status": "Radar list read by the Lieutenant at 6:29 PM PT (Order 282), Court Movement on Latest; counts are the Radar's own window, a sample, not a total of X",
@@ -744,6 +744,11 @@
     "time": "2026-11-27 14:30 PT",
     "google": 11,
     "x": "not read this run (X radar not opened); sample, not a total"
+   },
+   {
+    "time": "2026-12-02 10:40 PT",
+    "google": 10,
+    "x": "not read this run (X blocked by a security check); sample, not a total"
    }
   ],
   "smith": [
@@ -831,6 +836,11 @@
     "time": "2026-11-27 14:30 PT",
     "google": 2,
     "x": "not read this run (X radar not opened); sample, not a total"
+   },
+   {
+    "time": "2026-12-02 10:40 PT",
+    "google": 1,
+    "x": "not read this run (X blocked by a security check); sample, not a total"
    }
   ],
   "glossip": [
@@ -925,6 +935,11 @@
     "time": "2026-11-27 14:30 PT",
     "google": 0,
     "x": "not read this run (X radar not opened); sample, not a total"
+   },
+   {
+    "time": "2026-12-02 10:40 PT",
+    "google": 0,
+    "x": "not read this run (X blocked by a security check); sample, not a total"
    }
   ],
   "hall": [
@@ -1012,6 +1027,11 @@
     "time": "2026-11-27 14:30 PT",
     "google": 0,
     "x": "not read this run (X radar not opened); sample, not a total"
+   },
+   {
+    "time": "2026-12-02 10:40 PT",
+    "google": 0,
+    "x": "not read this run (X blocked by a security check); sample, not a total"
    }
   ],
   "kosowski": [
@@ -1099,6 +1119,11 @@
     "time": "2026-11-27 14:30 PT",
     "google": 1,
     "x": "not read this run (X radar not opened); sample, not a total"
+   },
+   {
+    "time": "2026-12-02 10:40 PT",
+    "google": 0,
+    "x": "not read this run (X blocked by a security check); sample, not a total"
    }
   ],
   "bhatt": [
