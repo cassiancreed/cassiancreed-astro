@@ -1,8 +1,88 @@
 {
-  "updated": "2026-11-25",
-  "updatedText": "Nov. 25, 2026",
-  "windowText": "news from Nov. 18 to Nov. 25, 2026",
+  "updated": "2026-12-02",
+  "updatedText": "Dec. 2, 2026",
+  "windowText": "news from Nov. 19 to Dec. 2, 2026",
   "items": [
+    {
+      "id": "george-sotelo",
+      "kind": "A name given back",
+      "title": "A man found in Tallahassee in 2002 has his name back",
+      "body": [
+        "In 2002, a maintenance crew clearing a drainage ditch near West Orange Avenue and Springhill Road in Tallahassee, Florida, found human remains. For 24 years, no one knew who he was.",
+        "On Nov. 24, 2026, the Tallahassee Police Department named him: George Sotelo, a California man who left home in 2001 and was not heard from again.",
+        "A 2025 state grant paid for advanced DNA testing and family-tree work. The San Diego County Sheriff's cold case unit helped reach his family, and DNA from his brother confirmed who he was, police say."
+      ],
+      "help": "Did you know George Sotelo, or see him on his travels in 2001 or 2002? Call the Big Bend Cold Case Task Force at 850-410-7611. To stay anonymous, call 850-574-TIPS.",
+      "note": "Police say how he died, and how he got to Tallahassee, are still unknown.",
+      "sources": [
+        {
+          "label": "25 News Now (WCTV and Gray News report), Nov. 27, 2026",
+          "url": "https://www.25newsnow.com/2026/11/27/advanced-dna-technology-identifies-human-remains-found-ending-24-year-mystery/"
+        },
+        {
+          "label": "News USA Today, Nov. 27, 2026",
+          "url": "https://news-usa.today/tallahassee-police-identify-remains-found-24-years-ago-as-george-sotelo/"
+        }
+      ],
+      "sourceNote": "Both reports trace to one Tallahassee Police Department news release. We did not find the release itself or a separate local report, so treat this one as confirmed by police and flagged for a second source."
+    },
+    {
+      "id": "elizabeth-jean-acton",
+      "kind": "A name given back",
+      "title": "A woman missing since 1994 has been found, and named",
+      "body": [
+        "Elizabeth Jean Acton was 41 when she was last seen on Aug. 24, 1994, in Colonial Beach, Virginia.",
+        "On May 9, 2001, skeletal remains were found along U.S. Route 60 near the Alta exit of Interstate 64 in Greenbrier County, West Virginia. She was known only as the \"Greenbrier County Jane Doe.\"",
+        "In September 2024, West Virginia State Police sent the case to Marshall University for more DNA testing. On Aug. 12, 2026, the state medical examiner told investigators the remains were Elizabeth Acton's. A maternal DNA match confirmed it. Police shared the news on Nov. 18, 2026."
+      ],
+      "help": "West Virginia State Police and the Colonial Beach Police Department are working to learn how she got from Virginia to the roadside site.",
+      "note": "The sources we read do not say how she died.",
+      "sources": [
+        {
+          "label": "WCHS, Nov. 18, 2026",
+          "url": "https://wchstv.com/news/local/remains-found-in-greenbrier-county-in-2001-identified-as-woman-last-seen-in-va-in-1994"
+        },
+        {
+          "label": "WDTV via WDBJ7, Nov. 19, 2026",
+          "url": "https://www.wdbj7.com/2026/11/19/woman-missing-since-1994-identified-decades-old-cold-case/"
+        },
+        {
+          "label": "The Charley Project case page, updated Nov. 19, 2026",
+          "url": "https://charleyproject.org/case/elizabeth-jean-acton"
+        }
+      ],
+      "sourceNote": "The two news reports both trace to one West Virginia State Police release. The Charley Project is a missing-persons database."
+    },
+    {
+      "id": "giroux-two-cold-cases",
+      "kind": "Answers for two families",
+      "title": "Two western Massachusetts cold cases get a name, 35 years later",
+      "body": [
+        "Two women were assaulted in their own homes, in West Springfield on Feb. 9, 1990, and in Agawam on July 24, 1991. Both were adults. They are not named here.",
+        "On Dec. 1, 2026, Hampden District Attorney Anthony Gulluni and Massachusetts State Police said DNA and family-tree (genetic genealogy) work link Kelly R. Giroux, 59, to both cases. The DA said the two women waited years to learn who was responsible.",
+        "Prosecutors say complaints and arrest warrants were issued on Sept. 14, 2026, with eight charges in all. Officials say Giroux died around Oct. 1, 2026, in Canada, before he could be arrested."
+      ],
+      "status": "Kelly R. Giroux was charged. He died before any arrest or trial. He was never tried and never convicted, and officials say the cases cannot go to trial.",
+      "sources": [
+        {
+          "label": "Western Mass News, Dec. 1, 2026",
+          "url": "https://www.westernmassnews.com/2026/12/01/advances-dna-testing-help-solve-two-cold-cases/"
+        },
+        {
+          "label": "NBC Boston, Dec. 1, 2026",
+          "url": "https://www.nbcboston.com/news/local/western-mass-sex-assault-cold-cases-suspect-named/4057049/"
+        },
+        {
+          "label": "Boston 25 News, Dec. 1, 2026",
+          "url": "https://boston25news.com/news/local/suspect-2-massachusetts-cold-case-sexual-assaults-identified-after-36-years/3WZKKEEWBJHEHJHPEYRHR4DINI"
+        },
+        {
+          "label": "WAMC, Dec. 2, 2026",
+          "url": "https://www.wamc.org/news/2026-12-02/dna-analysis-leads-to-closure-of-western-mass-cold-cases-35-years-after-they-were-first-reported"
+        }
+      ],
+      "sourceNote": "All four reports trace to one Hampden District Attorney news conference. Outlets differ on one date: WAMC dates the arrest warrant Sept. 29. NBC Boston and Boston 25 say the complaints were issued Sept. 14 and Canada's provisional warrant was Sept. 29."
+    },
     {
       "id": "forest-wayne-loudermilk",
       "kind": "A name given back",
