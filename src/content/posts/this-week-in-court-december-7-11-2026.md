@@ -8,7 +8,7 @@ featured: false
 capture: "jury"
 ---
 
-**Status as of December 3, 2026, 10:00 a.m. PT:** This is a short court week. Three dates fall between Monday and Friday, and one of them is a paper deadline, not a hearing. We checked the court docket where we could read it. We say so in each section when we could not.
+**Status as of December 3, 2026, 9:40 a.m. PT:** This is a short court week. Three dates fall between Monday and Friday, and one of them is a paper deadline, not a hearing. We checked the court docket where we could read it. We say so in each section when we could not.
 
 *One case this week is about a mass shooting at a supermarket in which ten people died. We do not give graphic details. Times are local court time. Courts can change dates at any time, so check the Court Calendar before you plan around one.*
 
@@ -58,7 +58,7 @@ Full details: https://cassiancreed.com/court-calendar/
 
 These dates fall after this week. Our calendar lists them, and each could move.
 
-- **Dec. 16:** Isaac Arndt, motion hearing in Moorhead, Minnesota. Tentative.
+- **Dec. 16:** Isaac Arndt, motion hearing in Moorhead, Minnesota, after a judge found him guilty on Nov. 19. The hearing is reported, not confirmed by the court.
 - **Dec. 17–18:** Richard Glossip, sentencing after a guilty plea in Oklahoma. The Dec. 17 day is tentative. The Dec. 18 day has not been publicly verified.
 - **Dec. 14–17:** Abu Agila Mohammad Mas'ud Kheir Al-Marimi, pretrial motions hearings in Washington, D.C., at 10 a.m., under a signed court order. He has pleaded not guilty and is presumed innocent.
 
