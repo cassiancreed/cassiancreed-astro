@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-25",
-  "updatedText": "Wednesday, Nov. 25, 2026",
-  "method": "Grouped by where each case is in its news cycle, not by guilt. Dates and statuses were re-checked Nov. 18 to 20, and all ten entries again on Nov. 25 against court coverage and our sourced court calendar. The outlets that reported each update are named in its card; where a date comes from fewer than three independent sources it is marked reported. The Rodrigo Duterte card was added Nov. 30 from the ICC, Human Rights Watch and GMA News.",
+  "updated": "2026-12-02",
+  "updatedText": "Wednesday, Dec. 2, 2026",
+  "method": "Grouped by where each case is in its news cycle, not by guilt. Dates and statuses were re-checked Nov. 18 to 20, all ten entries again on Nov. 25, and the five most-searched cases (Clancy, Smith, Kohberger, Murdaugh, Bhatt) again on Dec. 2, against court coverage and our sourced court calendar. The outlets that reported each update are named in its card; where a date comes from fewer than three independent sources it is marked reported. The Rodrigo Duterte card was added Nov. 30 from the ICC, Human Rights Watch and GMA News.",
   "phases": [
     {
       "key": "buildup",
@@ -24,7 +24,7 @@
       "phase": "buildup",
       "title": "Maggie and Paul Murdaugh: Alex Murdaugh's retrial",
       "status": "AWAITING RETRIAL · DISMISSAL MOTION DENIED NOV. 20 · RETRIAL SET FOR APRIL 5, 2027",
-      "why": "His 2023 murder convictions were overturned in May 2026. On Nov. 20, 2026, Judge Debra McCaslin denied his motion to dismiss the murder indictments, the Associated Press, ABC News and FITSNews reported. The retrial is set for April 5, 2027 in Sumter County, a date that can change. He is presumed innocent of the murder charges.",
+      "why": "His 2023 murder convictions were overturned in May 2026. On Nov. 20, 2026, Judge Debra McCaslin denied his motion to dismiss the murder indictments, the Associated Press, ABC News and FITSNews reported. The retrial is set for April 5, 2027, a date that can change. He is presumed innocent of the murder charges.",
       "explainer": "/post/the-murdaugh-murders-how-alex-murdaugh-was-convicted-and-why-he-now-faces-a-new-trial/",
       "courtId": "murdaugh-retrial",
       "trendKey": "murdaugh",
@@ -114,8 +114,8 @@
     {
       "phase": "fade",
       "title": "The Idaho student murders: the Bryan Kohberger case",
-      "status": "SENTENCED 2025 · PETITION FILED JULY 2026",
-      "why": "Kaylee Goncalves, Madison Mogen, Xana Kernodle and Ethan Chapin were killed in 2022. Kohberger pleaded guilty and was sentenced to four consecutive life terms in July 2025. In July 2026 he filed a petition for post-conviction relief, which ABC News and NBC News reported. We have not seen a ruling on it.",
+      "status": "SENTENCED 2025 · PETITION FILED JULY 2026 · HEARINGS SET FOR JUNE 2027",
+      "why": "Kaylee Goncalves, Madison Mogen, Xana Kernodle and Ethan Chapin were killed in 2022. Kohberger pleaded guilty and was sentenced to four consecutive life terms in July 2025. In July 2026 he filed a petition for post-conviction relief, which ABC News and NBC News reported. A judge set a status conference for June 3, 2027 and an evidentiary hearing for June 17, 2027, KTVU and Fox News reported. We have not seen a ruling on it.",
       "explainer": "/post/what-happened-in-the-idaho-student-murders-the-bryan-kohberger-case-explained/",
       "courtId": "kohberger-disqualification-hearing",
       "trendKey": "kohberger",

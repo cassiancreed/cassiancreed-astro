@@ -1,1215 +1,1170 @@
 {
- "asOf": "2026-12-02",
- "asOfText": "Wednesday, Dec. 2, 2026, about 2:35 p.m. PT",
- "source": "Google Trends, U.S., past 30 days, daily",
- "sourceUrl": "https://trends.google.com/trends/",
- "note": "Nov. 22 is the last full day shown. Google counts days on its own clock, and its partial Nov. 26 point is not charted.",
- "days": [
-  "Oct 22",
-  "Oct 23",
-  "Oct 24",
-  "Oct 25",
-  "Oct 26",
-  "Oct 27",
-  "Oct 28",
-  "Oct 29",
-  "Oct 30",
-  "Oct 31",
-  "Nov 1",
-  "Nov 2",
-  "Nov 3",
-  "Nov 4",
-  "Nov 5",
-  "Nov 6",
-  "Nov 7",
-  "Nov 8",
-  "Nov 9",
-  "Nov 10",
-  "Nov 11",
-  "Nov 12",
-  "Nov 13",
-  "Nov 14",
-  "Nov 15",
-  "Nov 16",
-  "Nov 17",
-  "Nov 18",
-  "Nov 19",
-  "Nov 20",
-  "Nov 21",
-  "Nov 22"
- ],
- "caseNames": {
-  "murdaugh": "Alex Murdaugh",
-  "clancy": "Lindsay Clancy",
-  "smith": "Susan Smith",
-  "glossip": "Richard Glossip",
-  "rinderknecht": "Jonathan Rinderknecht",
-  "hall": "Dwain Hall",
-  "kosowski": "Tomasz Kosowski",
-  "bhatt": "Naresh Bhatt",
-  "kohberger": "Bryan Kohberger",
-  "bridegan": "Jared Bridegan"
- },
- "solo": {
-  "murdaugh": [
-   20,
-   28,
-   0,
-   18,
-   15,
-   13,
-   12,
-   24,
-   18,
-   18,
-   14,
-   16,
-   11,
-   20,
-   13,
-   16,
-   14,
-   13,
-   18,
-   25,
-   19,
-   21,
-   100,
-   50,
-   27,
-   22,
-   20,
-   20,
-   21,
-   36,
-   38,
-   19
+  "asOf": "2026-12-01",
+  "asOfText": "Tuesday, Dec. 1, 2026",
+  "source": "Google Trends, U.S., past 30 days, daily",
+  "sourceUrl": "https://trends.google.com/trends/",
+  "note": "Dec. 1 is the last full day shown. Google counts days on its own clock, so its partial Dec. 2 and Dec. 3 points are not charted.",
+  "days": [
+    "Nov 3",
+    "Nov 4",
+    "Nov 5",
+    "Nov 6",
+    "Nov 7",
+    "Nov 8",
+    "Nov 9",
+    "Nov 10",
+    "Nov 11",
+    "Nov 12",
+    "Nov 13",
+    "Nov 14",
+    "Nov 15",
+    "Nov 16",
+    "Nov 17",
+    "Nov 18",
+    "Nov 19",
+    "Nov 20",
+    "Nov 21",
+    "Nov 22",
+    "Nov 23",
+    "Nov 24",
+    "Nov 25",
+    "Nov 26",
+    "Nov 27",
+    "Nov 28",
+    "Nov 29",
+    "Nov 30",
+    "Dec 1"
   ],
-  "clancy": [
-   33,
-   27,
-   25,
-   22,
-   20,
-   22,
-   26,
-   29,
-   28,
-   28,
-   24,
-   100,
-   50,
-   25,
-   22,
-   19,
-   21,
-   17,
-   24,
-   41,
-   26,
-   24,
-   24,
-   24,
-   22,
-   87,
-   42,
-   24,
-   28,
-   28,
-   20,
-   24
-  ],
-  "smith": [
-   1,
-   1,
-   2,
-   4,
-   4,
-   3,
-   3,
-   2,
-   2,
-   1,
-   1,
-   2,
-   1,
-   3,
-   2,
-   2,
-   1,
-   1,
-   3,
-   3,
-   2,
-   2,
-   2,
-   2,
-   7,
-   7,
-   9,
-   15,
-   100,
-   55,
-   14,
-   10
-  ],
-  "glossip": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   100,
-   89,
-   23,
-   13,
-   10,
-   6,
-   5,
-   0,
-   9,
-   6,
-   0
-  ],
-  "rinderknecht": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   1,
-   1,
-   0,
-   1,
-   1,
-   1,
-   1,
-   10,
-   100,
-   34
-  ],
-  "hall": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   2,
-   0,
-   2,
-   3,
-   0,
-   0,
-   3,
-   0,
-   9,
-   93,
-   76,
-   63,
-   100,
-   47,
-   28
-  ],
-  "kosowski": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   1,
-   1,
-   2,
-   1,
-   2,
-   1,
-   1,
-   1,
-   1,
-   2,
-   1,
-   1,
-   28,
-   100,
-   56
-  ],
-  "bhatt": [
-   24,
-   10,
-   10,
-   6,
-   6,
-   12,
-   13,
-   8,
-   4,
-   4,
-   4,
-   7,
-   9,
-   13,
-   69,
-   82,
-   48,
-   23,
-   33,
-   81,
-   100,
-   30,
-   16,
-   13,
-   9,
-   8,
-   6,
-   7,
-   5,
-   5,
-   3,
-   4
-  ],
-  "kohberger": [
-   100,
-   100,
-   67,
-   86,
-   76,
-   87,
-   56,
-   43,
-   47,
-   74,
-   79,
-   56,
-   78,
-   56,
-   76,
-   67,
-   60,
-   71,
-   66,
-   63,
-   61,
-   67,
-   69,
-   73,
-   73,
-   62,
-   54,
-   51,
-   50,
-   58,
-   54,
-   73
-  ],
-  "bridegan": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   6,
-   0,
-   5,
-   0,
-   100,
-   73,
-   36,
-   18,
-   12,
-   6,
-   11,
-   12,
-   6,
-   5,
-   0
-  ]
- },
- "shared": {
-  "smith": [
-   1,
-   1,
-   2,
-   4,
-   4,
-   3,
-   3,
-   2,
-   2,
-   1,
-   1,
-   2,
-   1,
-   2,
-   2,
-   2,
-   1,
-   1,
-   4,
-   3,
-   2,
-   2,
-   2,
-   2,
-   7,
-   6,
-   8,
-   15,
-   100,
-   52,
-   14,
-   8
-  ],
-  "clancy": [
-   22,
-   19,
-   17,
-   15,
-   14,
-   14,
-   18,
-   20,
-   19,
-   19,
-   16,
-   66,
-   34,
-   16,
-   15,
-   12,
-   14,
-   11,
-   15,
-   27,
-   18,
-   15,
-   17,
-   15,
-   14,
-   58,
-   29,
-   16,
-   18,
-   18,
-   13,
-   14
-  ],
-  "rinderknecht": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   2,
-   26,
-   7
-  ],
-  "kosowski": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   1,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   5,
-   20,
-   8
-  ],
-  "hall": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   3,
-   2,
-   2,
-   2,
-   1,
-   1
-  ]
- },
- "top5": [
-  "smith",
-  "clancy",
-  "rinderknecht",
-  "kosowski",
-  "hall"
- ],
- "searchTerms": {
-  "murdaugh": "Alex Murdaugh",
-  "clancy": "Lindsay Clancy",
-  "smith": "Susan Smith",
-  "glossip": "Richard Glossip",
-  "rinderknecht": "Rinderknecht",
-  "hall": "Dwain Hall",
-  "kosowski": "Tomasz Kosowski",
-  "bhatt": "Naresh Bhatt",
-  "kohberger": "Kohberger",
-  "bridegan": "Jared Bridegan"
- },
- "sharedTerms": {
-  "smith": "Susan Smith",
-  "clancy": "Lindsay Clancy",
-  "rinderknecht": "Jonathan Rinderknecht",
-  "kosowski": "Tomasz Kosowski",
-  "hall": "Dwain Hall"
- },
- "runNote": "Dec. 2, about 2:35 p.m. PT, scheduled run by the Lieutenant (Pink Chrome). One Google Trends comparison of five terms (Susan Smith, Lindsay Clancy, Jonathan Rinderknecht, Dwain Hall, Tomasz Kosowski), past 30 days, U.S.; Smith is 100 on Nov. 19, so the five share one scale. Google's window is Nov. 2 to Dec. 2; no charted point (through Nov. 22) changed. Nov. 22 is still the last full day charted. Google's full days Nov. 23 to Dec. 1 (Smith, Clancy, Rinderknecht, Hall, Kosowski): Nov. 23 5, 12, 2, 1, 4; Nov. 24 3, 13, 1, 1, 3; Nov. 25 3, 12, 0, 1, 2; Nov. 26 2, 13, 0, 0, 1; Nov. 27 2, 13, 0, 0, 1; Nov. 28 2, 11, 0, 0, 1; Nov. 29 2, 11, 0, 0, 1; Nov. 30 2, 10, 0, 0, 0; Dec. 1 2, 11, 0, 0, 0. Partial Dec. 2 point is 2, 10, 0, 0, 0 (series only). X radar: not read this run. Verdict watch: 0 of 3 accounts read; x.com showed a security verification page and it was not bypassed. Headline check by search: Lindsay Clancy retrial March 2027 (Fox 32, Fox 4, Fox 9, Oxygen); Susan Smith second parole denial Nov. 19 (SC Daily Gazette, WLOS, WFTV); Jonathan Rinderknecht found guilty in retrial (KTVU, Fox 5 NY, Fox 29). Kosowski and Hall not re-searched this run. No card wording changed.",
- "xRadar": {
-  "asOf": "2026-11-24",
-  "status": "Radar list read by the Lieutenant at 6:29 PM PT (Order 282), Court Movement on Latest; counts are the Radar's own window, a sample, not a total of X",
-  "method": "Owner pasted the X list Court Movement (Radar), two copies at about 5:53 PM PT, Order 267. Counted the posts in the paste that name each case and wrote the top post's views. A sample of one list, not a total. Never written as a 24-hour count.",
-  "cases": {
-   "clancy": {
-    "query": "owner paste of X list Court Movement",
-    "count24h": "not counted",
-    "postsInSample": 1,
-    "topPostViews": "46.1K",
-    "note": "one account's claim about a mother and the Clancy trial; no news link; not verified",
-    "asOf": "2026-11-24 17:56 PT"
-   },
-   "kosowski": {
-    "query": "owner paste of X list Court Movement",
-    "count24h": "not counted",
-    "postsInSample": 2,
-    "topPostViews": "634",
-    "note": "posts quote the Tampa Bay Times on the self-represented surgeon",
-    "asOf": "2026-11-24 17:56 PT"
-   },
-   "hall": {
-    "query": "owner paste of X list Court Movement",
-    "count24h": "not counted",
-    "postsInSample": 1,
-    "topPostViews": "560",
-    "note": "MK True Crime podcast post on the trial",
-    "asOf": "2026-11-24 17:56 PT"
-   },
-   "murdaugh": {
-    "query": "owner paste of X list Court Movement",
-    "count24h": "not counted",
-    "postsInSample": 2,
-    "topPostViews": "443",
-    "note": "two small accounts say a judge refused to dismiss the indictment and a new trial is set for April; no outlet link; not verified (search found only 2024 stories)",
-    "asOf": "2026-11-24 17:56 PT"
-   },
-   "smith": {
-    "query": "owner paste of X list Court Movement",
-    "count24h": "not counted",
-    "postsInSample": 0,
-    "asOf": "2026-11-24 17:56 PT"
-   },
-   "rinderknecht": {
-    "query": "owner paste of X list Court Movement",
-    "count24h": "not counted",
-    "postsInSample": 0,
-    "asOf": "2026-11-24 17:56 PT"
-   }
+  "caseNames": {
+    "murdaugh": "Alex Murdaugh",
+    "clancy": "Lindsay Clancy",
+    "smith": "Susan Smith",
+    "glossip": "Richard Glossip",
+    "rinderknecht": "Jonathan Rinderknecht",
+    "hall": "Dwain Hall",
+    "kosowski": "Tomasz Kosowski",
+    "bhatt": "Naresh Bhatt",
+    "kohberger": "Bryan Kohberger",
+    "bridegan": "Jared Bridegan"
   },
-  "radarCounts": {
-   "Working Query": "84",
-   "Major Media Amplifiers": "18.4K",
-   "Missing persons, DNA, and Cold Cases": "1,231",
-   "Arrests and Charges": "7,583",
-   "Court Movement": "511",
-   "asOf": "2026-11-25 10:3x PT",
-   "note": "counts as shown on the Radar list page, the Radar's own window; a sample, not a total of X; posts not opened"
-  }
- },
- "series": {
-  "murdaugh": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 19,
-    "x": "not counted"
-   }
-  ],
-  "clancy": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 24,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 10:30 PT",
-    "google": 14,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 20:33 PT",
-    "google": 14,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 06:29 PT",
-    "google": 14,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 10:32 PT",
-    "google": 12,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 14:29 PT",
-    "google": 11,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 18:30 PT",
-    "google": 11,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 12:40 PT",
-    "google": 11,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 16:01 PT",
-    "google": 12,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 17:56 PT",
-    "google": 11,
-    "x": "paste 5:53 PM: 1 post, 46.1K views (one account, unverified claim); sample, not a total"
-   },
-   {
-    "time": "2026-11-24 18:40 PT",
-    "google": 12,
-    "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 10:35 PT",
-    "google": 11,
-    "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 18:30 PT",
-    "google": 12,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 06:31 PT",
-    "google": 15,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 14:30 PT",
-    "google": 11,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 06:30 PT",
-    "google": 13,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 14:30 PT",
-    "google": 11,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 10:40 PT",
-    "google": 10,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 14:35 PT",
-    "google": 10,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   }
-  ],
-  "smith": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 10,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 10:30 PT",
-    "google": 8,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 20:33 PT",
-    "google": 8,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 06:29 PT",
-    "google": 5,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 10:32 PT",
-    "google": 5,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 14:29 PT",
-    "google": 4,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 18:30 PT",
-    "google": 4,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 12:40 PT",
-    "google": 3,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 16:01 PT",
-    "google": 5,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 17:56 PT",
-    "google": 3,
-    "x": "paste 5:53 PM: 0 posts in the owner's X list paste; sample, not a total"
-   },
-   {
-    "time": "2026-11-24 18:40 PT",
-    "google": 3,
-    "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 10:35 PT",
-    "google": 2,
-    "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 18:30 PT",
-    "google": 3,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 06:31 PT",
-    "google": 2,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 14:30 PT",
-    "google": 2,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 06:30 PT",
-    "google": 2,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 14:30 PT",
-    "google": 2,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 10:40 PT",
-    "google": 1,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 14:35 PT",
-    "google": 2,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   }
-  ],
-  "glossip": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 0,
-    "x": "not counted"
-   }
-  ],
-  "rinderknecht": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 34,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 10:30 PT",
-    "google": 8,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 20:33 PT",
-    "google": 6,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 06:29 PT",
-    "google": 2,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 10:32 PT",
-    "google": 2,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 14:29 PT",
-    "google": 2,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 18:30 PT",
-    "google": 2,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 12:40 PT",
-    "google": 1,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 16:01 PT",
-    "google": 2,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 17:56 PT",
-    "google": 1,
-    "x": "paste 5:53 PM: 0 posts in the owner's X list paste; sample, not a total"
-   },
-   {
-    "time": "2026-11-24 18:40 PT",
-    "google": 1,
-    "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 10:35 PT",
-    "google": 0,
-    "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 18:30 PT",
-    "google": 0,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 06:31 PT",
-    "google": 0,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 14:30 PT",
-    "google": 0,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 06:30 PT",
-    "google": 0,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 14:30 PT",
-    "google": 0,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 10:40 PT",
-    "google": 0,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 14:35 PT",
-    "google": 0,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   }
-  ],
-  "hall": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 28,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 10:30 PT",
-    "google": 1,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 20:33 PT",
-    "google": 1,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 06:29 PT",
-    "google": 0,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 10:32 PT",
-    "google": 0,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 14:29 PT",
-    "google": 0,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 18:30 PT",
-    "google": 1,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 12:40 PT",
-    "google": 1,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 16:01 PT",
-    "google": 1,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 17:56 PT",
-    "google": 1,
-    "x": "paste 5:53 PM: 1 post, 560 views (MK True Crime); sample, not a total"
-   },
-   {
-    "time": "2026-11-24 18:40 PT",
-    "google": 1,
-    "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 10:35 PT",
-    "google": 1,
-    "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 18:30 PT",
-    "google": 1,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 06:31 PT",
-    "google": 1,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 14:30 PT",
-    "google": 0,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 06:30 PT",
-    "google": 0,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 14:30 PT",
-    "google": 0,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 10:40 PT",
-    "google": 0,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 14:35 PT",
-    "google": 0,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   }
-  ],
-  "kosowski": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 56,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 10:30 PT",
-    "google": 9,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-22 20:33 PT",
-    "google": 8,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 06:29 PT",
-    "google": 4,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 10:32 PT",
-    "google": 4,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 14:29 PT",
-    "google": 4,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-23 18:30 PT",
-    "google": 4,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 12:40 PT",
-    "google": 2,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 16:01 PT",
-    "google": 4,
-    "x": "not counted"
-   },
-   {
-    "time": "2026-11-24 17:56 PT",
-    "google": 2,
-    "x": "paste 5:53 PM: 2 posts, top 634 views (Nov 23); sample, not a total"
-   },
-   {
-    "time": "2026-11-24 18:40 PT",
-    "google": 2,
-    "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 10:35 PT",
-    "google": 2,
-    "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
-   },
-   {
-    "time": "2026-11-25 18:30 PT",
-    "google": 2,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 06:31 PT",
-    "google": 1,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-26 14:30 PT",
-    "google": 1,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 06:30 PT",
-    "google": 1,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-11-27 14:30 PT",
-    "google": 1,
-    "x": "not read this run (X radar not opened); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 10:40 PT",
-    "google": 0,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   },
-   {
-    "time": "2026-12-02 14:35 PT",
-    "google": 0,
-    "x": "not read this run (X blocked by a security check); sample, not a total"
-   }
-  ],
-  "bhatt": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 4,
-    "x": "not counted"
-   }
-  ],
-  "kohberger": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 73,
-    "x": "not counted"
-   }
-  ],
-  "bridegan": [
-   {
-    "time": "2026-11-22 06:30 PT",
-    "google": 0,
-    "x": "not counted"
-   }
-  ]
- },
- "watchHits": [
-  {
-   "account": "Court TV @CourtTV",
-   "caseName": "Lacy Boles (GA v. Lacy Boles)",
-   "postUrl": "not captured (owner paste has no link)",
-   "postAge": "Nov 24; Radar Latest read 6:29 PM PT shows the post at 2,899 views, still no result in the post text",
-   "word": "verdict (jury back after a little less than five hours; the post does not give the result)",
-   "result": "Guilty of murder per East Idaho News, Swisher Post and Court TV trial updates (headline level, seen Nov 25 10:3x AM PT); needs a scored card and doctrine check before any card; none written"
+  "solo": {
+    "murdaugh": [
+      15,
+      16,
+      0,
+      16,
+      15,
+      22,
+      19,
+      28,
+      16,
+      23,
+      100,
+      41,
+      26,
+      21,
+      25,
+      25,
+      21,
+      35,
+      40,
+      17,
+      17,
+      18,
+      15,
+      20,
+      14,
+      14,
+      12,
+      13,
+      12
+    ],
+    "clancy": [
+      59,
+      28,
+      27,
+      22,
+      24,
+      20,
+      26,
+      46,
+      31,
+      26,
+      30,
+      26,
+      25,
+      100,
+      49,
+      27,
+      32,
+      33,
+      24,
+      24,
+      21,
+      22,
+      20,
+      23,
+      21,
+      20,
+      18,
+      18,
+      19
+    ],
+    "smith": [
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      4,
+      3,
+      2,
+      2,
+      2,
+      2,
+      7,
+      6,
+      8,
+      16,
+      100,
+      53,
+      14,
+      8,
+      5,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "glossip": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      77,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      6,
+      3,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rinderknecht": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      9,
+      100,
+      24,
+      6,
+      3,
+      2,
+      1,
+      1,
+      2,
+      1
+    ],
+    "hall": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      98,
+      78,
+      62,
+      100,
+      50,
+      26,
+      24,
+      53,
+      35,
+      16,
+      10,
+      9,
+      7,
+      6,
+      5
+    ],
+    "kosowski": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      25,
+      100,
+      44,
+      20,
+      13,
+      10,
+      6,
+      4,
+      4,
+      3,
+      2,
+      1
+    ],
+    "bhatt": [
+      10,
+      14,
+      71,
+      85,
+      49,
+      24,
+      35,
+      81,
+      100,
+      28,
+      12,
+      15,
+      12,
+      7,
+      6,
+      7,
+      6,
+      5,
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      2,
+      2
+    ],
+    "kohberger": [
+      88,
+      62,
+      91,
+      53,
+      70,
+      100,
+      65,
+      60,
+      61,
+      84,
+      63,
+      76,
+      90,
+      70,
+      48,
+      76,
+      56,
+      61,
+      61,
+      71,
+      63,
+      55,
+      54,
+      49,
+      51,
+      58,
+      68,
+      49,
+      52
+    ],
+    "bridegan": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      71,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      5,
+      7,
+      6,
+      4,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      5,
+      6
+    ]
   },
-  {
-   "account": "Cathy Russon @cathyrusson",
-   "caseName": "Lacy Boles (GA v. Lacy Boles)",
-   "postUrl": "not captured",
-   "postAge": "Nov 24 about 5:05 PM PT",
-   "word": "verdict (from Order 262)",
-   "result": "Guilty of murder per East Idaho News, Swisher Post and Court TV trial updates (headline level, seen Nov 25 10:3x AM PT); needs a scored card and doctrine check before any card; none written"
+  "shared": {
+    "clancy": [
+      35,
+      17,
+      16,
+      13,
+      14,
+      12,
+      15,
+      27,
+      18,
+      15,
+      18,
+      15,
+      15,
+      59,
+      29,
+      16,
+      19,
+      19,
+      14,
+      14,
+      12,
+      13,
+      12,
+      14,
+      13,
+      12,
+      11,
+      11,
+      11
+    ],
+    "kohberger": [
+      3,
+      2,
+      3,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "murdaugh": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      6,
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "bhatt": [
+      2,
+      3,
+      16,
+      19,
+      11,
+      5,
+      8,
+      18,
+      22,
+      6,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "smith": [
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      4,
+      3,
+      2,
+      2,
+      2,
+      2,
+      7,
+      6,
+      8,
+      16,
+      100,
+      53,
+      14,
+      8,
+      5,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
   },
-  {
-   "account": "not a watched account (seen in the paste)",
-   "caseName": "Beau Lamarre-Condon (Australia)",
-   "postUrl": "abc.net.au/news/2026-11-25 (ABC News); also Nine News and a post by Dr. Josie McSkimming on X, Nov 24 US time; SBS and 1News NZ confirm",
-   "postAge": "Nov 24 US time (Nov 25 Sydney)",
-   "word": "guilty"
+  "top5": [
+    "clancy",
+    "smith",
+    "kohberger",
+    "murdaugh",
+    "bhatt"
+  ],
+  "searchTerms": {
+    "murdaugh": "Alex Murdaugh",
+    "clancy": "Lindsay Clancy",
+    "smith": "Susan Smith",
+    "glossip": "Richard Glossip",
+    "rinderknecht": "Rinderknecht",
+    "hall": "Dwain Hall",
+    "kosowski": "Tomasz Kosowski",
+    "bhatt": "Naresh Bhatt",
+    "kohberger": "Kohberger",
+    "bridegan": "Jared Bridegan"
   },
-  {
-   "account": "Law&Crime @LawCrimeNetwork",
-   "caseName": "Bryce Stamper (old verdict, video recap)",
-   "postUrl": "not captured",
-   "postAge": "Nov 24",
-   "word": "found guilty (old verdict, 1 source, no card)"
+  "sharedTerms": {
+    "clancy": "Lindsay Clancy",
+    "kohberger": "Kohberger",
+    "murdaugh": "Alex Murdaugh",
+    "bhatt": "Naresh Bhatt",
+    "smith": "Susan Smith"
   },
-  {
-   "account": "Court TV @CourtTV",
-   "caseName": "Unnamed mother, guilty plea to abuse of a corpse, 7-year-old son with special needs (post gives no name; headline match to the Denver storage-unit case is a theory, not confirmed)",
-   "postUrl": "not captured",
-   "postAge": "about 17h before 6:30 AM PT Nov 26",
-   "word": "pleads guilty (a plea, not a verdict; 1 source, KSL, Fox 11 and 9News headlines seen by search; no card)"
-  }
- ]
+  "runNote": "Dec. 2, 10:12 p.m. PT (Hands Backup 1). Fix: earlier runs only wrote new days into notes and run points, never into the chart arrays, and stamped the run time. This run rebuilt days, solo and shared through Dec. 1 from Google Trends (U.S., past 30 days): one five-term comparison (Lindsay Clancy, Kohberger, Alex Murdaugh, Naresh Bhatt, Susan Smith) for the shared scale, plus one search per case for the single-case charts. Top five by past-7-day interest: Clancy, Smith, Kohberger, Murdaugh, Bhatt. All 7-day levels are low except Clancy; Bhatt and Hall are close to zero. Rule: the chart's last full day must match lastFullDay, and the page stamp shows that date.",
+  "xRadar": {
+    "asOf": "2026-11-24",
+    "status": "Radar list read by the Lieutenant at 6:29 PM PT (Order 282), Court Movement on Latest; counts are the Radar's own window, a sample, not a total of X",
+    "method": "Owner pasted the X list Court Movement (Radar), two copies at about 5:53 PM PT, Order 267. Counted the posts in the paste that name each case and wrote the top post's views. A sample of one list, not a total. Never written as a 24-hour count.",
+    "cases": {
+      "clancy": {
+        "query": "owner paste of X list Court Movement",
+        "count24h": "not counted",
+        "postsInSample": 1,
+        "topPostViews": "46.1K",
+        "note": "one account's claim about a mother and the Clancy trial; no news link; not verified",
+        "asOf": "2026-11-24 17:56 PT"
+      },
+      "kosowski": {
+        "query": "owner paste of X list Court Movement",
+        "count24h": "not counted",
+        "postsInSample": 2,
+        "topPostViews": "634",
+        "note": "posts quote the Tampa Bay Times on the self-represented surgeon",
+        "asOf": "2026-11-24 17:56 PT"
+      },
+      "hall": {
+        "query": "owner paste of X list Court Movement",
+        "count24h": "not counted",
+        "postsInSample": 1,
+        "topPostViews": "560",
+        "note": "MK True Crime podcast post on the trial",
+        "asOf": "2026-11-24 17:56 PT"
+      },
+      "murdaugh": {
+        "query": "owner paste of X list Court Movement",
+        "count24h": "not counted",
+        "postsInSample": 2,
+        "topPostViews": "443",
+        "note": "two small accounts say a judge refused to dismiss the indictment and a new trial is set for April; no outlet link; not verified (search found only 2024 stories)",
+        "asOf": "2026-11-24 17:56 PT"
+      },
+      "smith": {
+        "query": "owner paste of X list Court Movement",
+        "count24h": "not counted",
+        "postsInSample": 0,
+        "asOf": "2026-11-24 17:56 PT"
+      },
+      "rinderknecht": {
+        "query": "owner paste of X list Court Movement",
+        "count24h": "not counted",
+        "postsInSample": 0,
+        "asOf": "2026-11-24 17:56 PT"
+      }
+    },
+    "radarCounts": {
+      "Working Query": "84",
+      "Major Media Amplifiers": "18.4K",
+      "Missing persons, DNA, and Cold Cases": "1,231",
+      "Arrests and Charges": "7,583",
+      "Court Movement": "511",
+      "asOf": "2026-11-25 10:3x PT",
+      "note": "counts as shown on the Radar list page, the Radar's own window; a sample, not a total of X; posts not opened"
+    }
+  },
+  "series": {
+    "murdaugh": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 19,
+        "x": "not counted"
+      }
+    ],
+    "clancy": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 24,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 10:30 PT",
+        "google": 14,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 20:33 PT",
+        "google": 14,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 06:29 PT",
+        "google": 14,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 10:32 PT",
+        "google": 12,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 14:29 PT",
+        "google": 11,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 18:30 PT",
+        "google": 11,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 12:40 PT",
+        "google": 11,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 16:01 PT",
+        "google": 12,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 17:56 PT",
+        "google": 11,
+        "x": "paste 5:53 PM: 1 post, 46.1K views (one account, unverified claim); sample, not a total"
+      },
+      {
+        "time": "2026-11-24 18:40 PT",
+        "google": 12,
+        "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 10:35 PT",
+        "google": 11,
+        "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 18:30 PT",
+        "google": 12,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 06:31 PT",
+        "google": 15,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 14:30 PT",
+        "google": 11,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 06:30 PT",
+        "google": 13,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 14:30 PT",
+        "google": 11,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 10:40 PT",
+        "google": 10,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 14:35 PT",
+        "google": 10,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      }
+    ],
+    "smith": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 10,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 10:30 PT",
+        "google": 8,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 20:33 PT",
+        "google": 8,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 06:29 PT",
+        "google": 5,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 10:32 PT",
+        "google": 5,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 14:29 PT",
+        "google": 4,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 18:30 PT",
+        "google": 4,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 12:40 PT",
+        "google": 3,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 16:01 PT",
+        "google": 5,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 17:56 PT",
+        "google": 3,
+        "x": "paste 5:53 PM: 0 posts in the owner's X list paste; sample, not a total"
+      },
+      {
+        "time": "2026-11-24 18:40 PT",
+        "google": 3,
+        "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 10:35 PT",
+        "google": 2,
+        "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 18:30 PT",
+        "google": 3,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 06:31 PT",
+        "google": 2,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 14:30 PT",
+        "google": 2,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 06:30 PT",
+        "google": 2,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 14:30 PT",
+        "google": 2,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 10:40 PT",
+        "google": 1,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 14:35 PT",
+        "google": 2,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      }
+    ],
+    "glossip": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 0,
+        "x": "not counted"
+      }
+    ],
+    "rinderknecht": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 34,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 10:30 PT",
+        "google": 8,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 20:33 PT",
+        "google": 6,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 06:29 PT",
+        "google": 2,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 10:32 PT",
+        "google": 2,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 14:29 PT",
+        "google": 2,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 18:30 PT",
+        "google": 2,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 12:40 PT",
+        "google": 1,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 16:01 PT",
+        "google": 2,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 17:56 PT",
+        "google": 1,
+        "x": "paste 5:53 PM: 0 posts in the owner's X list paste; sample, not a total"
+      },
+      {
+        "time": "2026-11-24 18:40 PT",
+        "google": 1,
+        "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 10:35 PT",
+        "google": 0,
+        "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 18:30 PT",
+        "google": 0,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 06:31 PT",
+        "google": 0,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 14:30 PT",
+        "google": 0,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 06:30 PT",
+        "google": 0,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 14:30 PT",
+        "google": 0,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 10:40 PT",
+        "google": 0,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 14:35 PT",
+        "google": 0,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      }
+    ],
+    "hall": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 28,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 10:30 PT",
+        "google": 1,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 20:33 PT",
+        "google": 1,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 06:29 PT",
+        "google": 0,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 10:32 PT",
+        "google": 0,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 14:29 PT",
+        "google": 0,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 18:30 PT",
+        "google": 1,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 12:40 PT",
+        "google": 1,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 16:01 PT",
+        "google": 1,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 17:56 PT",
+        "google": 1,
+        "x": "paste 5:53 PM: 1 post, 560 views (MK True Crime); sample, not a total"
+      },
+      {
+        "time": "2026-11-24 18:40 PT",
+        "google": 1,
+        "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 10:35 PT",
+        "google": 1,
+        "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 18:30 PT",
+        "google": 1,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 06:31 PT",
+        "google": 1,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 14:30 PT",
+        "google": 0,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 06:30 PT",
+        "google": 0,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 14:30 PT",
+        "google": 0,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 10:40 PT",
+        "google": 0,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 14:35 PT",
+        "google": 0,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      }
+    ],
+    "kosowski": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 56,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 10:30 PT",
+        "google": 9,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-22 20:33 PT",
+        "google": 8,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 06:29 PT",
+        "google": 4,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 10:32 PT",
+        "google": 4,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 14:29 PT",
+        "google": 4,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-23 18:30 PT",
+        "google": 4,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 12:40 PT",
+        "google": 2,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 16:01 PT",
+        "google": 4,
+        "x": "not counted"
+      },
+      {
+        "time": "2026-11-24 17:56 PT",
+        "google": 2,
+        "x": "paste 5:53 PM: 2 posts, top 634 views (Nov 23); sample, not a total"
+      },
+      {
+        "time": "2026-11-24 18:40 PT",
+        "google": 2,
+        "x": "radar list read 6:29 PM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 10:35 PT",
+        "google": 2,
+        "x": "radar list read 10:3x AM PT: count in the Radar's own window, a sample, not a total of X"
+      },
+      {
+        "time": "2026-11-25 18:30 PT",
+        "google": 2,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 06:31 PT",
+        "google": 1,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-26 14:30 PT",
+        "google": 1,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 06:30 PT",
+        "google": 1,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-11-27 14:30 PT",
+        "google": 1,
+        "x": "not read this run (X radar not opened); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 10:40 PT",
+        "google": 0,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      },
+      {
+        "time": "2026-12-02 14:35 PT",
+        "google": 0,
+        "x": "not read this run (X blocked by a security check); sample, not a total"
+      }
+    ],
+    "bhatt": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 4,
+        "x": "not counted"
+      }
+    ],
+    "kohberger": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 73,
+        "x": "not counted"
+      }
+    ],
+    "bridegan": [
+      {
+        "time": "2026-11-22 06:30 PT",
+        "google": 0,
+        "x": "not counted"
+      }
+    ]
+  },
+  "watchHits": [
+    {
+      "account": "Court TV @CourtTV",
+      "caseName": "Lacy Boles (GA v. Lacy Boles)",
+      "postUrl": "not captured (owner paste has no link)",
+      "postAge": "Nov 24; Radar Latest read 6:29 PM PT shows the post at 2,899 views, still no result in the post text",
+      "word": "verdict (jury back after a little less than five hours; the post does not give the result)",
+      "result": "Guilty of murder per East Idaho News, Swisher Post and Court TV trial updates (headline level, seen Nov 25 10:3x AM PT); needs a scored card and doctrine check before any card; none written"
+    },
+    {
+      "account": "Cathy Russon @cathyrusson",
+      "caseName": "Lacy Boles (GA v. Lacy Boles)",
+      "postUrl": "not captured",
+      "postAge": "Nov 24 about 5:05 PM PT",
+      "word": "verdict (from Order 262)",
+      "result": "Guilty of murder per East Idaho News, Swisher Post and Court TV trial updates (headline level, seen Nov 25 10:3x AM PT); needs a scored card and doctrine check before any card; none written"
+    },
+    {
+      "account": "not a watched account (seen in the paste)",
+      "caseName": "Beau Lamarre-Condon (Australia)",
+      "postUrl": "abc.net.au/news/2026-11-25 (ABC News); also Nine News and a post by Dr. Josie McSkimming on X, Nov 24 US time; SBS and 1News NZ confirm",
+      "postAge": "Nov 24 US time (Nov 25 Sydney)",
+      "word": "guilty"
+    },
+    {
+      "account": "Law&Crime @LawCrimeNetwork",
+      "caseName": "Bryce Stamper (old verdict, video recap)",
+      "postUrl": "not captured",
+      "postAge": "Nov 24",
+      "word": "found guilty (old verdict, 1 source, no card)"
+    },
+    {
+      "account": "Court TV @CourtTV",
+      "caseName": "Unnamed mother, guilty plea to abuse of a corpse, 7-year-old son with special needs (post gives no name; headline match to the Denver storage-unit case is a theory, not confirmed)",
+      "postUrl": "not captured",
+      "postAge": "about 17h before 6:30 AM PT Nov 26",
+      "word": "pleads guilty (a plea, not a verdict; 1 source, KSL, Fox 11 and 9News headlines seen by search; no card)"
+    }
+  ],
+  "lastFullDay": "2026-12-01",
+  "refreshedAt": "2026-12-02",
+  "refreshedText": "Wednesday, Dec. 2, 2026, 10:12 p.m. PT"
 }
