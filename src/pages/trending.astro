@@ -20,9 +20,16 @@ const lastWeekAvg = (vals) => Math.round(vals.slice(-7).reduce((a, b) => a + b, 
 const peakDay = (vals) => trends.days[vals.indexOf(Math.max(...vals))];
 // Order 1 (2026-11-27): the page stamp reads the newest data time on the page
 // (chart or case cards), and says which part was checked when.
-const chartIsNewer = String(trends.asOf) > String(data.updated);
-const pageUpdatedText = chartIsNewer ? trends.asOfText : data.updatedText;
-const pageUpdatedISO = chartIsNewer ? trends.asOf : data.updated;
+// Stamp rule (Dec 2, 2026): the page shows the date of the newest DATA, never just the run time.
+// If the chart's last full day is more than 2 days older than the refresh, say "Data as of <date>" in plain words.
+const dayNum = (iso) => Date.parse(String(iso) + 'T00:00:00Z') / 86400000;
+const chartLag = dayNum(trends.refreshedAt || trends.asOf) - dayNum(trends.lastFullDay);
+const chartIsStale = chartLag > 2;
+const newestDataISO = String(trends.lastFullDay) > String(data.updated) ? trends.lastFullDay : data.updated;
+const pageUpdatedISO = newestDataISO;
+const stampText = chartIsStale
+  ? `Data as of ${trends.asOfText}. The search chart is more than 2 days old. Case cards last checked ${data.updatedText}.`
+  : `Updated through ${trends.asOfText} (newest full day of search data). Case cards last checked ${data.updatedText}.`;
 const colors = ['#e0563b', '#6aa9ff', '#e6c04a', '#7bd88f', '#c792ea'];
 const jsonld = {
   "@context": "https://schema.org",
@@ -38,7 +45,18 @@ const jsonld = {
     <p class="evidence evidence--accent">Trending Now</p>
     <h1>The cases everyone's following.</h1>
     <p class="trend-lede">The cases getting attention right now, grouped by where each one is in its news cycle. <strong>Trending is not guilt:</strong> a case on this list is getting attention; that says nothing about who did what. Each one links to its court date, and to our victim-first case file where we have one.</p>
-    <p class="trend-stamp">Updated {pageUpdatedText}.{chartIsNewer && <> The search chart uses that data; the case cards were last checked {data.updatedText}.</>} {data.method}</p>
+    <p class="trend-stamp"><span id="trend-stamp" data-last-day={trends.lastFullDay} data-last-text={trends.asOfText} data-cards={data.updatedText}>{stampText}</span> {data.method}</p>
+    <script is:inline>
+      (function () {
+        try {
+          var el = document.getElementById('trend-stamp');
+          var last = Date.parse(el.getAttribute('data-last-day') + 'T00:00:00Z');
+          if ((Date.now() - last) / 86400000 > 3 && el.textContent.indexOf('Data as of') !== 0) {
+            el.textContent = 'Data as of ' + el.getAttribute('data-last-text') + '. The search chart is more than 2 days old. Case cards last checked ' + el.getAttribute('data-cards') + '.';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </section>
 
 
@@ -46,7 +64,7 @@ const jsonld = {
 
   <section class="wrap trend-combo">
     <h2 class="trend-combo__title">Who is rising right now</h2>
-    <p class="trend-chart__cap">Search interest, U.S., last 30 days (Google Trends, 100 = peak). Five cases with the most search interest in the past 7 days, on one shared scale. Data as of {trends.asOfText}. {trends.note}</p>
+    <p class="trend-chart__cap">Search interest, U.S., last 30 days (Google Trends, 100 = peak). Five cases with the most search interest in the past 7 days, on one shared scale. Last full day {trends.asOfText}. {trends.note}</p>
     <svg class="trend-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Line chart of Google Trends search interest in the U.S. over the last 30 days for five cases">
       {[0, 25, 50, 75, 100].map((g) => (<g><line x1={PL} x2={W - PR} y1={py(g)} y2={py(g)} class="trend-grid-line" /><text x={PL - 4} y={py(g) + 3} class="trend-axis" text-anchor="end">{g}</text></g>))}
       {ticks.map((t) => (<text x={px(t)} y={H - 6} class="trend-axis" text-anchor={tickAnchor(t)}>{trends.days[t]}</text>))}
@@ -71,7 +89,7 @@ const jsonld = {
                   {ticks.map((t) => (<text x={px(t)} y={H - 6} class="trend-axis" text-anchor={tickAnchor(t)}>{trends.days[t]}</text>))}
                   <path d={line(trends.solo[c.trendKey])} fill="none" stroke="#e0563b" stroke-width="2" stroke-linejoin="round" />
                 </svg>
-                <figcaption>Search interest, U.S., last 30 days (Google Trends; 100 = this case&rsquo;s own peak, {peakDay(trends.solo[c.trendKey])}). As of {trends.asOf}.</figcaption>
+                <figcaption>Search interest, U.S., last 30 days (Google Trends; 100 = this case&rsquo;s own peak, {peakDay(trends.solo[c.trendKey])}). Last full day {trends.asOf}.</figcaption>
               </figure>
             )}
             <span class="trend-card__status">{c.status}</span> <CertaintyBadge level={c.certainty || 'unconfirmed'} checked={c.checked || 'Nov. 21'} />
