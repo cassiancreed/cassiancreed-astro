@@ -7,6 +7,12 @@ import data from '../data/good-news.json';
 // "updated", "updatedText" and "windowText", and keep each fact traced to its
 // linked sources. Case wording follows docs/NEP-Case-Handling-Doctrine-v2.0.md
 // (a charged person is "charged, not convicted" in every line, title and alt).
+// Stamp rule (owner, Dec 2, 2026): the stamp is the newest data date. If the data
+// is more than 2 days old at build time it reads "Data as of ...", never "Updated".
+const buildAgeDays = (Date.now() - new Date(data.updated + 'T12:00:00Z').getTime()) / 86400000;
+const stampText = buildAgeDays > 2
+  ? `Data as of ${data.updatedText}.`
+  : `Updated ${data.updatedText}.`;
 const title = 'Good News in Cold Cases | Cassian Creed';
 const description = 'Cold case wins, checked and sourced: names given back to the unidentified and old cases that move forward in court.';
 const jsonld = pageSchema({
@@ -23,7 +29,20 @@ const jsonld = pageSchema({
     <p class="evidence evidence--accent">Good News</p>
     <h1>Good News in Cold Cases</h1>
     <p class="gn-lede">Not every true crime story ends in more pain. Here, a lost name comes back, or an old case finally moves to court. We link every source, so you can check us.</p>
-    <p class="gn-stamp">Updated <time datetime={data.updated}>{data.updatedText}</time>. Covers {data.windowText}.</p>
+    <p class="gn-stamp" id="gn-stamp" data-updated={data.updated}>{stampText} Covers {data.windowText}.</p>
+    <script is:inline>
+      (function () {
+        try {
+          var el = document.getElementById('gn-stamp');
+          if (!el) return;
+          var d = new Date(el.getAttribute('data-updated') + 'T12:00:00Z');
+          var age = (Date.now() - d.getTime()) / 86400000;
+          if (age > 3 && el.textContent.indexOf('Data as of') !== 0) {
+            el.textContent = el.textContent.replace(/^Updated /, 'Data as of ');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </section>
 
   <section class="wrap gn-list" aria-label="This week's good news">
