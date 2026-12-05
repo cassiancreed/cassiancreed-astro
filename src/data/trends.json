@@ -558,7 +558,7 @@
     "bhatt": "Naresh Bhatt",
     "smith": "Susan Smith"
   },
-  "runNote": "Dec. 5, 6:5x a.m. PT scheduled refresh (Lieutenant). Google Trends (U.S., past 30 days): two five-term comparisons (Lindsay Clancy, Susan Smith, Kohberger, Alex Murdaugh, Naresh Bhatt; and Susan Smith, Lindsay Clancy, Jonathan Rinderknecht, Dwain Hall, Tomasz Kosowski) plus one search per case for the single-case charts, all read through Dec. 4. Google's window moved one day (now Nov. 5 to Dec. 4 charted) and re-scaled a number of earlier points by 1 to 3. Partial Dec. 5 points (shared scale: Clancy 9, Smith 1, Kohberger 4, Murdaugh 1, Bhatt 1; Rinderknecht 0, Hall 0, Kosowski 0) are in the run series only. Kohberger's Dec. 4 spike (single-case chart 100; shared scale 5) is the rising topic 'Bryan Kohberger: Inside the Idaho Murders' (a TV program); cause not confirmed, no card change. Top five by past-7-day interest are unchanged: Clancy, Smith, Kohberger, Murdaugh, Bhatt. Rule: the chart's last full day must match lastFullDay, and the page stamp shows that date.",
+  "runNote": "Dec. 5, 6:3x a.m. PT scheduled refresh (Lieutenant). Google Trends (U.S., past 30 days): two five-term comparisons (Lindsay Clancy, Susan Smith, Kohberger, Alex Murdaugh, Naresh Bhatt; and Susan Smith, Lindsay Clancy, Jonathan Rinderknecht, Dwain Hall, Tomasz Kosowski) plus one search per case for the single-case charts, all read through Dec. 4. Google's window moved one day (now Nov. 5 to Dec. 4 charted) and re-scaled a number of earlier points by 1 to 3. Partial Dec. 5 points (shared scale: Clancy 9, Smith 1, Kohberger 4, Murdaugh 1, Bhatt 1; Rinderknecht 0, Hall 0, Kosowski 0) are in the run series only. Kohberger's Dec. 4 spike (single-case chart 100; shared scale 5) is the rising topic 'Bryan Kohberger: Inside the Idaho Murders' (a TV program); cause not confirmed, no card change. Top five by past-7-day interest are unchanged: Clancy, Smith, Kohberger, Murdaugh, Bhatt. Rule: the chart's last full day must match lastFullDay, and the page stamp shows that date.",
   "xRadar": {
     "asOf": "2026-11-24",
     "status": "Radar list read by the Lieutenant at 6:29 PM PT (Order 282), Court Movement on Latest; counts are the Radar's own window, a sample, not a total of X",
@@ -637,7 +637,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -754,7 +754,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 9,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -871,7 +871,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -888,7 +888,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 0,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1005,7 +1005,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 0,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1122,7 +1122,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 0,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1239,7 +1239,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1261,7 +1261,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1283,7 +1283,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 4,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1300,7 +1300,7 @@
         "x": "radar list counts read 6:3x AM PT (posts not opened); sample, not a total"
       },
       {
-        "time": "2026-12-05 06:5x PT",
+        "time": "2026-12-05 06:3x PT",
         "google": 0,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1363,5 +1363,5 @@
   ],
   "lastFullDay": "2026-12-04",
   "refreshedAt": "2026-12-05",
-  "refreshedText": "Saturday, Dec. 5, 2026, 6:5x a.m. PT"
+  "refreshedText": "Saturday, Dec. 5, 2026, 6:3x a.m. PT"
 }
