@@ -26,6 +26,19 @@ const rows = [
   { d:'2026-12-03', t:'All day', ch:'Hulu', show:'Meet, Marry, Murder, season 2 arrives (older show)', src:2 },
   { d:'2026-12-04', t:'All day', ch:'Netflix', show:'Who Killed the Banker’s Widow? (documentary, Spain)', src:2 },
   { d:'2026-12-04', t:'10:16 PM', ch:'NBC', show:'Dateline NBC (title not yet announced)', src:2, tba:true },
+  // Dec 5-11 rows checked Sat Dec 5, 2026 (about 9:40 PM PT) against the CBS 48 Hours page, Paramount Press Express,
+  // DIRECTV Insider "On TV Today" and TV Passport channel listings. lvl 'reported' = two listings agree.
+  { d:'2026-12-05', t:'9:00 PM', ch:'CBS', show:'48 Hours (new episode)', src:2, lvl:'reported', checked:'Dec. 5' },
+  { d:'2026-12-05', t:'10:00 PM', ch:'CBS', show:'48 Hours (new episode, Erin Moriarty reports)', src:2, lvl:'reported', checked:'Dec. 5' },
+  { d:'2026-12-05', t:'9:00 PM', ch:'Oxygen', show:'Prosecuting Evil with Kelly Siegler: "Point of View" (new)', src:1, lvl:'unconfirmed', checked:'Dec. 5' },
+  { d:'2026-12-05', t:'10:00 PM', ch:'Oxygen', show:'Homicide for the Holidays: "The Last New Year" (new)', src:1, lvl:'unconfirmed', checked:'Dec. 5' },
+  { d:'2026-12-06', t:'9:00 PM', ch:'Oxygen', show:'Snapped: Killer Moms', src:1, lvl:'unconfirmed', checked:'Dec. 5' },
+  { d:'2026-12-06', t:'10:00 PM', ch:'Oxygen', show:'Catfish Murders: "The Man Behind the Profile"', src:1, lvl:'unconfirmed', checked:'Dec. 5' },
+  { d:'2026-12-08', t:'9:00 PM', ch:'Investigation Discovery', show:'Deadly Women 2.0: "Happily Never After" (new)', src:2, lvl:'reported', checked:'Dec. 5' },
+  { d:'2026-12-08', t:'10:00 PM', ch:'Investigation Discovery', show:'I Want to Kill My Boss: "The Missing Horseman" (new)', src:1, lvl:'unconfirmed', checked:'Dec. 5' },
+  { d:'2026-12-09', t:'9:00 PM', ch:'Investigation Discovery', show:'Andrew Tate: Toxic Empire: "Toxic Takedown" (about allegations against him)', src:1, lvl:'unconfirmed', checked:'Dec. 5' },
+  { d:'2026-12-09', t:'10:00 PM', ch:'Investigation Discovery', show:'Staged: Deadly Deceptions: "Missing Kayaker"', src:1, lvl:'unconfirmed', checked:'Dec. 5' },
+  { d:'2026-12-11', t:'10:00 PM', ch:'NBC', show:'Dateline NBC (title not yet announced)', src:1, tba:true, lvl:'unconfirmed', checked:'Dec. 5' },
   { d:'2026-12-12', t:'All day', ch:'Netflix', show:'Phoenix Jones: The Rise and Fall of a Real Life Superhero (Seattle)', src:2 },
   { d:'2026-12-16', t:'All day', ch:'Netflix', show:'A Deadly Affair: The Pamela Smart Story (documentary)', case:'Pamela Smart', src:2 },
   { d:'2026-12-28', t:'All day', ch:'Prime Video', show:'One Night in Idaho: Catching a Killer', case:'The Idaho student murders', link:'/post/what-happened-in-the-idaho-student-murders-the-bryan-kohberger-case-explained/', src:2, later:true },
@@ -41,7 +54,7 @@ const weekHas = w => rows.some(r => w.days.includes(r.d));
 // Certainty (checked Nov 21, 2026 against the Court Date Watcher schedule): air dates are seat-reported, so every row starts Unconfirmed.
 // A row is Reported only where that schedule lists two independent sources for it.
 const REPORTED = ['Sarah Mattered','Terror in the Toy Store','Jade Benning'];
-const level = r => REPORTED.some(t => r.show.includes(t)) ? 'reported' : 'unconfirmed';
+const level = r => r.lvl || (REPORTED.some(t => r.show.includes(t)) ? 'reported' : 'unconfirmed');
 const timeKey = r => r.t==='All day' ? 0 : (()=>{const m=r.t.match(/(\d+):(\d+) (AM|PM)/);return ((+m[1]%12)+(m[3]==='PM'?12:0))*60+ +m[2];})();
 ---
 <Base title="Watch Guide | Cassian Creed" description="Upcoming true crime on TV and streaming, laid out like a cable guide.">
@@ -75,7 +88,7 @@ const timeKey = r => r.t==='All day' ? 0 : (()=>{const m=r.t.match(/(\d+):(\d+) 
                           <strong>{r.show}</strong>
                           {r.case && <em class="wg-case">Case: {r.link ? <a href={r.link}>{r.case}</a> : r.case}</em>}
                           {r.spike && <em class="wg-spike">{r.spike} <a href={r.calLink}>Court dates &rarr;</a></em>}
-                          <span class="wg-src"><CertaintyBadge level={level(r)} checked="Nov. 21" /></span>
+                          <span class="wg-src"><CertaintyBadge level={level(r)} checked={r.checked || 'Nov. 21'} /></span>
                         </div>
                       )) : <span class="wg-none" aria-label="nothing listed">&ndash;</span>}</td>;
                     })}
