@@ -379,7 +379,7 @@
       29,
       19,
       16,
-      19,
+      18,
       16,
       17,
       64,
@@ -389,13 +389,13 @@
       20,
       16,
       16,
+      12,
       13,
-      13,
-      13,
-      14,
+      12,
       14,
       12,
-      10,
+      13,
+      11,
       11,
       12,
       11,
@@ -432,7 +432,7 @@
       2,
       2,
       2,
-      2,
+      1,
       1
     ],
     "kohberger": [
@@ -453,7 +453,7 @@
       1,
       2,
       2,
-      1,
+      2,
       1,
       1,
       1,
@@ -478,7 +478,7 @@
       7,
       3,
       2,
-      2,
+      1,
       1,
       2,
       2,
@@ -529,7 +529,7 @@
       0,
       0,
       0,
-      1
+      0
     ]
   },
   "top5": [
@@ -558,7 +558,7 @@
     "bhatt": "Naresh Bhatt",
     "smith": "Susan Smith"
   },
-  "runNote": "Dec. 6, 6:3x a.m. PT scheduled refresh (Lieutenant). Google Trends (U.S., past 30 days): two five-term comparisons (Lindsay Clancy, Susan Smith, Bryan Kohberger, Alex Murdaugh, Naresh Bhatt; and Susan Smith, Lindsay Clancy, Jonathan Rinderknecht, Dwain Hall, Tomasz Kosowski) plus ten single-case charts, read through Dec. 5 (last full day); window moved to Nov. 6 to Dec. 5 charted. Google re-scaled some earlier points by 1 to 3. Partial Dec. 6 points (Clancy 9, Smith 1, Kohberger 3, Murdaugh 1, Bhatt 1; Rinderknecht 0, Hall 0, Kosowski 0, Glossip 0, Bridegan 0) are in the run series only. Kohberger's single-case chart peaked Dec. 4 (100; Google lists the TV program Inside the Idaho Murders as a rising topic, cause not confirmed). Top five by past-7-day interest are unchanged: Clancy, Smith, Kohberger, Murdaugh, Bhatt. Verdict watch: 0 hits, 3 accounts read. Rule: the chart's last full day must match lastFullDay, and the page stamp shows that date.",
+  "runNote": "Dec. 6, 3:1x p.m. PT scheduled refresh (Lieutenant, 2:28 PM slot). Google Trends (U.S., past 30 days): one five-term comparison (Lindsay Clancy, Susan Smith, Bryan Kohberger, Alex Murdaugh, Naresh Bhatt), read through Dec. 5 (last full day, unchanged). Google re-scaled 10 earlier points by 1 (Clancy, Smith, Kohberger, Murdaugh, Bhatt; largest change 2). The second comparison and the single-case charts were not re-pulled this run. Partial Dec. 6 points (Clancy 8, Smith 1, Kohberger 3, Murdaugh 1, Bhatt 0) are in the run series only. Top five by past-7-day interest are unchanged: Clancy, Smith, Kohberger, Murdaugh, Bhatt. Verdict watch: 0 hits, 3 accounts read. Rule: the chart's last full day must match lastFullDay, and the page stamp shows that date.",
   "xRadar": {
     "asOf": "2026-11-24",
     "status": "Radar list read by the Lieutenant at 6:29 PM PT (Order 282), Court Movement on Latest; counts are the Radar's own window, a sample, not a total of X",
@@ -648,6 +648,11 @@
       },
       {
         "time": "2026-12-06 06:3x PT",
+        "google": 1,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-06 15:1x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -777,6 +782,11 @@
         "time": "2026-12-06 06:3x PT",
         "google": 9,
         "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-06 15:1x PT",
+        "google": 8,
+        "x": "X radar not read this run; sample, not a total"
       }
     ],
     "smith": [
@@ -902,6 +912,11 @@
       },
       {
         "time": "2026-12-06 06:3x PT",
+        "google": 1,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-06 15:1x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1339,6 +1354,11 @@
         "time": "2026-12-06 06:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-06 15:1x PT",
+        "google": 0,
+        "x": "X radar not read this run; sample, not a total"
       }
     ],
     "kohberger": [
@@ -1369,6 +1389,11 @@
       },
       {
         "time": "2026-12-06 06:3x PT",
+        "google": 3,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-06 15:1x PT",
         "google": 3,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1461,5 +1486,5 @@
   ],
   "lastFullDay": "2026-12-05",
   "refreshedAt": "2026-12-06",
-  "refreshedText": "Sunday, Dec. 6, 2026, 6:3x a.m. PT"
+  "refreshedText": "Sunday, Dec. 6, 2026, 3:1x p.m. PT"
 }
