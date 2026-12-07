@@ -387,7 +387,7 @@
       19,
       20,
       15,
-      15,
+      16,
       13,
       13,
       13,
@@ -395,13 +395,13 @@
       13,
       13,
       11,
-      10,
-      12,
       11,
       12,
       11,
+      11,
+      12,
       9,
-      8
+      9
     ],
     "smith": [
       1,
@@ -415,9 +415,9 @@
       8,
       7,
       8,
-      17,
+      16,
       100,
-      58,
+      59,
       15,
       10,
       5,
@@ -437,44 +437,44 @@
     ],
     "kohberger": [
       2,
-      2,
-      2,
-      1,
-      2,
-      2,
-      2,
-      2,
-      2,
-      1,
-      1,
-      2,
-      1,
-      1,
-      2,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      2,
-      2,
-      1,
-      1,
-      2,
-      2,
-      5,
       3,
-      3
+      2,
+      2,
+      2,
+      3,
+      2,
+      3,
+      3,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      6,
+      4,
+      4
     ],
     "murdaugh": [
       1,
       1,
+      2,
+      2,
       1,
       2,
-      0,
-      1,
-      7,
+      6,
       3,
       2,
       2,
@@ -505,14 +505,14 @@
       8,
       19,
       23,
-      7,
+      6,
       3,
       4,
       2,
       1,
       1,
-      1,
-      1,
+      2,
+      2,
       2,
       1,
       1,
@@ -529,7 +529,7 @@
       0,
       0,
       1,
-      0
+      1
     ]
   },
   "top5": [
@@ -558,7 +558,7 @@
     "bhatt": "Naresh Bhatt",
     "smith": "Susan Smith"
   },
-  "runNote": "Dec. 7, 6:3x a.m. PT scheduled refresh (Lieutenant, 6:28 AM slot). Google Trends (U.S., past 30 days): one five-term comparison (Lindsay Clancy, Susan Smith, Bryan Kohberger, Alex Murdaugh, Naresh Bhatt) plus 10 single-case charts, read through Dec. 6 (last full day). The window moved one day (Nov. 7 to Dec. 6); Google re-scaled a number of earlier points by 1 to 4 in the single-case charts. Partial Dec. 7 points (Clancy 8, Smith 1, Kohberger 2, Murdaugh 1, Bhatt 1; single-chart Rinderknecht 0, Hall 0, Kosowski 2, Glossip 0, Bridegan 0) are in the run series only. Kohberger stays elevated after Dec. 4 (100 on the single chart, 54 on Dec. 6); rising topic is the Bryan Kohberger: Inside the Idaho Murders TV program, cause not confirmed. Verdict watch: 0 hits, 3 accounts read. Rule: the chart's last full day must match lastFullDay, and the page stamp shows that date.",
+  "runNote": "Dec. 7, 2:3x p.m. PT scheduled refresh (Lieutenant, 2:28 PM slot). Google Trends (U.S., past 30 days): one five-term comparison (Lindsay Clancy, Susan Smith, Kohberger, Alex Murdaugh, Naresh Bhatt), read through Dec. 6 (last full day). The window is unchanged (Nov. 7 to Dec. 6); Google re-scaled 36 earlier points by 1 (mostly Kohberger Nov. 8 to Dec. 1, up 1; Clancy Nov. 22, Nov. 30, Dec. 3, Dec. 4, Dec. 6; Smith Nov. 18, Nov. 20; Murdaugh Nov. 9 to 13; Bhatt Nov. 12, Nov. 18, Nov. 19, Dec. 6). Partial Dec. 7 points (Clancy 8, Smith 1, Kohberger 3, Murdaugh 1, Bhatt 0) are in the run series only. Single-case charts were not re-pulled this run. Verdict watch: 1 hit, 3 accounts read (Court TV: Franke and Hildebrandt parole hearings, not a verdict, no card; Law&Crime: Dwain Hall verdict recap, case already tracked; Russon 0). Rule: the chart's last full day must match lastFullDay, and the page stamp shows that date.",
   "xRadar": {
     "asOf": "2026-11-24",
     "status": "Radar list read by the Lieutenant at 6:29 PM PT (Order 282), Court Movement on Latest; counts are the Radar's own window, a sample, not a total of X",
@@ -658,6 +658,11 @@
       },
       {
         "time": "2026-12-07 06:3x PT",
+        "google": 1,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-07 14:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -797,6 +802,11 @@
         "time": "2026-12-07 06:3x PT",
         "google": 8,
         "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-07 14:3x PT",
+        "google": 8,
+        "x": "X radar not read this run; sample, not a total"
       }
     ],
     "smith": [
@@ -932,6 +942,11 @@
       },
       {
         "time": "2026-12-07 06:3x PT",
+        "google": 1,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-07 14:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1399,6 +1414,11 @@
         "time": "2026-12-07 06:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-07 14:3x PT",
+        "google": 0,
+        "x": "X radar not read this run; sample, not a total"
       }
     ],
     "kohberger": [
@@ -1440,6 +1460,11 @@
       {
         "time": "2026-12-07 06:3x PT",
         "google": 2,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-07 14:3x PT",
+        "google": 3,
         "x": "X radar not read this run; sample, not a total"
       }
     ],
@@ -1532,9 +1557,17 @@
       "postAge": "Dec 4, about 1 day before the 2:3x PM PT read",
       "word": "not guilty (a plea at arraignment, not a verdict)",
       "result": "One source (Law&Crime post). Not in trends.json; a plea, not a verdict, so it is not a verdict trigger; no card, no fact-check run"
+    },
+    {
+      "account": "Court TV @CourtTV",
+      "caseName": "Ruby Franke and Jodi Hildebrandt (Utah parole hearings)",
+      "postUrl": "not captured (X search page text has no link)",
+      "postAge": "Dec 7, about 6 hours before the 2:3x PM PT read",
+      "word": "guilty, sentenced (background text only: guilty plea and Feb 2024 sentence; the post is about a parole hearing, not a new verdict)",
+      "result": "One source (Court TV post). Not in trends.json; a parole hearing for an old sentence, not a verdict trigger; no card, no fact-check run"
     }
   ],
   "lastFullDay": "2026-12-06",
   "refreshedAt": "2026-12-07",
-  "refreshedText": "Monday, Dec. 7, 2026, 6:3x a.m. PT"
+  "refreshedText": "Monday, Dec. 7, 2026, 2:3x p.m. PT"
 }
