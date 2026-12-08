@@ -376,32 +376,32 @@
       15,
       28,
       18,
-      16,
+      15,
       18,
       16,
-      16,
+      15,
       61,
       30,
       16,
       18,
       20,
+      16,
       15,
+      13,
+      12,
+      13,
       15,
       13,
-      13,
-      13,
-      13,
-      13,
-      13,
-      11,
-      10,
       12,
       10,
       11,
+      12,
+      10,
       11,
-      9,
+      10,
+      10,
       8,
-      8
+      9
     ],
     "smith": [
       1,
@@ -417,10 +417,10 @@
       16,
       100,
       57,
-      14,
+      15,
       9,
-      5,
       4,
+      3,
       3,
       2,
       2,
@@ -429,7 +429,7 @@
       2,
       2,
       2,
-      1,
+      2,
       1,
       1,
       1,
@@ -472,10 +472,10 @@
       1,
       2,
       1,
-      2,
+      1,
       6,
       3,
-      1,
+      2,
       1,
       2,
       1,
@@ -502,7 +502,7 @@
     "bhatt": [
       5,
       8,
-      19,
+      18,
       22,
       6,
       3,
@@ -517,19 +517,19 @@
       1,
       0,
       1,
-      1,
-      0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
       0,
       0,
       1,
       1,
-      0
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
     ]
   },
   "top5": [
@@ -558,7 +558,7 @@
     "bhatt": "Naresh Bhatt",
     "smith": "Susan Smith"
   },
-  "runNote": "Dec. 8, 6:3x a.m. PT scheduled refresh (Lieutenant, 6:28 AM slot). Google Trends (U.S., past 30 days): one five-term comparison (Lindsay Clancy, Susan Smith, Kohberger, Alex Murdaugh, Naresh Bhatt) plus 10 single-case charts, read through Dec. 7 (last full day). The window moved one day (Nov. 8 to Dec. 7 charted); Google re-scaled many earlier points by 1 to 4. Partial Dec. 8 points (Clancy 9, Smith 1, Kohberger 6, Murdaugh 1, Bhatt 1; singles Rinderknecht 4, Hall 5, Kosowski 3, Glossip 0, Bridegan 0) are in the run series only; Kohberger Dec. 4 to 8 runs high on the solo chart (100, 66, 61, 54, partial 99), related rising topic is the TV program Bryan Kohberger: Inside the Idaho Murders, cause not confirmed. Verdict watch: 0 new hits, 3 accounts read (Court TV: Franke and Hildebrandt parole hearings, already logged; Law&Crime: Dwain Hall verdict recap, case already tracked; Russon 0). No card wording changed. Rule: the chart's last full day must match lastFullDay, and the page stamp shows that date.",
+  "runNote": "Dec. 8, 2:3x p.m. PT scheduled refresh (Lieutenant, 2:28 PM slot). Google Trends (U.S., past 30 days): one five-term comparison (Lindsay Clancy, Susan Smith, Kohberger, Alex Murdaugh, Naresh Bhatt), read through Dec. 7 (last full day); window unchanged (Nov. 8 to Dec. 7 charted). Google re-scaled 20 shared points by 1 (clancy Nov 12 16 to 15, clancy Nov 15 16 to 15, clancy Nov 21 15 to 16, clancy Nov 24 13 to 12, clancy Nov 26 13 to 15, clancy Nov 28 13 to 12, clancy Nov 29 11 to 10, clancy Nov 30 10 to 11, clancy Dec 4 11 to 10, clancy Dec 5 9 to 10, clancy Dec 7 8 to 9, smith Nov 21 14 to 15, smith Nov 23 5 to 4, smith Nov 24 4 to 3, smith Dec 3 1 to 2, murdaugh Nov 12 2 to 1, murdaugh Nov 15 1 to 2, bhatt Nov 10 19 to 18, bhatt Nov 25 1 to 0, bhatt Dec 7 0 to 1). Single-case charts not re-pulled this run. Partial Dec. 8 points (Clancy 8, Smith 1, Kohberger 5, Murdaugh 1, Bhatt 1) are in the run series only. Verdict watch: 0 new hits, 3 accounts read (Court TV: Franke and Hildebrandt parole hearings, already logged; Law&Crime: Dwain Hall verdict recap, case already tracked; Russon 0). No card wording changed. Rule: the chart's last full day must match lastFullDay, and the page stamp shows that date.",
   "xRadar": {
     "asOf": "2026-11-24",
     "status": "Radar list read by the Lieutenant at 6:29 PM PT (Order 282), Court Movement on Latest; counts are the Radar's own window, a sample, not a total of X",
@@ -668,6 +668,11 @@
       },
       {
         "time": "2026-12-08 6:3x PT",
+        "google": 1,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-08 14:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -817,6 +822,11 @@
         "time": "2026-12-08 6:3x PT",
         "google": 9,
         "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-08 14:3x PT",
+        "google": 8,
+        "x": "X radar not read this run; sample, not a total"
       }
     ],
     "smith": [
@@ -962,6 +972,11 @@
       },
       {
         "time": "2026-12-08 6:3x PT",
+        "google": 1,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-08 14:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -1459,6 +1474,11 @@
         "time": "2026-12-08 6:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-08 14:3x PT",
+        "google": 1,
+        "x": "X radar not read this run; sample, not a total"
       }
     ],
     "kohberger": [
@@ -1510,6 +1530,11 @@
       {
         "time": "2026-12-08 6:3x PT",
         "google": 6,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-08 14:3x PT",
+        "google": 5,
         "x": "X radar not read this run; sample, not a total"
       }
     ],
@@ -1619,5 +1644,5 @@
   ],
   "lastFullDay": "2026-12-07",
   "refreshedAt": "2026-12-08",
-  "refreshedText": "Tuesday, Dec. 8, 2026, 6:3x a.m. PT"
+  "refreshedText": "Tuesday, Dec. 8, 2026, 2:3x p.m. PT"
 }
