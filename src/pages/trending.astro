@@ -5,7 +5,19 @@ import trends from '../data/trends.json';
 import CertaintyBadge from '../components/CertaintyBadge.astro';
 import CertaintyLegend from '../components/CertaintyLegend.astro';
 const trending = data.cases;
-const phases = data.phases.map((ph) => ({ ...ph, cases: trending.filter((c) => c.phase === ph.key) })).filter((ph) => ph.cases.length);
+// Weekly rank (Dec 9, 2026): cases are ranked by this week's Google search interest (weekAvg, one shared scale).
+// Ties share a rank and keep their file order. Medals go only to an untied rank 1, 2 or 3.
+const weekly = data.weekly;
+const byInterest = [...trending].sort((a, b) => b.weekAvg - a.weekAvg);
+const rankOf = (c) => 1 + trending.filter((x) => x.weekAvg > c.weekAvg).length;
+const isTied = (c) => trending.filter((x) => x.weekAvg === c.weekAvg).length > 1;
+const rankLabel = (c) => `${isTied(c) ? 'T-' : '#'}${rankOf(c)}`;
+const avgText = (c) => (c.weekAvg < 1 ? 'under 1' : String(c.weekAvg));
+const MEDALS = { 1: { icon: '🥇', word: 'Gold', cls: 'gold' }, 2: { icon: '🥈', word: 'Silver', cls: 'silver' }, 3: { icon: '🥉', word: 'Bronze', cls: 'bronze' } };
+const medalOf = (c) => (isTied(c) ? null : MEDALS[rankOf(c)] || null);
+const podium = byInterest.filter((c) => medalOf(c));
+const caseHref = (c) => (c.explainer ? c.explainer : `/court-calendar/#${c.courtId}`);
+const phases = data.phases.map((ph) => ({ ...ph, cases: byInterest.filter((c) => c.phase === ph.key) })).filter((ph) => ph.cases.length);
 
 const W = 560, H = 150, PL = 30, PR = 10, PT = 10, PB = 22;
 const n = trends.days.length;
@@ -44,7 +56,7 @@ const jsonld = {
   <section class="hero wrap">
     <p class="evidence evidence--accent">Trending Now</p>
     <h1>The cases everyone's following.</h1>
-    <p class="trend-lede">The cases getting attention right now, grouped by where each one is in its news cycle. <strong>Trending is not guilt:</strong> a case on this list is getting attention; that says nothing about who did what. Each one links to its court date, and to our victim-first case file where we have one.</p>
+    <p class="trend-lede">The cases getting attention right now, ranked by this week&rsquo;s search interest and grouped by where each one is in its news cycle. <strong>Trending is not guilt:</strong> a case on this list is getting attention; that says nothing about who did what. Each one links to its court date, and to our victim-first case file where we have one.</p>
     <p class="trend-stamp"><span id="trend-stamp" data-last-day={trends.lastFullDay} data-last-text={trends.asOfText} data-cards={data.updatedText}>{stampText}</span> {data.method}</p>
     <script is:inline>
       (function () {
@@ -59,6 +71,23 @@ const jsonld = {
     </script>
   </section>
 
+
+  <section class="wrap trend-podium" aria-labelledby="podium-title">
+    <h2 class="trend-podium__title" id="podium-title">This week&rsquo;s top 3</h2>
+    <p class="trend-chart__cap">Ranked by average Google search interest in the U.S. over the past 7 days ({weekly.window}). Attention is not guilt, and it is not a verdict.</p>
+    <ol class="trend-podium__list">
+      {podium.map((c) => { const m = medalOf(c); return (
+        <li class={`trend-podium__card trend-podium__card--${m.cls}`}>
+          <span class="trend-medal"><span aria-hidden="true">{m.icon}</span> {m.word}</span>
+          <h3 class="trend-podium__name"><a href={caseHref(c)}>{c.title}</a></h3>
+          <p class="trend-card__status">{c.status}</p>
+          <p class="trend-podium__avg">Search interest this week: <strong>{avgText(c)}</strong> on a 0&ndash;100 scale</p>
+          {c.podiumNote && <p class="trend-podium__note">{c.podiumNote}</p>}
+          <p class="trend-card__links">{c.explainer && <a class="trend-card__cta" href={c.explainer}>Read the case file &rarr;</a>} <a class="trend-card__cta" href={`/court-calendar/#${c.courtId}`}>{c.linkLabel || "Court date"} &rarr;</a></p>
+        </li>
+      ); })}
+    </ol>
+  </section>
 
   <div class="wrap"><CertaintyLegend /></div>
 
@@ -92,7 +121,7 @@ const jsonld = {
                 <figcaption>Search interest, U.S., last 30 days (Google Trends; 100 = this case&rsquo;s own peak, {peakDay(trends.solo[c.trendKey])}). Last full day {trends.asOf}.</figcaption>
               </figure>
             )}
-            <span class="trend-card__status">{c.status}</span> <CertaintyBadge level={c.certainty || 'unconfirmed'} checked={c.checked || 'Nov. 21'} />
+            <span class="trend-rank" title={`Ranked by Google search interest, U.S., past 7 days (average ${avgText(c)})`}>{medalOf(c) ? <><span aria-hidden="true">{medalOf(c).icon}</span> {medalOf(c).word} &middot; </> : null}{rankLabel(c)} this week</span> <span class="trend-card__status">{c.status}</span> <CertaintyBadge level={c.certainty || 'unconfirmed'} checked={c.checked || 'Nov. 21'} />
             <h3 class="trend-card__title">{c.explainer ? <a href={c.explainer}>{c.title}</a> : c.title}</h3>
             <p class="trend-card__why">{c.why}</p>
             <p class="trend-card__links">{c.explainer && <a class="trend-card__cta" href={c.explainer}>Read the case file &rarr;</a>} <a class="trend-card__cta" href={`/court-calendar/#${c.courtId}`}>{c.linkLabel || "Court date"} &rarr;</a> {c.sourceUrl && <a class="trend-card__cta" href={c.sourceUrl} rel="noopener">{c.sourceLabel || "Official source"} &rarr;</a>}</p>
@@ -101,6 +130,17 @@ const jsonld = {
       </ul>
     </section>
   ))}
+
+  <section class="wrap trend-howrank">
+    <h2 class="trend-howrank__title">How we rank</h2>
+    <p class="trend-chart__cap">Source: {weekly.source}. Window: {weekly.window}. Read {weekly.readAtText}. {weekly.method}</p>
+    <ol class="trend-howrank__list">
+      {byInterest.map((c) => (<li value={rankOf(c)}><a href={caseHref(c)}>{c.title}</a> <em>(average {avgText(c)})</em></li>))}
+    </ol>
+    <p class="trend-chart__cap">Check the numbers yourself:{' '}
+      {weekly.comparisons.map((x, i) => (<><a href={x.url} rel="noopener">{x.label}</a>{i < weekly.comparisons.length - 1 ? ' · ' : ''}</>))}.
+      Google Trends can shift by a point or two when you reload it.</p>
+  </section>
 
   <section class="wrap trend-dossier">
     <div class="trend-dossier__inner">
@@ -120,6 +160,23 @@ const jsonld = {
   </section>
 
   <style>
+    .trend-podium{padding:10px 0 6px}
+    .trend-podium__title,.trend-howrank__title{font-family:var(--serif);font-weight:600;font-size:26px;margin:14px 0 4px}
+    .trend-podium__list{list-style:none;padding:0;margin:10px 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .trend-podium__card{background:var(--bg-2);border:1px solid var(--line);border-top:4px solid var(--medal);border-radius:10px;padding:18px 20px}
+    .trend-podium__card--gold{--medal:#d4a017}
+    .trend-podium__card--silver{--medal:#9aa3ad}
+    .trend-podium__card--bronze{--medal:#b0703c}
+    .trend-medal{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+    .trend-podium__name{font-family:var(--serif);font-weight:600;font-size:21px;margin:8px 0 6px}
+    .trend-podium__name a{color:inherit}
+    .trend-podium__avg,.trend-podium__note{color:var(--ink-2);font-size:14px;margin:6px 0 10px}
+    .trend-podium__card .trend-card__status{margin:0}
+    .trend-rank{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-2);margin-right:6px;white-space:nowrap}
+    .trend-howrank{padding:6px 0 10px}
+    .trend-howrank__list{color:var(--ink-2);font-size:15px;margin:8px 0 10px;padding-left:1.6em}
+    .trend-howrank__list em{color:var(--ink-3);font-style:normal;font-size:13px}
+    .trend-howrank a{color:var(--accent);text-decoration:underline}
     .trend-combo{padding:10px 0 6px}
     .trend-combo__title{font-family:var(--serif);font-weight:600;font-size:26px;margin:14px 0 4px}
     .trend-chart__cap,.trend-chart figcaption{color:var(--ink-3);font-size:13px;margin:4px 0 8px;max-width:70ch}
@@ -157,6 +214,7 @@ const jsonld = {
     .trend-tracker p{color:var(--ink-2);max-width:60ch;margin:0 0 10px}
     .trend-tracker a{color:var(--accent);text-decoration:underline}
     .trend-sub{font-size:15px}
+    @media(max-width:900px){.trend-podium__list{grid-template-columns:1fr}}
     @media(max-width:680px){.trend-grid{grid-template-columns:1fr}}
   </style>
 </Base>

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-02",
   "updatedText": "Wednesday, Dec. 2, 2026",
-  "method": "Grouped by where each case is in its news cycle, not by guilt. Dates and statuses were re-checked Nov. 18 to 20, all ten entries again on Nov. 25, and the five most-searched cases (Clancy, Smith, Kohberger, Murdaugh, Bhatt) again on Dec. 2, against court coverage and our sourced court calendar. The outlets that reported each update are named in its card; where a date comes from fewer than three independent sources it is marked reported. The Rodrigo Duterte card was added Nov. 30 from the ICC, Human Rights Watch and GMA News.",
+  "method": "Grouped by where each case is in its news cycle, not by guilt. Dates and statuses were re-checked Nov. 18 to 20, all ten entries again on Nov. 25, and the five most-searched cases (Clancy, Smith, Kohberger, Murdaugh, Bhatt) again on Dec. 2, against court coverage and our sourced court calendar. The outlets that reported each update are named in its card; where a date comes from fewer than three independent sources it is marked reported. The Rodrigo Duterte card was added Nov. 30 from the ICC, Human Rights Watch and GMA News. Cases are ranked by this week's Google search interest, read Dec. 9; see \"How we rank\" below.",
   "phases": [
     {
       "key": "buildup",
@@ -28,7 +28,8 @@
       "explainer": "/post/the-murdaugh-murders-how-alex-murdaugh-was-convicted-and-why-he-now-faces-a-new-trial/",
       "courtId": "murdaugh-retrial",
       "trendKey": "murdaugh",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "weekAvg": 2
     },
     {
       "phase": "spike",
@@ -39,7 +40,8 @@
       "certainty": "confirmed",
       "checked": "2026-11-30",
       "sourceUrl": "https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court",
-      "sourceLabel": "ICC press release"
+      "sourceLabel": "ICC press release",
+      "weekAvg": 1
     },
     {
       "phase": "spike",
@@ -49,7 +51,9 @@
       "explainer": "/post/lindsay-clancy-trial/",
       "courtId": "clancy-sjc-oral-argument-2027-01",
       "trendKey": "clancy",
-      "certainty": "unconfirmed"
+      "certainty": "unconfirmed",
+      "weekAvg": 57,
+      "podiumNote": "Her trial ended in a mistrial on Sept. 4, 2026, which is not a verdict. She has pleaded not guilty and is presumed innocent."
     },
     {
       "phase": "spike",
@@ -59,7 +63,9 @@
       "explainer": "/post/susan-smith-parole-denied-2026-explained/",
       "courtId": "smith-susan-second-parole-hearing",
       "trendKey": "smith",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "weekAvg": 6,
+      "podiumNote": "Convicted of murder in 1995; South Carolina's parole board voted unanimously on Nov. 19, 2026 to deny parole."
     },
     {
       "phase": "spike",
@@ -69,7 +75,8 @@
       "explainer": null,
       "courtId": "glossip-sentencing-2026-12-17",
       "trendKey": "glossip",
-      "certainty": "reported"
+      "certainty": "reported",
+      "weekAvg": 0
     },
     {
       "phase": "spike",
@@ -79,7 +86,8 @@
       "explainer": "/post/jonathan-rinderknecht-palisades-fire-verdict-explained/",
       "courtId": "rinderknecht-sentencing-2027-03-17",
       "trendKey": "rinderknecht",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "weekAvg": 1
     },
     {
       "phase": "spike",
@@ -89,7 +97,8 @@
       "explainer": null,
       "courtId": "dwain-hall-trial-2026-11-17",
       "trendKey": "hall",
-      "certainty": "reported"
+      "certainty": "reported",
+      "weekAvg": 0
     },
     {
       "phase": "spike",
@@ -99,7 +108,8 @@
       "explainer": "/post/tomasz-kosowski-death-sentence-explained/",
       "courtId": "kosowski-spencer-hearing",
       "trendKey": "kosowski",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "weekAvg": 0
     },
     {
       "phase": "fade",
@@ -109,7 +119,8 @@
       "explainer": null,
       "courtId": "bhatt-sentencing-2027-03-12",
       "trendKey": "bhatt",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "weekAvg": 3
     },
     {
       "phase": "fade",
@@ -119,7 +130,9 @@
       "explainer": "/post/what-happened-in-the-idaho-student-murders-the-bryan-kohberger-case-explained/",
       "courtId": "kohberger-disqualification-hearing",
       "trendKey": "kohberger",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "weekAvg": 25,
+      "podiumNote": "He pleaded guilty and was sentenced to four consecutive life terms in July 2025. The 2026 filing is a petition for post-conviction relief; we have not seen a ruling on it."
     },
     {
       "phase": "fade",
@@ -132,7 +145,29 @@
       "sourceUrl": "https://sao4th.com/news/2026/mario-fernandez-saldana-sentenced-to-life-plus-30-years-for-murder-of-jared-bridegan/",
       "sourceLabel": "State Attorney release",
       "trendKey": "bridegan",
-      "certainty": "reported"
+      "certainty": "reported",
+      "weekAvg": 0
     }
-  ]
+  ],
+  "weekly": {
+    "readAt": "2026-12-09",
+    "readAtText": "Wednesday, Dec. 9, 2026, about 12:40 p.m. PT",
+    "window": "Dec. 2, 12 p.m. PT to Dec. 9, 12 p.m. PT",
+    "source": "Google Trends, U.S., past 7 days, hourly",
+    "method": "Each case's average search interest over the past 7 days, read from three Google Trends comparisons that all include Lindsay Clancy, so every number sits on one shared 0 to 100 scale (100 = the highest hour in that comparison). Clancy read 56 or 57 in all three. Google rounds to whole numbers, so \"under 1\" means it rounded to 0. Cases that tie share a rank and keep the order they were already in.",
+    "comparisons": [
+      {
+        "label": "Clancy, Kohberger, Duterte, Murdaugh, Glossip",
+        "url": "https://trends.google.com/trends/explore?date=now%207-d&geo=US&q=Lindsay%20Clancy,Kohberger,Rodrigo%20Duterte,Alex%20Murdaugh,Richard%20Glossip"
+      },
+      {
+        "label": "Clancy, Smith, Bhatt, Rinderknecht, Hall",
+        "url": "https://trends.google.com/trends/explore?date=now%207-d&geo=US&q=Lindsay%20Clancy,Susan%20Smith,Naresh%20Bhatt,Rinderknecht,Dwain%20Hall"
+      },
+      {
+        "label": "Clancy, Kosowski, Bridegan, Smith, Duterte",
+        "url": "https://trends.google.com/trends/explore?date=now%207-d&geo=US&q=Lindsay%20Clancy,Tomasz%20Kosowski,Jared%20Bridegan,Susan%20Smith,Rodrigo%20Duterte"
+      }
+    ]
+  }
 }
