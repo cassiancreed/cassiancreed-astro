@@ -140,6 +140,8 @@ const OFFICIAL_IDS = [
   'sydney-loofe-boswell-appeal-2026-11-03',
   'salazar-clinkunbroomer-trial',
   'mary-collins-trial',
+  'masud-lockerbie-pretrial-motions',
+  'masud-lockerbie-final-pretrial',
   'chafin-case-closed',
   'completed-4',
   'duterte-status-conference',
@@ -153,6 +155,7 @@ const OFFICIAL_IDS = [
 ];
 
 const NEWS_IDS = [
+  'bohm-pretrial-dec18',
   'isabelle-johnson-hearing',
   'arndt-motion-2026-12-16',
   'arndt-sentencing-2027-01-20',
