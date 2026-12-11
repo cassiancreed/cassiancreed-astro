@@ -520,6 +520,13 @@ const calendarCosts = ['/court-calendar/','/true-crime-watch-calendar/'].include
       width: 100%;
       margin-left: 0;
     }
+    /* SITE-1211 (Dec 11, 2026): on a phone the form's text wraps to more
+       lines, so the 400px frame cut off the email box and Subscribe button
+       (mystery shopper, home page at 390px). 540px leaves room down to
+       320px-wide phones. */
+    .capture__embed-window--full .capture__embed {
+      height: 540px;
+    }
   }
 
   .capture__fallback {
