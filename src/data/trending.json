@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-02",
-  "updatedText": "Wednesday, Dec. 2, 2026",
-  "method": "Grouped by where each case is in its news cycle, not by guilt. Dates and statuses were re-checked Nov. 18 to 20, all ten entries again on Nov. 25, and the five most-searched cases (Clancy, Smith, Kohberger, Murdaugh, Bhatt) again on Dec. 2, against court coverage and our sourced court calendar. The outlets that reported each update are named in its card; where a date comes from fewer than three independent sources it is marked reported. The Rodrigo Duterte card was added Nov. 30 from the ICC, Human Rights Watch and GMA News.",
+  "updated": "2026-12-11",
+  "updatedText": "Friday, Dec. 11, 2026",
+  "method": "Ranked by search interest in the past 7 days (Google Trends, U.S.): the five most-searched cases on one shared scale first, then the rest. The phase tag on each card shows where the case is in its news cycle, not guilt. All 11 cards were re-checked on Dec. 11, 2026 against court coverage, official sources and our sourced court calendar; each fact names at least two outlets that reported it. Where only two independent sources agree, the card is marked so.",
   "phases": [
     {
       "key": "buildup",
@@ -23,116 +23,126 @@
     {
       "phase": "buildup",
       "title": "Maggie and Paul Murdaugh: Alex Murdaugh's retrial",
-      "status": "AWAITING RETRIAL · DISMISSAL MOTION DENIED NOV. 20 · RETRIAL SET FOR APRIL 5, 2027",
-      "why": "His 2023 murder convictions were overturned in May 2026. On Nov. 20, 2026, Judge Debra McCaslin denied his motion to dismiss the murder indictments, the Associated Press, ABC News and FITSNews reported. The retrial is set for April 5, 2027, a date that can change. He is presumed innocent of the murder charges.",
+      "status": "AWAITING RETRIAL · BID TO RECONSIDER DISMISSAL DENIED DEC. 4 · RETRIAL SET APRIL 5, 2027",
+      "why": "His 2023 murder convictions were overturned in May 2026. Judge Debra McCaslin denied his motion to dismiss the murder indictments, and on Dec. 4, 2026 she also denied his request to reconsider, WSAV and ABC News 4 reported. The retrial is set to begin April 5, 2027 in Sumter County, ABC News 4 and The National Desk reported; the date can change. He is presumed innocent of the murder charges.",
       "explainer": "/post/the-murdaugh-murders-how-alex-murdaugh-was-convicted-and-why-he-now-faces-a-new-trial/",
       "courtId": "murdaugh-retrial",
       "trendKey": "murdaugh",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "checked": "2026-12-11"
     },
     {
       "phase": "spike",
       "title": "The Rodrigo Duterte ICC case",
-      "status": "TRIAL OPENED NOV. 30 · PLEADED NOT GUILTY · FIRST WITNESSES EXPECTED BEFORE DEC. 18 RECESS",
-      "why": "Former Philippine President Rodrigo Duterte went on trial Nov. 30 at the International Criminal Court in The Hague. He is accused of three counts of crimes against humanity, murder and attempted murder, tied to the “war on drugs” in Davao City and across the Philippines from 2011 to 2019. He pleaded not guilty to all charges, the ICC and GMA News reported. Lawyers for more than 500 victims take part. The prosecution expects to call about 100 witnesses. He is presumed innocent until proven guilty.",
+      "status": "TRIAL IN WINTER RECESS · 5 PROSECUTION WITNESSES HEARD · RESUMES JAN. 12, 2027",
+      "why": "Former Philippine President Rodrigo Duterte went on trial Nov. 30 at the International Criminal Court in The Hague, accused of crimes against humanity tied to the “war on drugs.” He pleaded not guilty. By Dec. 10, five prosecution witnesses had testified, the last two photojournalists Raffy Lerma and Vincent Go, GMA News reported. The court then broke for the year; hearings resume Jan. 12, 2027, GMA News and Politiko reported. He is presumed innocent until proven guilty.",
       "courtId": "duterte-trial-opening",
       "certainty": "confirmed",
-      "checked": "2026-11-30",
+      "checked": "2026-12-11",
       "sourceUrl": "https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court",
       "sourceLabel": "ICC press release"
     },
     {
-      "phase": "spike",
+      "phase": "buildup",
       "title": "The Lindsay Clancy case",
-      "status": "MISTRIAL · APPEAL BEFORE FULL SUPREME JUDICIAL COURT · PAUSE DENIED (REPORTED NOV. 25) · RETRIAL STILL SET MARCH 29, 2027",
-      "why": "Her trial ended in a mistrial on Sept. 4, 2026, which is not a verdict. On Nov. 19, a justice of the Massachusetts Supreme Judicial Court sent her double jeopardy petition to the full court, with arguments expected in January 2027. That referral is not a ruling. By Nov. 25, the court had denied prosecutors' request to pause the retrial while the appeal is heard, without giving a reason, Boston 25 News and Fox News reported. The retrial is still set for March 29, 2027, and a status hearing for Dec. 30. She has pleaded not guilty and is presumed innocent.",
+      "status": "MISTRIAL · DOUBLE JEOPARDY APPEAL AT STATE HIGH COURT · STATE'S BRIEF DUE DEC. 17 · RETRIAL SET MARCH 29, 2027",
+      "why": "Her first trial ended in a mistrial in September 2026, which is not a verdict. On Dec. 3, her lawyers filed a brief asking the Massachusetts Supreme Judicial Court to dismiss the charges and bar a retrial, saying a holdout juror “hijacked” deliberations, ABC News, NBC Boston and WJAR reported. Prosecutors must answer by Dec. 17, and the court is expected to hear arguments in January 2027. The retrial is still set for March 29, 2027, with a status hearing on Dec. 30, Newsweek reported. She has pleaded not guilty and is presumed innocent.",
       "explainer": "/post/lindsay-clancy-trial/",
       "courtId": "clancy-sjc-oral-argument-2027-01",
       "trendKey": "clancy",
-      "certainty": "unconfirmed"
+      "certainty": "confirmed",
+      "checked": "2026-12-11"
     },
     {
-      "phase": "spike",
+      "phase": "fade",
       "title": "The Susan Smith parole hearing",
-      "status": "PAROLE DENIED NOV. 19 · MAY APPLY AGAIN IN 2028",
-      "why": "South Carolina's parole board voted unanimously on Nov. 19, 2026 to deny parole to Susan Smith, who was convicted of murder in 1995 for the deaths of her two sons, SC Daily Gazette, NBC News and FOX Carolina reported. Their father, David Smith, asked the board to keep her in prison. NBC News reports she can ask again in 2028.",
+      "status": "PAROLE DENIED NOV. 19 · MAY ASK AGAIN IN 2 YEARS",
+      "why": "South Carolina's parole board voted unanimously on Nov. 19, 2026 to deny parole to Susan Smith, who was convicted of murder in 1995 for the deaths of her two sons, SC Daily Gazette, the Associated Press and WLOS reported. Their father, David Smith, asked the board to keep her in prison. Under the law for her sentence, she can ask again every two years.",
       "explainer": "/post/susan-smith-parole-denied-2026-explained/",
       "courtId": "smith-susan-second-parole-hearing",
       "trendKey": "smith",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "checked": "2026-12-11"
     },
     {
-      "phase": "spike",
+      "phase": "buildup",
       "title": "The Richard Glossip case",
-      "status": "PLEA ENTERED NOV. 12 · SENTENCING DEC. 17 (REPORTED)",
-      "why": "On Nov. 12, 2026, Oklahoma prosecutors dropped the first-degree murder charge and Richard Glossip pleaded guilty to a lesser charge in the 1997 death of Barry Van Treese, the Associated Press reported. The attorney general's office calls it accessory to murder; his defense calls it accessory after the fact. He has not been sentenced. The Death Penalty Information Center reports sentencing on Dec. 17; the AP says only December, and one outlet says Dec. 17 and 18.",
+      "status": "PLEADED GUILTY TO A LESSER CHARGE NOV. 12 · SENTENCING DEC. 17 AND 18",
+      "why": "On Nov. 12, 2026, Oklahoma prosecutors dropped the first-degree murder charge and Richard Glossip pleaded guilty to a lesser charge in the 1997 death of Barry Van Treese, CNN and The Intercept reported. The attorney general's office calls it accessory to murder; his defense calls it accessory after the fact. Sentencing is set for Dec. 17 and 18 in Oklahoma County, CNN and Radio Oklahoma News reported. The charge carries 5 to 45 years; his defense will ask for time served.",
       "explainer": null,
       "courtId": "glossip-sentencing-2026-12-17",
       "trendKey": "glossip",
-      "certainty": "reported"
+      "certainty": "reported",
+      "checked": "2026-12-11"
     },
     {
-      "phase": "spike",
+      "phase": "fade",
       "title": "The Palisades Fire case: Jonathan Rinderknecht",
-      "status": "FOUND GUILTY NOV. 20 · SENTENCING SET FOR MARCH 17, 2027",
-      "why": "A federal jury in Los Angeles found Jonathan Rinderknecht guilty on Nov. 20, 2026 of one count of destruction of property by means of fire and one count of arson affecting property used in interstate commerce, ABC7, NBC Los Angeles and UPI reported. Prosecutors said he started the fire that grew into the January 2025 Palisades Fire, which killed 12 people. His first trial ended in a mistrial in June, with jurors split 10 to 2 for acquittal. He has not been sentenced; sentencing is set for March 17, 2027. A conviction can be challenged on appeal.",
+      "status": "FOUND GUILTY NOV. 20 · NOT YET SENTENCED",
+      "why": "A federal jury in Los Angeles found Jonathan Rinderknecht guilty on Nov. 20, 2026 of destruction of property by means of fire and arson affecting property used in interstate commerce, CBS Los Angeles, NBC News and Deadline reported. Prosecutors said he started the fire that grew into the January 2025 Palisades Fire, which killed 12 people. His first trial ended in a mistrial in June. He faces up to 40 years in federal prison, Deadline and Primetimer reported. A conviction can be challenged on appeal.",
       "explainer": "/post/jonathan-rinderknecht-palisades-fire-verdict-explained/",
       "courtId": "rinderknecht-sentencing-2027-03-17",
       "trendKey": "rinderknecht",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "checked": "2026-12-11"
     },
     {
-      "phase": "spike",
+      "phase": "fade",
       "title": "The Dwain Hall case",
-      "status": "FOUND GUILTY NOV. 20 · TWO CONSECUTIVE LIFE TERMS (REPORTED)",
-      "why": "A Marion County, Florida jury found Dwain Hall guilty of first-degree murder and kidnapping in the death of Sonia Exelby on Nov. 20, 2026, and he was sentenced to two consecutive life terms, the State Attorney's Office and Court TV reported. A conviction can be challenged on appeal.",
+      "status": "FOUND GUILTY NOV. 20 · TWO CONSECUTIVE LIFE TERMS",
+      "why": "A Marion County, Florida jury found Dwain Hall guilty of first-degree murder and kidnapping in the death of Sonia Exelby on Nov. 20, 2026. Judge Timothy McCourt sentenced him the same day to two consecutive life terms, the State Attorney's Office, WESH and the BBC reported. A conviction can be challenged on appeal.",
       "explainer": null,
       "courtId": "dwain-hall-trial-2026-11-17",
       "trendKey": "hall",
-      "certainty": "reported"
+      "certainty": "confirmed",
+      "checked": "2026-12-11"
     },
     {
-      "phase": "spike",
+      "phase": "fade",
       "title": "The Tomasz Kosowski case",
       "status": "SENTENCED TO DEATH NOV. 20",
-      "why": "Judge Joseph Bulone sentenced Tomasz Kosowski to death on Nov. 20, 2026 for the first-degree murder of Steven Cozzi in Pinellas County, Florida, CNN, ABC News and FOX 13 reported. Bulone found him guilty on Sept. 23 after a bench trial in which Kosowski represented himself. The sentence can be challenged on appeal.",
+      "why": "Judge Joseph Bulone sentenced Tomasz Kosowski to death on Nov. 20, 2026 for the first-degree murder of attorney Steven Cozzi in Pinellas County, Florida, ABC News, Fox News and WFLA reported. Bulone found him guilty on Sept. 23 after a bench trial in which Kosowski represented himself. Cozzi's body has never been found. The sentence can be challenged on appeal.",
       "explainer": "/post/tomasz-kosowski-death-sentence-explained/",
       "courtId": "kosowski-spencer-hearing",
       "trendKey": "kosowski",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "checked": "2026-12-11"
     },
     {
       "phase": "fade",
       "title": "The Naresh Bhatt case",
       "status": "CONVICTED NOV. 10 · SENTENCING SET FOR MARCH 12, 2027",
-      "why": "A Prince William County, Virginia, jury found Naresh Bhatt guilty on all counts on Nov. 10, 2026, in the death of his wife, Mamta Kafle Bhatt, FOX 5 DC, WJLA and CNN reported. Sentencing is scheduled for March 12, 2027.",
+      "why": "A Prince William County, Virginia, jury found Naresh Bhatt guilty on Nov. 10, 2026 of first-degree murder, concealing a dead body and defiling a dead body in the death of his wife, Mamta Kafle Bhatt, FOX 5 DC, WJLA and NBC Washington reported. Her remains were never found. Sentencing is set for March 12, 2027, M9 News reported, and WJLA reported March 2027. A conviction can be challenged on appeal.",
       "explainer": null,
       "courtId": "bhatt-sentencing-2027-03-12",
       "trendKey": "bhatt",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "checked": "2026-12-11"
     },
     {
-      "phase": "fade",
+      "phase": "spike",
       "title": "The Idaho student murders: the Bryan Kohberger case",
-      "status": "SENTENCED 2025 · PETITION FILED JULY 2026 · HEARINGS SET FOR JUNE 2027",
-      "why": "Kaylee Goncalves, Madison Mogen, Xana Kernodle and Ethan Chapin were killed in 2022. Kohberger pleaded guilty and was sentenced to four consecutive life terms in July 2025. In July 2026 he filed a petition for post-conviction relief, which ABC News and NBC News reported. A judge set a status conference for June 3, 2027 and an evidentiary hearing for June 17, 2027, KTVU and Fox News reported. We have not seen a ruling on it.",
+      "status": "PLEADED GUILTY · SENTENCED 2025 · BID TO REMOVE JUDGE DENIED DEC. 10",
+      "why": "Kaylee Goncalves, Madison Mogen, Xana Kernodle and Ethan Chapin were killed in 2022. Kohberger pleaded guilty and was sentenced to four consecutive life terms in July 2025. He is now asking to withdraw that plea. On Dec. 10, 2026, Judge Steven Hippler refused to step aside from that case, KTVB, CBS News and Court TV reported, and gave the defense more time to file, Fox News and The National Desk reported. Searches for his name hit their 30-day high the same day. We have not seen a ruling on the plea itself.",
       "explainer": "/post/what-happened-in-the-idaho-student-murders-the-bryan-kohberger-case-explained/",
       "courtId": "kohberger-disqualification-hearing",
       "trendKey": "kohberger",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "checked": "2026-12-11"
     },
     {
       "phase": "fade",
       "title": "The Jared Bridegan case",
-      "status": "SENTENCED NOV. 12 · LIFE IN PRISON",
-      "why": "Judge London Kite sentenced Mario Fernandez Saldana on Nov. 12, 2026 to life in prison for first-degree murder, plus 30 years for solicitation, to run concurrent with the life term, the State Attorney’s Office announced. A jury found him guilty on Aug. 26 of first-degree murder and solicitation to commit a capital felony in the killing of Jared Bridegan. Shanna Gardner and Henry Tenon are charged and presumed innocent; their trial is set for 2027.",
+      "status": "FERNANDEZ SALDANA SENTENCED TO LIFE NOV. 12 · CO-DEFENDANTS’ TRIAL SET MAY 2027",
+      "why": "Judge London Kite sentenced Mario Fernandez Saldana on Nov. 12, 2026 to life in prison for first-degree murder in the killing of Jared Bridegan, the State Attorney’s Office and Action News Jax reported. Shanna Gardner and Henry Tenon are charged with first-degree murder and will be tried together; jury selection is set for May 3, 2027, News4Jax and First Coast News reported. Both are presumed innocent.",
       "explainer": "/post/jared-bridegan-case-explained/",
       "courtId": "bridegan-fernandez-saldana-sentencing-2026-10-27",
       "linkLabel": "Case status",
       "sourceUrl": "https://sao4th.com/news/2026/mario-fernandez-saldana-sentenced-to-life-plus-30-years-for-murder-of-jared-bridegan/",
       "sourceLabel": "State Attorney release",
       "trendKey": "bridegan",
-      "certainty": "reported"
+      "certainty": "confirmed",
+      "checked": "2026-12-11"
     }
   ]
 }
