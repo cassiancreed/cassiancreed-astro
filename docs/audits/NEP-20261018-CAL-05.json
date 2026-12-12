@@ -39,7 +39,7 @@
     "bridegan-fernandez-trial",
     "farwell-jury-trial",
     "farwell-trial-oct19",
-    "carter-brooks-trial",
+    "juvenile-brooks-trial",
     "ryan-cavett-trial",
     "killins-verdict-sentencing",
     "eaton-burlington-trial",
@@ -293,9 +293,9 @@
       "basis": "Additional source review"
     },
     {
-      "id": "carter-brooks-trial",
-      "case": "Desmond Carter — Madison Brooks case",
-      "reason": "WAFB states Carter was 17 at the alleged offense. Adult prosecution does not remove the juvenile-at-offense exclusion.",
+      "id": "juvenile-brooks-trial",
+      "case": "Juvenile defendant (name withheld) — Madison Brooks case",
+      "reason": "WAFB states the defendant was 17 at the alleged offense. Adult prosecution does not remove the juvenile-at-offense exclusion.",
       "source": {
         "url": "https://www.wafb.com/2026/09/17/trial-tentatively-set-another-co-defendant-madison-brooks-case/",
         "publisher": "WAFB",
@@ -556,8 +556,8 @@
       "supplementarySources": []
     },
     {
-      "id": "carter-brooks-trial",
-      "case": "Desmond Carter — Madison Brooks case",
+      "id": "juvenile-brooks-trial",
+      "case": "Juvenile defendant (name withheld) — Madison Brooks case",
       "event": "Jury trial — newly scheduled",
       "court": "19th Judicial District Court, Baton Rouge, LA",
       "tsvRowRead": true,
@@ -567,7 +567,7 @@
       },
       "secondarySource": "https://www.wbrz.com/news/trial-date-for-one-of-three-suspects-in-madison-brooks-rape-set-for-december/",
       "decision": "exclude",
-      "reason": "WAFB states Carter was 17 at the alleged offense. Adult prosecution does not remove the juvenile-at-offense exclusion.",
+      "reason": "WAFB states the defendant was 17 at the alleged offense. Adult prosecution does not remove the juvenile-at-offense exclusion.",
       "supplementarySources": [
         {
           "url": "https://www.wafb.com/2026/09/17/trial-tentatively-set-another-co-defendant-madison-brooks-case/",
