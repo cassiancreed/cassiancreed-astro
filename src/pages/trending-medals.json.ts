@@ -1,0 +1,17 @@
+// JOB 234-1211: gold, silver and bronze from the Trending page, for NEP Watch and other readers.
+// Same ranking as /trending/ (src/data/trending-rank.mjs). Read-only feed.
+import data from '../data/trending.json';
+import trends from '../data/trends.json';
+import { rankCases, MEDALS } from '../data/trending-rank.mjs';
+
+export async function GET() {
+  const ranked = rankCases(data.cases, trends);
+  const body = {
+    source: 'https://cassiancreed.com/trending/',
+    rankedBy: 'Google Trends, U.S., 7-day average (shared scale for the top 5)',
+    trendsLastFullDay: trends.lastFullDay,
+    cardsChecked: data.updated,
+    medals: ranked.slice(0, 3).map((c, i) => ({ medal: MEDALS[i], rank: c.rank, title: c.title, status: c.status, avg7: c.avg7, scale: c.scale, checked: c.checked || data.updated, url: 'https://cassiancreed.com/trending/' })),
+  };
+  return new Response(JSON.stringify(body, null, 2) + '\n', { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+}

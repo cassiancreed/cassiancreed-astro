@@ -4,8 +4,10 @@ import data from '../data/trending.json';
 import trends from '../data/trends.json';
 import CertaintyBadge from '../components/CertaintyBadge.astro';
 import CertaintyLegend from '../components/CertaintyLegend.astro';
-const trending = data.cases;
-const phases = data.phases.map((ph) => ({ ...ph, cases: trending.filter((c) => c.phase === ph.key) })).filter((ph) => ph.cases.length);
+import { rankCases, MEDALS, MEDAL_ICON } from '../data/trending-rank.mjs';
+// JOB 234-1211: one ranked list by 7-day search interest (see trending-rank.mjs); the phase is a tag on each card.
+const ranked = rankCases(data.cases, trends);
+const phaseOf = Object.fromEntries(data.phases.map((ph) => [ph.key, ph]));
 
 const W = 560, H = 150, PL = 30, PR = 10, PT = 10, PB = 22;
 const n = trends.days.length;
@@ -75,32 +77,31 @@ const jsonld = {
     </ul>
   </section>
 
-  {phases.map((ph) => (
-    <section class="wrap trend-phase">
-      <h2 class={`trend-phase__title trend-phase__title--${ph.key}`}>{ph.label}</h2>
-      <p class="trend-phase__blurb">{ph.blurb}</p>
-      <ul class="trend-grid">
-        {ph.cases.map((c) => (
-          <li class="trend-card">
-            {c.trendKey && trends.solo[c.trendKey] && (
-              <figure class="trend-chart">
-                <svg class="trend-svg trend-svg--sm" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Search interest in ${trends.caseNames[c.trendKey]}, U.S., last 30 days. Peak on ${peakDay(trends.solo[c.trendKey])}.`}>
-                  {[0, 50, 100].map((g) => (<g><line x1={PL} x2={W - PR} y1={py(g)} y2={py(g)} class="trend-grid-line" /><text x={PL - 4} y={py(g) + 3} class="trend-axis" text-anchor="end">{g}</text></g>))}
-                  {ticks.map((t) => (<text x={px(t)} y={H - 6} class="trend-axis" text-anchor={tickAnchor(t)}>{trends.days[t]}</text>))}
-                  <path d={line(trends.solo[c.trendKey])} fill="none" stroke="#e0563b" stroke-width="2" stroke-linejoin="round" />
-                </svg>
-                <figcaption>Search interest, U.S., last 30 days (Google Trends; 100 = this case&rsquo;s own peak, {peakDay(trends.solo[c.trendKey])}). Last full day {trends.asOf}.</figcaption>
-              </figure>
-            )}
-            <span class="trend-card__status">{c.status}</span> <CertaintyBadge level={c.certainty || 'unconfirmed'} checked={c.checked || 'Nov. 21'} />
-            <h3 class="trend-card__title">{c.explainer ? <a href={c.explainer}>{c.title}</a> : c.title}</h3>
-            <p class="trend-card__why">{c.why}</p>
-            <p class="trend-card__links">{c.explainer && <a class="trend-card__cta" href={c.explainer}>Read the case file &rarr;</a>} <a class="trend-card__cta" href={`/court-calendar/#${c.courtId}`}>{c.linkLabel || "Court date"} &rarr;</a> {c.sourceUrl && <a class="trend-card__cta" href={c.sourceUrl} rel="noopener">{c.sourceLabel || "Official source"} &rarr;</a>}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+  <section class="wrap trend-phase">
+    <h2 class="trend-phase__title">Ranked by searches this week</h2>
+    <p class="trend-phase__blurb">Cases in order of U.S. search interest over the past 7 days (Google Trends, through {trends.asOfText}). The top five are compared on one shared scale; the rest have small search numbers, so their order is rough. Each card&rsquo;s tag says where the case is in its news cycle: {data.phases.map((ph) => ph.label).join(', ')}.</p>
+    <ol class="trend-grid">
+      {ranked.map((c, i) => (
+        <li class={`trend-card${i < 3 ? ` trend-card--${MEDALS[i]}` : ''}`}>
+          <p class="trend-card__rank">{i < 3 && <span class="trend-card__medal" role="img" aria-label={`${MEDALS[i]} medal`}>{MEDAL_ICON[MEDALS[i]]}</span>} #{c.rank}{c.scale !== 'none' && <> &middot; 7-day average {c.avg7}{c.scale === 'solo' ? ' (own scale)' : ''}</>} {phaseOf[c.phase] && <span class={`trend-card__phase trend-card__phase--${c.phase}`} title={phaseOf[c.phase].blurb}>{phaseOf[c.phase].label}</span>}</p>
+          {c.trendKey && trends.solo[c.trendKey] && (
+            <figure class="trend-chart">
+              <svg class="trend-svg trend-svg--sm" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Search interest in ${trends.caseNames[c.trendKey]}, U.S., last 30 days. Peak on ${peakDay(trends.solo[c.trendKey])}.`}>
+                {[0, 50, 100].map((g) => (<g><line x1={PL} x2={W - PR} y1={py(g)} y2={py(g)} class="trend-grid-line" /><text x={PL - 4} y={py(g) + 3} class="trend-axis" text-anchor="end">{g}</text></g>))}
+                {ticks.map((t) => (<text x={px(t)} y={H - 6} class="trend-axis" text-anchor={tickAnchor(t)}>{trends.days[t]}</text>))}
+                <path d={line(trends.solo[c.trendKey])} fill="none" stroke="#e0563b" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+              <figcaption>Search interest, U.S., last 30 days (Google Trends; 100 = this case&rsquo;s own peak, {peakDay(trends.solo[c.trendKey])}). Last full day {trends.asOf}.</figcaption>
+            </figure>
+          )}
+          <span class="trend-card__status">{c.status}</span> <CertaintyBadge level={c.certainty || 'unconfirmed'} checked={c.checked || data.updated} />
+          <h3 class="trend-card__title">{c.explainer ? <a href={c.explainer}>{c.title}</a> : c.title}</h3>
+          <p class="trend-card__why">{c.why}</p>
+          <p class="trend-card__links">{c.explainer && <a class="trend-card__cta" href={c.explainer}>Read the case file &rarr;</a>} <a class="trend-card__cta" href={`/court-calendar/#${c.courtId}`}>{c.linkLabel || "Court date"} &rarr;</a> {c.sourceUrl && <a class="trend-card__cta" href={c.sourceUrl} rel="noopener">{c.sourceLabel || "Official source"} &rarr;</a>}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
 
   <section class="wrap trend-dossier">
     <div class="trend-dossier__inner">
@@ -137,6 +138,12 @@ const jsonld = {
     .trend-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:8px 0 28px}
     .trend-card{display:block;background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:20px 22px;transition:border-color .2s,transform .2s}
     .trend-card:hover{border-color:rgba(224,86,59,.55);transform:translateY(-2px)}
+    .trend-card__rank{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-2);margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+    .trend-card__medal{font-size:20px;line-height:1}
+    .trend-card__phase{font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink-3)}
+    .trend-card--gold{border-left-color:#c9a227}
+    .trend-card--silver{border-left-color:#a7adb5}
+    .trend-card--bronze{border-left-color:#b87333}
     .trend-card__status{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--accent)}
     .trend-card__title{font-family:var(--serif);font-weight:600;font-size:23px;margin:8px 0 8px;color:var(--ink)}
     .trend-card__why{color:var(--ink-2);font-size:15px;margin:0 0 12px}
