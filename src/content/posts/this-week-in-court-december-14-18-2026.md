@@ -8,7 +8,7 @@ featured: false
 capture: "jury"
 ---
 
-**Status as of December 10, 2026, 9:25 a.m. PT:** One big change since last week. On Thursday, Dec. 10, a New York judge rejected Luigi Mangione's double-jeopardy request, and his state case goes forward. Reports say the judge told both sides to be ready for trial on Feb. 9, 2027. Each section says what we could not confirm.
+**Status as of December 11, 2026, 4:20 p.m. PT:** We checked every date below against our Court Calendar again on Dec. 11. One big change since last week. On Thursday, Dec. 10, a New York judge rejected Luigi Mangione's double-jeopardy request, and his state case goes forward. Reports say the judge told both sides to be ready for trial on Feb. 9, 2027. Each section says what we could not confirm.
 
 *One case this week is about a mass shooting at a supermarket in which ten people died. Another involves the death of a 14-year-old girl. We leave out graphic details. Times are local court time, with Pacific time next to them. We list a livestream only when a court or network confirms one, so none are listed here. Courts can change dates, so check the Court Calendar first.*
 
@@ -66,9 +66,9 @@ Full details: https://cassiancreed.com/court-calendar/
 
 **Time:** 11:00 a.m. Eastern (8:00 a.m. PT), per the federal docket. The courtroom is not verified.
 
-On Aug. 14, Mangione pleaded guilty in federal court to two counts: interstate stalking resulting in death, and cyberstalking resulting in death, in the December 2024 shooting death of UnitedHealthcare CEO Brian Thompson. Judge Margaret Garnett decides the sentence. The defense filed its sentencing paper on Dec. 5 and asked for 25 years, according to Mediaite. Each count carries a maximum of life in prison. The state case is separate. He has pleaded not guilty there and is presumed innocent. On Dec. 10, the state judge, Gregory Carro, denied the request to dismiss it. The defense says it will appeal, and reports say it will ask to delay the Feb. 9 trial date.
+On Aug. 14, Mangione pleaded guilty in federal court to two counts: interstate stalking resulting in death, and cyberstalking resulting in death, in the December 2024 shooting death of UnitedHealthcare CEO Brian Thompson. Judge Margaret Garnett decides the sentence. The defense filed its sentencing paper on Dec. 5 and asked for 25 years, according to Mediaite. Each count carries a maximum of life in prison. The state case is separate. He has pleaded not guilty there and is presumed innocent. On Dec. 10, the state judge, Gregory Carro, denied the request to dismiss it. The defense says it will appeal. The judge turned down a defense request to put the state case on hold during the appeal. He said he will plan for a Feb. 9, 2027, trial unless an appeals court says otherwise (MS NOW and Washington Examiner, Dec. 10).
 
-**What to watch:** The sentence, and whether the defense asks the state judge to pause the Feb. 9 date.
+**What to watch:** The sentence, and whether an appeals court pauses the Feb. 9 state trial date.
 
 Case explainer: https://cassiancreed.com/post/luigi-mangione-psychiatric-defense-withdrawn-trial-2026/
 
