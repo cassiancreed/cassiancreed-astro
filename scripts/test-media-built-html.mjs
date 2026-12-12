@@ -51,8 +51,13 @@ test('built legal-status copy, empty topics and source labels follow the review'
     assert.ok(alexander.includes("Oren, Alon and Tal Alexander were found guilty by a federal jury in March 2026. On Oct. 27, 2026, each was sentenced to 30 years in prison, the U.S. Attorney's Office said."));
     assert.doesNotMatch(alexander,/Their convictions stand/);
   }
-  for(const id of ['media-s1','media-s2','media-s3']) assert.doesNotMatch(article(id),/<dt[^>]*>Topic<\/dt>/);
+  // Structure, not fixed rows (WATCHFIX-1211).
+  const rows=parseMediaCalendar(readFileSync('src/data/media-calendar.tsv','utf8')).rows;
+  for(const r of rows.filter(r=>r.standing==='yes')) assert.doesNotMatch(article(r.id),/<dt[^>]*>Topic<\/dt>/);
   assert.doesNotMatch(html,/Weekly true-crime stories/);
-  assert.ok(text(article('media-22')).includes("What's on Netflix →"));
-  assert.ok(text(article('media-s2')).includes('ABC →'));
+  for(const r of rows) assert.ok(text(article(r.id)).includes(r.source_label+' →'),r.id+' source link label');
+});
+test('built page is never empty: at least one upcoming listing is rendered',()=>{
+  assert.ok(listedIds.size>0,'the data file lists at least one row');
+  for(const id of listedIds) article(id);
 });

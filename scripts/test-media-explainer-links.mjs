@@ -88,8 +88,8 @@ test('BOOK is allowlist-only, excluded rows stay excluded even if accidentally a
   for(const id of ['new-jury-trial','juvenile-trial','unsolved-case','foreign-trial','civil-jury']) assert.equal(mediaLinksFor({id,proceeding:'Jury trial'}).some(l=>l.type==='book'),false,id);
 });
 test('honest topic matches only; shared CAL-05 classification and ordering',()=>{
-  assert.deepEqual(rows.filter(r=>mediaLinksFor(r).length).map(r=>r.id),['media-24','media-25']);
-  assert.equal(rows.flatMap(mediaLinksFor).length,4);
+  // Structure, not fixed rows (WATCHFIX-1211): a row has explainer links only when it has a listed match.
+  for(const r of rows) assert.equal(mediaLinksFor(r).length>0, Boolean(MEDIA_EXPLAINER_MATCHES[r.id]?.links?.length), r.id);
   for(const id of Object.keys(MEDIA_EXPLAINER_MATCHES)) assert.ok(rows.some(r=>r.id===id),'explainer match for a dropped row: '+id);
   for(const link of rows.flatMap(mediaLinksFor)) assert.equal(link.badge,'FREE');
   assert.equal(classifyMediaLink({url:'https://cassiancreed.beehiiv.com/products/example',price:'$1.99'}).badge,'$1.99 GUIDE');
@@ -149,11 +149,14 @@ test('every linked explainer and source returns HTTP 200', {skip:process.env.MED
 });
 
 test('review source labels and standing topics match their actual sources',()=>{
-  assert.equal(rows.find(r=>r.id==='media-22').source_label,"What's on Netflix");
+  // Structure, not fixed rows (WATCHFIX-1211): every source has a label; standing rows carry no topic.
+  for(const r of rows) {
+    assert.ok(r.source_label.trim(),r.id+' source_label');
+    if(r.source2_url) assert.ok(r.source2_label.trim(),r.id+' source2_label');
+    assert.match(r.id,/^media-(\d+|s\d+)$/,r.id+' id format');
+  }
+  assert.equal(new Set(rows.map(r=>r.id)).size,rows.length,'row ids are unique');
   for(const r of rows.filter(r=>r.standing==='yes')) assert.equal(r.topic,'');
-  const abc=rows.find(r=>r.id==='media-s2');
-  assert.equal(abc.source_label,'ABC');
-  assert.equal(abc.source_url,'https://abc.com/news/68176c48-d9cc-47a7-a237-d961a53fccaf/category/1138628');
 });
 
 test('reader-facing media fields never expose internal row-number references',()=>{

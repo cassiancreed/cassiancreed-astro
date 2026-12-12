@@ -9,8 +9,7 @@ const justice = [
   { url:'/post/how-investigators-weigh-evidence-plain-english/', text:'How Investigators Weigh Evidence: The Hidden Logic of Solving a Crime' },
 ];
 export const MEDIA_EXPLAINER_MATCHES = {
-  'media-24': { kind:'topic', reason:'The main subject is the history of US criminal justice; these explain offense levels and evidence.', links:justice },
-  'media-25': { kind:'topic', reason:'Part 2 of the same US criminal-justice series; the same topic matches apply.', links:justice },
+  // Add a match only while its row is listed (rows drop off after their date).
 };
 // No same-case published NEP post or priced guide was found in this first list.
 // A general series about crime is not a match to an unrelated individual case.
