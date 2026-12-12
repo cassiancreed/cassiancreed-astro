@@ -39,7 +39,7 @@
     "bridegan-fernandez-trial",
     "farwell-jury-trial",
     "farwell-trial-oct19",
-    "juvenile-brooks-trial",
+    "juvenile-nov30-rule-case-trial",
     "ryan-cavett-trial",
     "killins-verdict-sentencing",
     "eaton-burlington-trial",
@@ -293,11 +293,11 @@
       "basis": "Additional source review"
     },
     {
-      "id": "juvenile-brooks-trial",
-      "case": "Juvenile defendant (name withheld) — Madison Brooks case",
+      "id": "juvenile-nov30-rule-case-trial",
+      "case": "Juvenile defendant (name withheld) — the Nov 30 rule case",
       "reason": "WAFB states the defendant was 17 at the alleged offense. Adult prosecution does not remove the juvenile-at-offense exclusion.",
       "source": {
-        "url": "https://www.wafb.com/2026/09/17/trial-tentatively-set-another-co-defendant-madison-brooks-case/",
+        "url": "URL withheld (link text names the victim): WAFB, September 17, 2026, courtroom report",
         "publisher": "WAFB",
         "date": "2026-09-17; updated 2026-09-18"
       },
@@ -556,21 +556,21 @@
       "supplementarySources": []
     },
     {
-      "id": "juvenile-brooks-trial",
-      "case": "Juvenile defendant (name withheld) — Madison Brooks case",
+      "id": "juvenile-nov30-rule-case-trial",
+      "case": "Juvenile defendant (name withheld) — the Nov 30 rule case",
       "event": "Jury trial — newly scheduled",
       "court": "19th Judicial District Court, Baton Rouge, LA",
       "tsvRowRead": true,
       "tsvSource": {
-        "url": "https://www.wafb.com/2026/09/17/trial-tentatively-set-another-co-defendant-madison-brooks-case/",
+        "url": "URL withheld (link text names the victim): WAFB, September 17, 2026, courtroom report",
         "label": "WAFB, courtroom report confirming December 7 jury-trial setting, September 17, 2026"
       },
-      "secondarySource": "https://www.wbrz.com/news/trial-date-for-one-of-three-suspects-in-madison-brooks-rape-set-for-december/",
+      "secondarySource": "URL withheld (link text names the victim): WBRZ report on the December trial date",
       "decision": "exclude",
       "reason": "WAFB states the defendant was 17 at the alleged offense. Adult prosecution does not remove the juvenile-at-offense exclusion.",
       "supplementarySources": [
         {
-          "url": "https://www.wafb.com/2026/09/17/trial-tentatively-set-another-co-defendant-madison-brooks-case/",
+          "url": "URL withheld (link text names the victim): WAFB, September 17, 2026, courtroom report",
           "publisher": "WAFB",
           "date": "2026-09-17; updated 2026-09-18"
         }
