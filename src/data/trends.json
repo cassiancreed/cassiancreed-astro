@@ -372,47 +372,47 @@
   },
   "shared": {
     "clancy": [
-      16,
-      16,
-      62,
-      31,
-      16,
-      19,
-      21,
-      16,
-      16,
-      14,
       15,
+      15,
+      60,
+      30,
+      16,
+      18,
+      20,
+      15,
+      15,
+      13,
+      14,
       13,
       14,
       14,
       14,
       11,
       11,
-      12,
       11,
-      11,
-      12,
       10,
-      9,
+      11,
+      11,
       9,
       10,
+      9,
       10,
       10,
+      9,
       10,
-      11,
-      8
+      10,
+      9
     ],
     "smith": [
       2,
-      7,
-      7,
-      9,
-      17,
+      8,
+      6,
+      8,
+      16,
       100,
-      60,
+      57,
       15,
-      10,
+      9,
       5,
       4,
       3,
@@ -424,7 +424,7 @@
       2,
       2,
       2,
-      2,
+      1,
       1,
       1,
       1,
@@ -433,18 +433,18 @@
       2,
       3,
       4,
-      4
+      5
     ],
     "kohberger": [
-      3,
-      4,
-      3,
       2,
       3,
       2,
       2,
-      3,
       2,
+      2,
+      1,
+      2,
+      3,
       2,
       2,
       2,
@@ -458,12 +458,12 @@
       2,
       6,
       4,
-      4,
       3,
-      6,
+      3,
+      5,
       6,
       18,
-      12,
+      11,
       5,
       4
     ],
@@ -471,16 +471,16 @@
       3,
       2,
       1,
-      2,
       1,
       2,
+      1,
       2,
       3,
       1,
       1,
       1,
       1,
-      1,
+      2,
       1,
       0,
       1,
@@ -503,26 +503,26 @@
       3,
       3,
       1,
-      2,
+      1,
+      1,
       1,
       2,
-      2,
+      1,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
       0,
       0,
       0,
       0,
       1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
+      0,
       1,
       1,
       1,
@@ -558,7 +558,7 @@
     "bhatt": "Naresh Bhatt",
     "smith": "Susan Smith"
   },
-  "runNote": "Dec. 14, 6:3x a.m. PT scheduled refresh (Lieutenant, 6:28 AM slot). Google Trends (U.S., past 30 days): one five-term comparison (Lindsay Clancy, Susan Smith, Kohberger, Alex Murdaugh, Naresh Bhatt) plus 10 single-case charts, read through Dec. 13 (last full day); the window moved one day (Nov. 14 to Dec. 13 charted), so every series was re-pulled and Google re-scaled many points. Partial Dec. 14 points (series only): Clancy 9, Smith 5, Kohberger 3, Murdaugh 1, Bhatt 1. Kohberger peak Dec. 10 (hearing day) is unchanged; cause of the Dec. 10 spike not confirmed here. Verdict watch: 0 hits, 3 accounts read (Russon 0; Court TV 0; Law&Crime @LawCrimeNetwork 0, since Dec. 13). Card re-check (headline level, 2+ outlets each, no card wording changed): Murdaugh retrial April 2027 (CTV, Scripps, Washington Examiner); Duterte recess, resumes Jan. 12 (Manila Bulletin, Inquirer, OneNews PH); Clancy retrial March 2027 (Boston 25, Boston Globe, ABC7); Smith parole denied Nov. 19 (WBTV, SC Daily Gazette, WSOC); Rinderknecht guilty (NBC LA, KTVU, Scripps); Hall guilty, two life terms (CBS News, WJLA, Portsmouth News); Kosowski death sentence (Fox News, GMA, ABA Journal); Bhatt guilty, sentencing March 2027 (Fox 5 DC, WJLA); Kohberger judge stays, Dec. 10 (CTV, KTAR, Court TV); Bridegan May 2027 joint trial (Action News Jax, Court TV). Not re-seen this run: Murdaugh Dec. 4 reconsideration denial, Clancy Dec. 17 state brief date, Glossip Dec. 17-18 sentencing date, Bridegan Gardner charge degree (two lesser charges dropped Sept. 18 per Action News Jax; murder remains). Rule: the chart's last full day must match lastFullDay, and the page stamp shows that day.",
+  "runNote": "Dec. 14, 2:3x p.m. PT scheduled refresh (Lieutenant, 2:28 PM slot). Google Trends (U.S., past 30 days): one five-term comparison (Lindsay Clancy, Susan Smith, Kohberger, Alex Murdaugh, Naresh Bhatt), read through Dec. 13 (last full day); window unchanged (Nov. 14 to Dec. 13 charted); 46 shared points re-scaled by Google. Partial Dec. 14 points (series only): Clancy 7, Smith 4, Kohberger 3, Murdaugh 1, Bhatt 1. Single-case charts not re-pulled this run (6:3x a.m. values kept). Verdict watch: 0 hits, 3 accounts read (Russon 0; Court TV 0; Law&Crime @LawCrimeNetwork 0, since Dec. 13). No card wording changed; cards were re-checked at headline level at the 6:3x a.m. run. Rule: the chart's last full day must match lastFullDay, and the page stamp shows that day.",
   "xRadar": {
     "asOf": "2026-11-24",
     "status": "Radar list read by the Lieutenant at 6:29 PM PT (Order 282), Court Movement on Latest; counts are the Radar's own window, a sample, not a total of X",
@@ -718,6 +718,11 @@
       },
       {
         "time": "2026-12-14 06:3x PT",
+        "google": 1,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-14 14:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -917,6 +922,11 @@
         "time": "2026-12-14 06:3x PT",
         "google": 9,
         "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-14 14:3x PT",
+        "google": 7,
+        "x": "X radar not read this run; sample, not a total"
       }
     ],
     "smith": [
@@ -1113,6 +1123,11 @@
       {
         "time": "2026-12-14 06:3x PT",
         "google": 5,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-14 14:3x PT",
+        "google": 4,
         "x": "X radar not read this run; sample, not a total"
       }
     ],
@@ -1759,6 +1774,11 @@
         "time": "2026-12-14 06:3x PT",
         "google": 1,
         "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-14 14:3x PT",
+        "google": 1,
+        "x": "X radar not read this run; sample, not a total"
       }
     ],
     "kohberger": [
@@ -1859,6 +1879,11 @@
       },
       {
         "time": "2026-12-14 06:3x PT",
+        "google": 3,
+        "x": "X radar not read this run; sample, not a total"
+      },
+      {
+        "time": "2026-12-14 14:3x PT",
         "google": 3,
         "x": "X radar not read this run; sample, not a total"
       }
@@ -2018,5 +2043,5 @@
   ],
   "lastFullDay": "2026-12-13",
   "refreshedAt": "2026-12-14",
-  "refreshedText": "Monday, Dec. 14, 2026, 6:3x a.m. PT"
+  "refreshedText": "Monday, Dec. 14, 2026, 2:3x p.m. PT"
 }
