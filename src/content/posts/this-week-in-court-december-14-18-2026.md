@@ -8,15 +8,15 @@ featured: false
 capture: "jury"
 ---
 
-**Status as of December 11, 2026, 4:20 p.m. PT:** We checked every date below against our Court Calendar again on Dec. 11. One big change since last week. On Thursday, Dec. 10, a New York judge rejected Luigi Mangione's double-jeopardy request, and his state case goes forward. Reports say the judge told both sides to be ready for trial on Feb. 9, 2027. Each section says what we could not confirm.
+**Status as of December 14, 2026, 10:36 a.m. PT:** We checked every date below against our Court Calendar again on Dec. 11. One big change since last week. On Thursday, Dec. 10, a New York judge rejected Luigi Mangione's double-jeopardy request, and his state case goes forward. Reports say the judge told both sides to be ready for trial on Feb. 9, 2027. Each section says what we could not confirm.
 
 *One case this week is about a mass shooting at a supermarket in which ten people died. Another involves the death of a 14-year-old girl. We leave out graphic details. Times are local court time, with Pacific time next to them. We list a livestream only when a court or network confirms one, so none are listed here. Courts can change dates, so check the Court Calendar first.*
 
 ---
 
-### All week — Payton Gendron, federal trial continues (Buffalo, New York)
+### Monday–Thursday, Dec. 14–17 (no court on Fridays) — Payton Gendron, federal trial continues (Buffalo, New York)
 
-**Time:** Monday's session started at 9:00 a.m. Eastern (6:00 a.m. PT), per the federal docket. This week's start times are not confirmed.
+**Time:** Monday's session started at 9:00 a.m. Eastern (6:00 a.m. PT), per the federal docket. This week's start times are not confirmed. Charge conference on jury instructions tentatively Wednesday, Dec. 16.
 
 Ten people were killed at a Tops supermarket in Buffalo on May 14, 2022. Payton Gendron is on trial in federal court on hate-crime and firearms charges. Prosecutors are seeking the death penalty. He is presumed innocent of these federal charges, and the jury has not reached a verdict. Opening statements were Dec. 7, and prosecutors began calling witnesses that day. Judge Lawrence Vilardo presides. Spectrum News reported the trial will likely run until February. The jury decides guilt first. If it convicts on a death-eligible count, a second phase decides the penalty.
 
@@ -40,7 +40,7 @@ Full details: https://cassiancreed.com/court-calendar/
 
 ### Wednesday, Dec. 16 — Isaac Arndt, motion hearing (Moorhead, Minnesota)
 
-**Time:** 3:30 p.m. Central (1:30 p.m. PT), reported from a public court register. The court has not confirmed it to us.
+**Time:** TENTATIVE: 3:30 p.m. Central (1:30 p.m. PT), reported from a public court register. The court has not confirmed it to us.
 
 On Nov. 19, Clay County Judge Tammy Merkins found Isaac Arndt guilty on all counts, including first-degree premeditated murder, in the death of a 14-year-old girl. We have not seen what the motion is about. It is not the sentencing. Sentencing is reported for Jan. 20, 2027, at 9:00 a.m. Central.
 
