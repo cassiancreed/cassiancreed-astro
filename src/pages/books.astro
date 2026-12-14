@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { JURY_CHESS_PRICE, JURY_CHESS_PRICE_TEXT } from '../data/book-prices.mjs';
+import { JURY_CHESS_PRICE, JURY_CHESS_PRICE_TEXT, JURY_CHESS_DEAL_NOTE } from '../data/book-prices.mjs';
 import RetailStoreLine from '../components/RetailStoreLine.astro';
 // /books/ store page — rebuilt 0721LS from books_page_copy_CERTIFIED_8.72.md.
 // Copy is CERTIFIED text: do not paraphrase. Buy buttons use the exact live
 // Beehiiv product URLs. Free guide CTA goes to the guide's own live $0 product
 // checkout (delivery-matched); no anchor bounces on this page.
-// Shelf order is by money: Jury Chess ($5.99) first, then $1.99 case guides.
+// Shelf order is by money: Jury Chess (price in book-prices.mjs) first, then $1.99 case guides.
 // Erin Patterson is intentionally omitted until title/links are confirmed.
 const caseGuides = [
   { id: 'jared-bridegan-case', title: 'Case Chess: The Jared Bridegan Case', bookKey: 'jared-bridegan-case-guide-v2', campaign: 'explainer_bridegan_v2', cover: '/covers/case-chess-jared-bridegan.jpg', coverAlt: 'Book cover of Case Chess: The Jared Bridegan Case by Cassian Creed' },
@@ -90,7 +90,7 @@ const jsonld = [
         <p class="bk__hook">A criminal jury trial is not a television story or a public vote.</p>
         <p class="bk__desc">It is a controlled legal process shaped by burdens of proof, evidence rules, courtroom roles, jury instructions, and the limits of the admitted record. <em>Jury Chess</em> explains how that process works from jury selection through verdict—how to separate evidence from argument, follow objections and rulings, evaluate forensic claims carefully, and avoid treating allegations or public commentary as proof. Written for readers who follow criminal trials, with practical “Watch for This” exercises and 212 source notes. This book is for general education and is not legal advice.</p>
         <div class="bk__cta">
-          <p class="bk__price">{JURY_CHESS_PRICE_TEXT}</p>
+          <p class="bk__price">{JURY_CHESS_PRICE_TEXT}{JURY_CHESS_DEAL_NOTE && <span class="bk__deal"> · {JURY_CHESS_DEAL_NOTE}</span>}</p>
           <a class="btn bk__buy" href="https://cassiancreed.beehiiv.com/products/jury-chess-authority-edition-v3-2?utm_source=cassiancreed.com&amp;utm_medium=books_page&amp;utm_campaign=jury_chess&amp;utm_content=jury_chess_primary" target="_blank" rel="noopener noreferrer" data-book-key="jury-chess" data-cta-placement="books_page_primary">Get the book →</a>
         </div>
         <RetailStoreLine bookKey="jury-chess-authority-edition-v3-2" placement="books_page_primary_retail" />
@@ -199,6 +199,7 @@ const jsonld = [
   .bk__cta{margin-top:auto;display:flex;gap:14px;align-items:center}
   .bk__price{margin:0;font-family:var(--mono,'JetBrains Mono',monospace);font-weight:700;font-size:20px;color:var(--ink)}
   .bk__price--free{color:#5fae7e}
+  .bk__deal{font-size:13px;font-weight:600;color:var(--ink-2)}
   .bk__next{margin-top:2px;padding:14px 15px;border:1px solid rgba(224,86,59,.45);border-radius:10px;background:rgba(224,86,59,.07)}
   .bk__next-label{margin:0 0 5px;font-family:var(--mono,'JetBrains Mono',monospace);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,#e0563b)}
   .bk__next-title{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.3}
