@@ -62,13 +62,13 @@ Full details: https://cassiancreed.com/court-calendar/
 
 ---
 
-### Just after the holiday — Monday, Nov. 30: Royce and Rachel Moser (Washington, Pennsylvania)
+### Canceled — Monday, Nov. 30: Royce and Rachel Moser (Washington, Pennsylvania)
 
-**Time:** Not publicly verified. This date comes from one news report, not a court notice.
+**Update, Dec. 14:** This hearing did not happen. Both Washington County court dockets, checked Nov. 29, marked the Nov. 30 status conferences canceled. No new date was set then. A canceled hearing is a schedule change. It is not a finding about the charges.
 
-Royce Moser is charged with criminal homicide in the death of Karoline Heintz. Rachel Moser faces separate charges of alleged assistance and concealment. She is not charged with committing the killing. Both pleaded not guilty on Oct. 13 and are presumed innocent. The purpose of the Nov. 30 appearance has not been reported.
+Royce Moser is charged with criminal homicide in the death of Karoline Heintz. Rachel Moser faces separate charges of alleged assistance and concealment. She is not charged with committing the killing. Both pleaded not guilty on Oct. 13 and are presumed innocent.
 
-**What to watch:** Whether the court confirms the date and sets a trial schedule.
+**What to watch:** When the court sets the next date. We will add it to the Court Calendar once it is confirmed.
 
 Full details: https://cassiancreed.com/court-calendar/
 
