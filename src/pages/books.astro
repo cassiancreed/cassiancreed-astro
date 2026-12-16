@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { JURY_CHESS_PRICE, JURY_CHESS_PRICE_TEXT } from '../data/book-prices.mjs';
 import RetailStoreLine from '../components/RetailStoreLine.astro';
+import { gitLastmod } from '../utils/search-index.mjs';
+import { formatCalendarDate } from '../data/court-calendar-parser.mjs';
 // /books/ store page — rebuilt 0721LS from books_page_copy_CERTIFIED_8.72.md.
 // Copy is CERTIFIED text: do not paraphrase. Buy buttons use the exact live
 // Beehiiv product URLs. Free guide CTA goes to the guide's own live $0 product
 // checkout (delivery-matched); no anchor bounces on this page.
-// Shelf order is by money: Jury Chess ($5.99) first, then $1.99 case guides.
+// Shelf order is by money: Jury Chess ($4.99; old price $5.99, see book-prices.mjs) first, then $1.99 case guides.
 // Erin Patterson is intentionally omitted until title/links are confirmed.
 const caseGuides = [
   { id: 'jared-bridegan-case', title: 'Case Chess: The Jared Bridegan Case', bookKey: 'jared-bridegan-case-guide-v2', campaign: 'explainer_bridegan_v2', cover: '/covers/case-chess-jared-bridegan.jpg', coverAlt: 'Book cover of Case Chess: The Jared Bridegan Case by Cassian Creed' },
@@ -22,6 +24,12 @@ const caseGuides = [
   url: `https://cassiancreed.beehiiv.com/products/${guide.bookKey}`,
   buyUrl: `https://cassiancreed.beehiiv.com/products/${guide.bookKey}?utm_source=cassiancreed.com&utm_medium=books_page&utm_campaign=${guide.campaign}&utm_content=books_guide_card`,
 }));
+// SITE-UPDATED-1216: "Updated" line = newest git commit date of this page's
+// content and data files (shelf copy, Jury Chess price, store links, shared buy box).
+// Never hard-coded; if git history is unavailable the line is left out, not guessed.
+const BOOKS_SOURCES = ['src/pages/books.astro', 'src/data/book-prices.mjs', 'src/data/retail-store-links.mjs', 'src/components/RetailStoreLine.astro'];
+const booksUpdatedISO = BOOKS_SOURCES.map((f) => gitLastmod(f)).filter(Boolean).sort().at(-1);
+const booksUpdatedText = booksUpdatedISO ? formatCalendarDate(booksUpdatedISO) : '';
 const jsonld = [
   // Money order: Jury Chess first, then $1.99 case guides.
   {
@@ -59,6 +67,7 @@ const jsonld = [
 ---
 <Base title="Books by Cassian Creed | Evidence-Led True Crime" description="Explore case guides for $1.99 each and Jury Chess from Cassian Creed. Read product details and buy instant downloads on Beehiiv." jsonld={jsonld}>
   <section class="bk-hero wrap">
+    {booksUpdatedText && <p class="evidence evidence--accent bk-hero__updated">Updated {booksUpdatedText}</p>}
     <h1 class="bk-hero__h">Books by Cassian Creed</h1>
     <p class="bk-hero__sub">Evidence-led true crime and courtroom guides</p>
     <p class="bk-hero__p">Sourced, plain-language books for readers who want to understand the record, the law, and what a jury is actually being asked to decide.</p>
@@ -145,7 +154,7 @@ const jsonld = [
   </section></div>
 
   {/* JURY CHESS shipped 2026-07-26: the "Coming soon" block that stood here was
-      replaced by a live shelf card above ($5.99, Beehiiv direct checkout). The
+      replaced by a live shelf card above (price from book-prices.mjs, Beehiiv direct checkout). The
       .coming* theme rules are retained in the stylesheet below and are unused
       until a future title claims them. */}
 
