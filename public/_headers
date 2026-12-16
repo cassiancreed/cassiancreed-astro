@@ -2,6 +2,9 @@
   Cache-Control: public, max-age=0, must-revalidate
 /sitemap.xml
   Cache-Control: public, max-age=0, must-revalidate
+# WATCH-BIGGEST-1216: NEP Watch (Apps Script page) reads this read-only feed from the browser.
+/trending-medals.json
+  Access-Control-Allow-Origin: *
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
