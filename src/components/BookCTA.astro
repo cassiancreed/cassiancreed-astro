@@ -1,4 +1,5 @@
 ---
+import { JURY_CHESS_PRICE_TEXT } from '../data/book-prices.mjs';
 export interface RelatedBook {
   key: 'jury-chess';
   midCopy: string;
@@ -14,7 +15,8 @@ const { book, placement } = Astro.props;
 const catalog = {
   'jury-chess': {
     title: 'Jury Chess: How Criminal Jury Trials Actually Work',
-    price: '$5.99',
+    // SITE-UPDATED-1216: was '$5.99' (old price); now matches the Amazon Kindle sale.
+    price: JURY_CHESS_PRICE_TEXT,
     cover: '/covers/jury-chess.jpg',
     coverAlt: 'Cover of Jury Chess: How Criminal Jury Trials Actually Work by Cassian Creed',
     detailsUrl: '/books/#jury-chess',
