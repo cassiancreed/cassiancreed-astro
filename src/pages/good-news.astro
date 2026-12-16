@@ -28,7 +28,8 @@ const jsonld = pageSchema({
   <section class="hero wrap">
     <p class="evidence evidence--accent">Good News</p>
     <h1>Good News in Cold Cases</h1>
-    <p class="gn-lede">Not every true crime story ends in more pain. Here, a lost name comes back, or an old case finally moves to court. We link every source, so you can check us.</p>
+    <p class="cal-note evidence">Updated: December 15, 2026.</p>
+    <p class="gn-lede">Not every true crime story ends in more pain. Here, a lost name comes back, a missing person is found safe, or an old case finally moves. We link every source, so you can check us.</p>
     <p class="gn-stamp" id="gn-stamp" data-updated={data.updated}>{stampText} Covers {data.windowText}.</p>
     <script is:inline>
       (function () {
@@ -78,12 +79,13 @@ const jsonld = pageSchema({
   <section class="wrap gn-foot">
     <div class="gn-foot__inner">
       <h2>How we pick good news</h2>
-      <p>Good news here means one of two things: an unknown person gets their name back, or a long-open case takes a real step in court. A charge is not a conviction, and we say so.</p>
+      <p>Good news here means a lost name comes back, a missing person is found safe, a long-open case takes a real step in court, or a conviction is vacated. A charge is not a conviction, and we say so.</p>
       <p>Want more? Read <a href="/the-names-genetic-genealogy-gave-back/">the names genetic genealogy gave back</a>, or see <a href="/how-we-check-our-facts/">how we check our facts</a>.</p>
     </div>
   </section>
 
   <style>
+    .cal-note{display:block;margin:14px 0 0;color:var(--ink-3)}
     .gn-lede{color:var(--ink-2);max-width:62ch;font-size:18px;margin:18px 0 0}
     .gn-stamp{color:var(--ink-3);font-size:15px;max-width:70ch;margin:10px 0 0}
     .gn-list{display:grid;gap:18px;padding:8px 0 24px}

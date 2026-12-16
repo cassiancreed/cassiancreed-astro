@@ -1,8 +1,77 @@
 {
-  "updated": "2026-12-02",
-  "updatedText": "Dec. 2, 2026",
-  "windowText": "news from Nov. 19 to Dec. 2, 2026",
+  "updated": "2026-12-15",
+  "updatedText": "Dec. 15, 2026",
+  "windowText": "news from Nov. 19 to Dec. 15, 2026",
   "items": [
+    {
+      "id": "shannon-carrillo",
+      "kind": "Found safe",
+      "title": "A woman missing in Kona has been found safe",
+      "body": [
+        "Shannon Carrillo, 58, was last seen in Kailua-Kona on the evening of Dec. 12, 2026. Hawaii Island police asked the public for help because they considered her endangered.",
+        "On Dec. 14, 2026, police said she had been located in Kona and was in good health. They thanked people who had shared the alert."
+      ],
+      "note": "Police did not describe the circumstances. They said she was in good health.",
+      "sources": [
+        {
+          "label": "Hawaii Police Department, Dec. 14, 2026",
+          "url": "https://www.hawaiipolice.gov/update-missing-endangered-woman-shannon-carrillo-located/"
+        },
+        {
+          "label": "Hawaii News Now, Dec. 14, 2026",
+          "url": "https://www.hawaiinewsnow.com/2026/12/14/missing-woman-kona-considered-endangered/"
+        }
+      ]
+    },
+    {
+      "id": "guilbert-heard-thomas",
+      "kind": "A name given back",
+      "title": "A man missing since 1928 has his name back",
+      "body": [
+        "In September 2018, a person doing yard work near Truckee, California, found human remains. No one knew who he was.",
+        "He was Guilbert Heard Thomas. He was 48 when he left his home in Oakland in 1928. He helped start Thomas Bros. Maps, the company behind the Thomas Guide.",
+        "On Dec. 9, 2026, the Placer County Sheriff's Office said DNA and family-tree work had identified him. On Dec. 11, the California Department of Justice said a relative's DNA confirmed the match."
+      ],
+      "note": "Both agencies say how he died is still unknown.",
+      "sources": [
+        {
+          "label": "Placer County Sheriff's Office, Dec. 9, 2026",
+          "url": "https://www.placer.ca.gov/m/NewsFlash/Home/Detail/1927"
+        },
+        {
+          "label": "California Attorney General, Dec. 11, 2026",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-century-old-human-remains-identified-%E2%80%9Cthomas-guide%E2%80%9D"
+        }
+      ]
+    },
+    {
+      "id": "andre-calwise",
+      "kind": "A conviction vacated",
+      "title": "A Detroit man is freed after 23 years",
+      "body": [
+        "Herbert Thomas was shot and killed at a Detroit gas station on Nov. 19, 2002.",
+        "Andre Calwise was convicted in that killing in 2003 and sentenced to life in prison. He maintained that he was not involved.",
+        "On Dec. 8, 2026, a Wayne County judge vacated the conviction, and Calwise was released. Wayne County Prosecutor Kym Worthy agreed to that request. Her office's Conviction Integrity Unit said a surveillance tape showed Calwise had left the gas station before the shooting."
+      ],
+      "status": "The conviction was vacated, and he was released. The reports we read do not describe a new charge. Vacating a conviction is a court order setting it aside. It is not a new jury verdict.",
+      "quote": "I never lost sight that there is a family behind this tragedy who was misled to believe that I was responsible.",
+      "quoteBy": "Andre Calwise, at the Dec. 8, 2026 hearing",
+      "sources": [
+        {
+          "label": "University of Michigan Law School, Dec. 8, 2026",
+          "url": "https://michigan.law.umich.edu/news/wrongfully-convicted-man-goes-free-after-exoneration-50th-victory-michigan-innocence-clinic"
+        },
+        {
+          "label": "Detroit Metro Times, Dec. 9, 2026",
+          "url": "https://www.metrotimes.com/news/andre-calwise-detroit-wrongful-conviction-exoneration/"
+        },
+        {
+          "label": "FOX 2 Detroit, Dec. 9, 2026",
+          "url": "https://www.fox2detroit.com/news/wrongful-murder-conviction-vacated-man-imprisoned-23-years-u-m-innocence-clinic"
+        }
+      ],
+      "sourceNote": "Michigan Law and Metro Times both quote Wayne County Prosecutor Kym Worthy's office agreeing that the conviction should be vacated. FOX 2 says its report came from the Michigan Innocence Clinic. All three date the release to Dec. 8, 2026."
+    },
     {
       "id": "george-sotelo",
       "kind": "A name given back",
