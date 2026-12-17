@@ -44,6 +44,7 @@
     },
     {
       "phase": "buildup",
+      "phaseLabel": "Expected to Rise — media coverage",
       "title": "The Lindsay Clancy case",
       "status": "MISTRIAL · DOUBLE JEOPARDY APPEAL AT STATE HIGH COURT · STATE'S BRIEF DUE DEC. 17 · RETRIAL SET MARCH 29, 2027",
       "why": "Her first trial ended in a mistrial in September 2026, which is not a verdict. On Dec. 3, her lawyers filed a brief asking the Massachusetts Supreme Judicial Court to dismiss the charges and bar a retrial, saying a holdout juror “hijacked” deliberations, ABC News, NBC Boston and WJAR reported. Prosecutors must answer by Dec. 17, and the court is expected to hear arguments in January 2027. The retrial is still set for March 29, 2027, with a status hearing on Dec. 30, Newsweek reported. She has pleaded not guilty and is presumed innocent.",
@@ -66,6 +67,7 @@
     },
     {
       "phase": "buildup",
+      "phaseLabel": "Expected to Rise — media coverage",
       "title": "The Richard Glossip case",
       "status": "PLEADED GUILTY TO A LESSER CHARGE NOV. 12 · SENTENCING DEC. 17 AND 18",
       "why": "On Nov. 12, 2026, Oklahoma prosecutors dropped the first-degree murder charge and Richard Glossip pleaded guilty to a lesser charge in the 1997 death of Barry Van Treese, CNN and The Intercept reported. The attorney general's office calls it accessory to murder; his defense calls it accessory after the fact. Sentencing is set for Dec. 17 and 18 in Oklahoma County, CNN and Radio Oklahoma News reported. The charge carries 5 to 45 years; his defense will ask for time served.",
@@ -110,6 +112,7 @@
     },
     {
       "phase": "fade",
+      "phaseLabel": "Expected to Rise — prior to sentencing",
       "title": "The Naresh Bhatt case",
       "status": "CONVICTED NOV. 10 · SENTENCING SET FOR MARCH 12, 2027",
       "why": "A Prince William County, Virginia, jury found Naresh Bhatt guilty on Nov. 10, 2026 of first-degree murder, concealing a dead body and defiling a dead body in the death of his wife, Mamta Kafle Bhatt, FOX 5 DC, WJLA and NBC Washington reported. Her remains were never found. Sentencing is set for March 12, 2027, M9 News reported, and WJLA reported March 2027. A conviction can be challenged on appeal.",
