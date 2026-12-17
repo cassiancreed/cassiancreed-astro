@@ -8,6 +8,8 @@ import { rankCases, MEDALS, MEDAL_ICON } from '../data/trending-rank.mjs';
 // JOB 234-1211: one ranked list by 7-day search interest (see trending-rank.mjs); the phase is a tag on each card.
 const ranked = rankCases(data.cases, trends);
 const phaseOf = Object.fromEntries(data.phases.map((ph) => [ph.key, ph]));
+// Shared phase labels stay on the catalog. A card may set phaseLabel to change only its tag.
+const phaseLabelOf = (c) => c.phaseLabel || phaseOf[c.phase]?.label;
 
 const W = 560, H = 150, PL = 30, PR = 10, PT = 10, PB = 22;
 const n = trends.days.length;
@@ -83,7 +85,7 @@ const jsonld = {
     <ol class="trend-grid">
       {ranked.map((c, i) => (
         <li class={`trend-card${i < 3 ? ` trend-card--${MEDALS[i]}` : ''}`}>
-          <p class="trend-card__rank">{i < 3 && <span class="trend-card__medal" role="img" aria-label={`${MEDALS[i]} medal`}>{MEDAL_ICON[MEDALS[i]]}</span>} #{c.rank}{c.scale !== 'none' && <> &middot; 7-day average {c.avg7}{c.scale === 'solo' ? ' (own scale)' : ''}</>} {phaseOf[c.phase] && <span class={`trend-card__phase trend-card__phase--${c.phase}`} title={phaseOf[c.phase].blurb}>{phaseOf[c.phase].label}</span>}</p>
+          <p class="trend-card__rank">{i < 3 && <span class="trend-card__medal" role="img" aria-label={`${MEDALS[i]} medal`}>{MEDAL_ICON[MEDALS[i]]}</span>} #{c.rank}{c.scale !== 'none' && <> &middot; 7-day average {c.avg7}{c.scale === 'solo' ? ' (own scale)' : ''}</>} {phaseOf[c.phase] && <span class={`trend-card__phase trend-card__phase--${c.phase}`} title={phaseOf[c.phase].blurb}>{phaseLabelOf(c)}</span>}</p>
           {c.trendKey && trends.solo[c.trendKey] && (
             <figure class="trend-chart">
               <svg class="trend-svg trend-svg--sm" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Search interest in ${trends.caseNames[c.trendKey]}, U.S., last 30 days. Peak on ${peakDay(trends.solo[c.trendKey])}.`}>

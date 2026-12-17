@@ -330,11 +330,13 @@ export function risingHeader(external = {}) {
 export function risingFeed(ranked, trends, updated, phases = [], external = {}) {
   const label = Object.fromEntries((phases || []).map((p) => [p.key, p.label]));
   return risingCases(ranked, trends, external).map((c) => {
+    // phase stays the catalog key. phaseLabel is the tag text, and a card may override it.
+    const phaseLabel = c.phaseLabel || label[c.phase];
     const row = {
       rank: c.rank,
       title: c.title,
       phase: c.phase,
-      ...(label[c.phase] ? { phaseLabel: label[c.phase] } : {}),
+      ...(phaseLabel ? { phaseLabel } : {}),
       status: c.status,
       avg7: c.avg7,
       rise: c.rise,

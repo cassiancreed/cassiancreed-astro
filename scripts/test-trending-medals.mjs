@@ -539,3 +539,57 @@ test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of
   assert.equal(metaMurdaugh.posts24h, 40);
   assert.equal(metaSignal(metaMurdaugh).rising, false);
 });
+
+test('a card phaseLabel overrides the shared phase tag without changing the phase key', () => {
+  const sampleTrends = { top5: ['up'], shared: { up: climb } };
+  const ranked = [
+    { trendKey: 'up', title: 'Up', phase: 'buildup', phaseLabel: 'Expected to Rise — media coverage', status: 'S', avg7: 2, scale: 'shared', rank: 1, _i: 0, checked: '2026-12-16' },
+  ];
+  const phases = [{ key: 'buildup', label: 'Building up' }];
+  const external = {
+    radarAvailable: true,
+    newsAvailable: true,
+    radarByTitle: { [normCaseName('Up')]: { posts24h: 10, pctRise: 50, avg7: 4 } },
+    newsByTitle: { [normCaseName('Up')]: { available: true, news24h: 4, priorCount: 7 } },
+  };
+  const rising = risingFeed(ranked, sampleTrends, '2026-12-16', phases, external);
+  assert.equal(rising.length, 1);
+  assert.equal(rising[0].phase, 'buildup');
+  assert.equal(rising[0].phaseLabel, 'Expected to Rise — media coverage');
+});
+
+test('Clancy and Glossip show the media-coverage tag; Bhatt shows the sentencing tag; Murdaugh stays Building up', () => {
+  const byKey = Object.fromEntries(cards.cases.map((c) => [c.trendKey, c]));
+  const catalog = Object.fromEntries(cards.phases.map((p) => [p.key, p.label]));
+  const shown = (c) => c.phaseLabel || catalog[c.phase];
+  const mediaTag = 'Expected to Rise — media coverage';
+  const sentencingTag = 'Expected to Rise — prior to sentencing';
+  assert.equal(byKey.clancy.phase, 'buildup');
+  assert.equal(shown(byKey.clancy), mediaTag);
+  assert.equal(byKey.glossip.phase, 'buildup');
+  assert.equal(shown(byKey.glossip), mediaTag);
+  assert.equal(byKey.bhatt.phase, 'fade');
+  assert.equal(shown(byKey.bhatt), sentencingTag);
+  assert.equal(catalog.fade, 'Past the peak');
+  assert.equal(byKey.murdaugh.phase, 'buildup');
+  assert.equal(byKey.murdaugh.phaseLabel, undefined);
+  assert.equal(shown(byKey.murdaugh), 'Building up');
+  assert.equal(catalog.buildup, 'Building up');
+  for (const c of cards.cases) {
+    if (c.trendKey === 'clancy' || c.trendKey === 'glossip' || c.trendKey === 'bhatt') continue;
+    assert.equal(c.phaseLabel, undefined);
+    assert.equal(shown(c), catalog[c.phase]);
+  }
+  const rising = risingFeed(rankCases(cards.cases, trends), trends, cards.updated, cards.phases);
+  for (const row of rising) {
+    if (row.title === byKey.clancy.title || row.title === byKey.glossip.title) {
+      assert.equal(row.phase, 'buildup');
+      assert.equal(row.phaseLabel, mediaTag);
+    }
+    if (row.title === byKey.bhatt.title) {
+      assert.equal(row.phase, 'fade');
+      assert.equal(row.phaseLabel, sentencingTag);
+    }
+    if (row.title === byKey.murdaugh.title) assert.equal(row.phaseLabel, 'Building up');
+  }
+});
