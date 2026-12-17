@@ -1,14 +1,17 @@
-// JOB 479: medals stay the top 3 by 7-day average. `rising` is a 2-of-3 hybrid
-// (Google Trends, Grok Radar, news counts) with minimum floors.
+// JOB 479: medals stay the top 3 by 7-day average. `rising` is a 2-of-4 hybrid
+// (Google Trends, Grok Radar, GDELT news with a Google News RSS backup, Meta Radar).
+// The gate is an unweighted count. Weights order the cases that already passed.
 // NEP Watch reads title and avg7 from rising.slice(0, 3). Code.gs is not changed here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  rankCases, MEDALS, recentRise, risingFeed, grokSignal, newsSignal, caseSignals, normCaseName, X_POSTS_24H_FLOOR, NEWS_24H_FLOOR,
+  rankCases, MEDALS, recentRise, risingFeed, risingHeader, grokSignal, newsSignal, metaSignal, caseSignals, normCaseName, rowForTitle,
+  X_POSTS_24H_FLOOR, NEWS_24H_FLOOR, META_POSTS_24H_FLOOR, RISING_FLOORS, RISING_RANK,
 } from '../src/data/trending-rank.mjs';
 import {
-  parseRadarCsv, newestRadarBatch, countNewsRss, loadGrokRadar, radarRowsFromSnapshot,
+  parseRadarCsv, parseMetaCsv, newestRadarBatch, countNewsRss, loadGrokRadar, loadMetaRadar, loadNewsCounts, radarRowsFromSnapshot, metaRowsFromSnapshot,
+  sumGdeltTimeline, interpretGdeltResponse, gdeltWindowUrl,
 } from '../src/data/trending-signals.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../src/data/${p}`, import.meta.url), 'utf8'));
@@ -31,9 +34,20 @@ test('recent rise is the last 3 days minus the 7 days before them', () => {
   assert.equal(recentRise(null), null);
 });
 
-test('X floor is 10 posts and news floor is 3 stories, on the boundary', () => {
+test('floors are 10 X posts, 3 news stories, and 5 Meta posts, and the gate is 2 of 4', () => {
   assert.equal(X_POSTS_24H_FLOOR, 10);
   assert.equal(NEWS_24H_FLOOR, 3);
+  assert.equal(META_POSTS_24H_FLOOR, 5);
+  assert.deepEqual(RISING_FLOORS, {
+    xPosts24h: 10,
+    news24h: 3,
+    metaPosts24h: 5,
+    signalsRequired: 2,
+    signalsOf: 4,
+  });
+  assert.equal(RISING_RANK.afterGate, true);
+  assert.deepEqual(RISING_RANK.order, ['signalCount', 'weightedAverageRise']);
+  assert.deepEqual(RISING_RANK.weights, { googleTrends: 1, grokRadar: 1, news: 1, metaRadar: 1 });
 
   const nine = grokSignal({ posts24h: 9, pctRise: 500, avg7: 1 });
   const ten = grokSignal({ posts24h: 10, pctRise: 0.1, avg7: 1 });
@@ -70,22 +84,49 @@ test('X floor is 10 posts and news floor is 3 stories, on the boundary', () => {
   assert.equal(threeUp.rising, true);
   assert.ok(threeUp.baselineDaily < 3);
   assert.equal(threeRounded.rising, false);
+
+  const under = metaSignal({ posts24h: 4, pctRise: 100, capped: false });
+  const dayOne = metaSignal({ posts24h: 50, pctRise: null, capped: true });
+  const flatMeta = metaSignal({ posts24h: 5, pctRise: 0, capped: false });
+  const risingMeta = metaSignal({ posts24h: 5, pctRise: 0.1, capped: false });
+  const blank = metaSignal({ posts24h: '7', pctRise: '', capped: 'false' });
+  assert.equal(under.metFloor, false);
+  assert.equal(under.rising, false);
+  assert.equal(dayOne.metFloor, true);
+  assert.equal(dayOne.positive, false);
+  assert.equal(dayOne.pctRiseAvailable, false);
+  assert.equal(dayOne.pctRise, null);
+  assert.equal(dayOne.capped, true);
+  assert.equal(dayOne.rising, false);
+  assert.equal(flatMeta.pctRiseAvailable, true);
+  assert.equal(flatMeta.positive, false);
+  assert.equal(flatMeta.rising, false);
+  assert.equal(risingMeta.rising, true);
+  assert.equal(blank.metFloor, true);
+  assert.equal(blank.pctRiseAvailable, false);
+  assert.equal(blank.positive, false);
+  assert.equal(blank.rising, false);
 });
 
-test('a case needs 2 of 3 agreeing signals, and a failed floor is not a vote', () => {
-  const sampleTrends = { top5: ['up', 'down'], shared: { up: climb, down: drop }, solo: { own: climb, flat } };
+test('a case needs 2 of 4 agreeing signals, and a failed floor is not a vote', () => {
+  const sampleTrends = { top5: ['up', 'down', 'triple'], shared: { up: climb, down: drop, triple: climb }, solo: { own: climb, flat } };
   const ranked = [
     { trendKey: 'down', title: 'Down', phase: 'fade', status: 'S', avg7: 9, scale: 'shared', rank: 1, _i: 1, checked: '2026-12-16' },
     { trendKey: 'own', title: 'Own scale', phase: 'spike', status: 'S', avg7: 4, scale: 'solo', rank: 3, _i: 2, checked: '2026-12-16' },
     { trendKey: 'up', title: 'Up', phase: 'buildup', status: 'S', avg7: 2, scale: 'shared', rank: 2, _i: 0, checked: '2026-12-16' },
     { trendKey: 'flat', title: 'Flat', phase: 'fade', status: 'S', avg7: 3, scale: 'solo', rank: 4, _i: 3, checked: '2026-12-16' },
     { trendKey: null, title: 'Burst', phase: 'spike', status: 'S', avg7: 0, scale: 'none', rank: 5, _i: 4, checked: '2026-12-16' },
+    { trendKey: 'triple', title: 'Triple', phase: 'buildup', status: 'S', avg7: 5, scale: 'shared', rank: 6, _i: 5, checked: '2026-12-16' },
+    { trendKey: null, title: 'Meta pair', phase: 'spike', status: 'S', avg7: 0, scale: 'none', rank: 7, _i: 6, checked: '2026-12-16' },
+    { trendKey: 'own', title: 'Day one cap', phase: 'spike', status: 'S', avg7: 4, scale: 'solo', rank: 8, _i: 7, checked: '2026-12-16' },
   ];
   const external = {
     radarAvailable: true,
     newsAvailable: true,
+    metaAvailable: true,
     radarSource: 'fixture',
     newsSource: 'fixture',
+    metaSource: 'fixture',
     radarBatch: '2026-12-17 00:09 PT',
     radarByTitle: {
       [normCaseName('Up')]: { posts24h: 10, pctRise: 50, avg7: 4 },
@@ -93,13 +134,26 @@ test('a case needs 2 of 3 agreeing signals, and a failed floor is not a vote', (
       [normCaseName('Down')]: { posts24h: 10, pctRise: 80, avg7: 4 },
       [normCaseName('Flat')]: { posts24h: 10, pctRise: 0, avg7: 3 },
       [normCaseName('Burst')]: { posts24h: 12, pctRise: 10, avg7: 2 },
+      [normCaseName('Triple')]: { posts24h: 10, pctRise: 1, avg7: 4 },
+      [normCaseName('Meta pair')]: { posts24h: 1, pctRise: 900, avg7: 1 },
+      [normCaseName('Day one cap')]: { posts24h: 4, pctRise: 900, avg7: 1 },
     },
     newsByTitle: {
-      [normCaseName('Up')]: { available: true, news24h: 2, priorCount: 0 },
-      [normCaseName('Own scale')]: { available: true, news24h: 2, priorCount: 0 },
-      [normCaseName('Down')]: { available: true, news24h: 5, priorCount: 7 },
-      [normCaseName('Flat')]: { available: true, news24h: 3, priorCount: 21 },
-      [normCaseName('Burst')]: { available: true, news24h: 4, priorCount: 7 },
+      [normCaseName('Up')]: { available: true, provider: 'gdelt', news24h: 2, priorCount: 0 },
+      [normCaseName('Own scale')]: { available: true, provider: 'gdelt', news24h: 2, priorCount: 0 },
+      [normCaseName('Down')]: { available: true, provider: 'gdelt', news24h: 5, priorCount: 7 },
+      [normCaseName('Flat')]: { available: true, provider: 'google-news-rss', news24h: 3, priorCount: 21 },
+      [normCaseName('Burst')]: { available: true, provider: 'google-news-rss', news24h: 4, priorCount: 7, gdeltError: 'timeout' },
+      [normCaseName('Triple')]: { available: true, provider: 'gdelt', news24h: 3, priorCount: 14 },
+      [normCaseName('Meta pair')]: { available: true, provider: 'gdelt', news24h: 4, priorCount: 7 },
+      [normCaseName('Day one cap')]: { available: true, provider: 'gdelt', news24h: 1, priorCount: 0 },
+    },
+    metaByTitle: {
+      [normCaseName('Up')]: { posts24h: 2, pctRise: null, capped: false },
+      [normCaseName('Triple')]: { posts24h: 5, pctRise: 1, capped: false },
+      [normCaseName('Meta pair')]: { posts24h: 8, pctRise: 20, capped: false },
+      [normCaseName('Day one cap')]: { posts24h: 50, pctRise: null, capped: true },
+      [normCaseName('Bryan Kohberger')]: { posts24h: 48, pctRise: null, capped: false },
     },
   };
   const phases = [{ key: 'buildup', label: 'Building up' }, { key: 'spike', label: 'In the spotlight now' }, { key: 'fade', label: 'Past the peak' }];
@@ -110,28 +164,70 @@ test('a case needs 2 of 3 agreeing signals, and a failed floor is not a vote', (
   assert.equal(caseSignals(ranked[0], sampleTrends, external).signals.join(','), 'grokRadar,news');
   assert.equal(caseSignals(ranked[3], sampleTrends, external).qualifies, false);
   assert.equal(caseSignals(ranked[4], sampleTrends, external).signals.join(','), 'grokRadar,news');
+  assert.equal(caseSignals(ranked[5], sampleTrends, external).signals.join(','), 'googleTrends,grokRadar,news,metaRadar');
+  assert.equal(caseSignals(ranked[6], sampleTrends, external).signals.join(','), 'news,metaRadar');
+  const dayOne = caseSignals(ranked[7], sampleTrends, external);
+  assert.equal(dayOne.metaRadar.metFloor, true);
+  assert.equal(dayOne.metaRadar.positive, false);
+  assert.equal(dayOne.metaRadar.pctRiseAvailable, false);
+  assert.equal(dayOne.metaRadar.rising, false);
+  assert.equal(dayOne.qualifies, false);
+  assert.equal(dayOne.signalCount, 1);
 
-  // Google-only (Own scale: 9 X posts and 2 stories) is out. Flat misses both floors' rise tests.
-  assert.deepEqual(rising.map((r) => r.title), ['Down', 'Up', 'Burst']);
-  assert.equal(rising[0].rise, -8);
-  assert.equal(rising[0].signalCount, 2);
-  assert.deepEqual(rising[0].signals, ['grokRadar', 'news']);
-  assert.equal(rising[1].rise, 4);
-  assert.equal(rising[1].avg7, 2);
-  assert.equal(rising[1].rank, 2);
-  assert.equal(rising[1].phase, 'buildup');
-  assert.equal(rising[1].phaseLabel, 'Building up');
-  assert.equal(rising[1].url, 'https://cassiancreed.com/trending/');
-  assert.deepEqual(rising[1].signals, ['googleTrends', 'grokRadar']);
-  assert.equal(rising[1].grokRadar.posts24h, 10);
-  assert.equal(rising[1].grokRadar.floor, 10);
-  assert.equal(rising[2].scale, 'none');
-  assert.equal(rising[2].news.news24h, 4);
-  assert.equal(rising[2].news.floor, 3);
-  assert.ok(rising[0].speed > rising[1].speed);
+  // Google-only (Own scale: 9 X posts, 2 stories, no Meta rise) is out.
+  // Day one cap has a 50-post Meta count and a climbing chart, and still one vote.
+  // Triple has more votes than a faster 2-signal case, so it ranks first.
+  assert.deepEqual(rising.map((r) => r.title), ['Triple', 'Down', 'Up', 'Meta pair', 'Burst']);
+  assert.equal(rising[0].signalCount, 4);
+  assert.equal(rising[0].metaRadar.posts24h, 5);
+  assert.ok(rising[0].speed < rising[1].speed);
+  assert.equal(rising[1].rise, -8);
+  assert.equal(rising[1].signalCount, 2);
+  assert.deepEqual(rising[1].signals, ['grokRadar', 'news']);
+  assert.equal(rising[1].news.provider, 'gdelt');
+  assert.equal(rising[2].rise, 4);
+  assert.equal(rising[2].avg7, 2);
+  assert.equal(rising[2].rank, 2);
+  assert.equal(rising[2].phase, 'buildup');
+  assert.equal(rising[2].phaseLabel, 'Building up');
+  assert.equal(rising[2].url, 'https://cassiancreed.com/trending/');
+  assert.deepEqual(rising[2].signals, ['googleTrends', 'grokRadar']);
+  assert.equal(rising[2].grokRadar.posts24h, 10);
+  assert.equal(rising[2].grokRadar.floor, 10);
+  assert.equal(rising[3].signalCount, 2);
+  assert.deepEqual(rising[3].signals, ['news', 'metaRadar']);
+  assert.equal(rising[4].scale, 'none');
+  assert.equal(rising[4].news.news24h, 4);
+  assert.equal(rising[4].news.provider, 'google-news-rss');
+  assert.equal(rising[4].news.gdeltError, 'timeout');
+  assert.equal(rising[4].news.floor, 3);
+  assert.ok(rising[1].speed > rising[2].speed);
+  assert.ok(rising.every((row) => row.signalCount >= 2));
 
   const googleOnly = risingFeed(ranked, sampleTrends, '2026-12-16', phases, {});
   assert.deepEqual(googleOnly, []);
+
+  const header = risingHeader({
+    radarAvailable: true,
+    radarSource: 'snapshot',
+    newsAvailable: true,
+    newsSource: 'mixed',
+    newsProviders: { gdelt: 1, 'google-news-rss': 1, unavailable: 0 },
+    gdeltStatus: 'ok',
+    newsCases: [{ title: 'Up', provider: 'gdelt', available: true, news24h: 4, priorCount: 7, baselineDaily: 1 }],
+    metaAvailable: true,
+    metaSource: 'snapshot',
+    metaBatch: '2026-12-17',
+  });
+  assert.match(header.risingBy, /2-of-4/);
+  assert.equal(header.risingFloors.signalsRequired, 2);
+  assert.equal(header.risingFloors.signalsOf, 4);
+  assert.equal(header.risingSignals.news.primary, 'gdelt');
+  assert.equal(header.risingSignals.news.fallback, 'google-news-rss');
+  assert.equal(header.risingSignals.news.counts[0].provider, 'gdelt');
+  assert.equal(header.risingSignals.metaRadar.id, 'D');
+  assert.equal(header.risingSignals.metaRadar.floor, 5);
+  assert.equal(header.risingRank.afterGate, true);
 });
 
 test('newest Grok Radar batch is the only batch that counts', () => {
@@ -195,7 +291,185 @@ test('a signed-out radar CSV falls back to the snapshot and does not throw', asy
   assert.equal(radarRowsFromSnapshot(snapshot).length, 11);
 });
 
-test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of-3 list', () => {
+test('GDELT raw timeline sums article counts and ignores the norm field', () => {
+  const now = Date.parse('2026-12-17T08:00:00Z');
+  const recentUrl = gdeltWindowUrl('Lindsay Clancy', now - 86400000, now);
+  const priorUrl = gdeltWindowUrl('Lindsay Clancy', now - 8 * 86400000, now - 86400000);
+  assert.match(recentUrl, /mode=TimelineVolRaw/);
+  assert.match(recentUrl, /startdatetime=20261216080000/);
+  assert.match(recentUrl, /enddatetime=20261217080000/);
+  assert.match(priorUrl, /startdatetime=20261209080000/);
+  assert.match(priorUrl, /enddatetime=20261216080000/);
+  assert.equal(sumGdeltTimeline({ timeline: [{ series: 'Article Count', data: [{ date: '20261216T200000Z', value: 2, norm: 99999 }, { value: '1.2', norm: 5 }] }] }), 3);
+  assert.equal(sumGdeltTimeline({}), 0);
+  assert.equal(sumGdeltTimeline({ timeline: [] }), 0);
+  assert.equal(interpretGdeltResponse(429, 'Please limit requests to one every 5 seconds').error, 'rate-limited');
+  assert.equal(interpretGdeltResponse(200, '<html>error</html>').error, 'gdelt-html');
+  assert.equal(interpretGdeltResponse(200, '{}').count, 0);
+  assert.throws(() => sumGdeltTimeline({ articles: [] }));
+});
+
+test('a GDELT failure falls back to Google News RSS for that case only', async () => {
+  const now = Date.parse('2026-12-17T08:00:00Z');
+  const rss = `<?xml version="1.0"?><rss><channel>
+    <item><guid>a</guid><pubDate>Thu, 17 Dec 2026 07:00:00 GMT</pubDate></item>
+    <item><guid>b</guid><pubDate>Thu, 17 Dec 2026 06:00:00 GMT</pubDate></item>
+    <item><guid>c</guid><pubDate>Thu, 17 Dec 2026 05:00:00 GMT</pubDate></item>
+  </channel></rss>`;
+  const calls = [];
+  const gdeltBody = (n) => JSON.stringify({ timeline: [{ data: [{ value: n, norm: 1000 }] }] });
+  const fetched = await loadNewsCounts(
+    [{ title: 'Gdelt Case', trendKey: 'clancy' }, { title: 'Rss Case', trendKey: 'smith' }],
+    { searchTerms: { clancy: 'Lindsay Clancy', smith: 'Susan Smith' } },
+    {
+      now,
+      gdeltMinIntervalMs: 0,
+      timeoutMs: 50,
+      fetchImpl: async (url) => {
+        calls.push(String(url));
+        if (String(url).includes('gdeltproject.org')) {
+          if (String(url).includes('Susan')) {
+            return { ok: false, status: 429, text: async () => 'Please limit requests to one every 5 seconds' };
+          }
+          const prior = String(url).includes('startdatetime=20261209080000');
+          return { ok: true, status: 200, text: async () => gdeltBody(prior ? 7 : 4) };
+        }
+        return { ok: true, status: 200, text: async () => rss };
+      },
+    },
+  );
+  assert.equal(fetched.source, 'mixed');
+  assert.deepEqual(fetched.providers, { gdelt: 1, 'google-news-rss': 1, unavailable: 0 });
+  assert.equal(fetched.gdeltStatus, 'rate-limited');
+  const gdelt = fetched.cases.find((row) => row.title === 'Gdelt Case');
+  const backup = fetched.cases.find((row) => row.title === 'Rss Case');
+  assert.equal(gdelt.provider, 'gdelt');
+  assert.equal(gdelt.news24h, 4);
+  assert.equal(gdelt.priorCount, 7);
+  assert.equal(backup.provider, 'google-news-rss');
+  assert.equal(backup.news24h, 3);
+  assert.equal(backup.gdeltError, 'rate-limited');
+  assert.equal(newsSignal(fetched.byTitle[normCaseName('Gdelt Case')]).provider, 'gdelt');
+  assert.equal(newsSignal(fetched.byTitle[normCaseName('Rss Case')]).rising, true);
+  const gdeltCalls = calls.filter((url) => url.includes('gdeltproject.org'));
+  const rssCalls = calls.filter((url) => url.includes('news.google.com'));
+  assert.equal(gdeltCalls.length, 4);
+  assert.equal(rssCalls.length, 1);
+  assert.equal(calls.filter((url) => url.includes('Susan') && url.includes('gdeltproject.org')).length, 2);
+});
+
+test('a GDELT timeout uses Google News RSS and does not invent a rise', async () => {
+  const now = Date.parse('2026-12-17T08:00:00Z');
+  const fetched = await loadNewsCounts(
+    [{ title: 'Timeout Case' }],
+    {},
+    {
+      now,
+      gdeltMinIntervalMs: 0,
+      fetchImpl: async (url) => {
+        if (String(url).includes('gdeltproject.org')) {
+          const err = new Error('The operation was aborted due to timeout');
+          err.name = 'TimeoutError';
+          throw err;
+        }
+        return { ok: false, status: 503, text: async () => '' };
+      },
+    },
+  );
+  assert.equal(fetched.source, 'unavailable');
+  assert.equal(fetched.gdeltStatus, 'timeout');
+  assert.equal(fetched.cases[0].provider, null);
+  assert.equal(fetched.cases[0].gdeltError, 'timeout');
+  assert.equal(fetched.cases[0].rssError, 'http-503');
+  assert.equal(fetched.cases[0].news24h, null);
+});
+
+test('repeated GDELT timeouts stop further GDELT calls and keep the RSS backup', async () => {
+  const calls = [];
+  const rss = `<?xml version="1.0"?><rss><channel>
+    <item><guid>a</guid><pubDate>Thu, 17 Dec 2026 07:00:00 GMT</pubDate></item>
+    <item><guid>b</guid><pubDate>Thu, 17 Dec 2026 06:00:00 GMT</pubDate></item>
+    <item><guid>c</guid><pubDate>Thu, 17 Dec 2026 05:00:00 GMT</pubDate></item>
+  </channel></rss>`;
+  const fetched = await loadNewsCounts(
+    [{ title: 'One' }, { title: 'Two' }, { title: 'Three' }],
+    {},
+    {
+      now: Date.parse('2026-12-17T08:00:00Z'),
+      gdeltMinIntervalMs: 0,
+      fetchImpl: async (url) => {
+        calls.push(String(url));
+        if (String(url).includes('gdeltproject.org')) {
+          const err = new Error('timeout');
+          err.name = 'TimeoutError';
+          throw err;
+        }
+        return { ok: true, status: 200, text: async () => rss };
+      },
+    },
+  );
+  assert.equal(calls.filter((url) => url.includes('gdeltproject.org')).length, 2);
+  assert.equal(calls.filter((url) => url.includes('news.google.com')).length, 3);
+  assert.equal(fetched.gdeltStatus, 'timeout');
+  assert.equal(fetched.source, 'google-news-rss');
+  assert.deepEqual(fetched.providers, { gdelt: 0, 'google-news-rss': 3, unavailable: 0 });
+  assert.ok(fetched.cases.every((row) => row.provider === 'google-news-rss' && row.gdeltError === 'timeout'));
+});
+
+test('day-1 Meta baseline matches short names and does not count a null rise', async () => {
+  const metaSnapshot = read('meta-radar.snapshot.json');
+  assert.equal(metaRowsFromSnapshot(metaSnapshot).length, 11);
+  const denied = await loadMetaRadar({
+    metaSnapshot,
+    fetchImpl: async () => ({ ok: false, status: 302, text: async () => '<html>Sign in</html>' }),
+  });
+  assert.equal(denied.source, 'snapshot');
+  assert.equal(denied.batch, '2026-12-17');
+  const byTitle = {};
+  for (const row of denied.rows) byTitle[normCaseName(row.case)] = row;
+  const duterte = rowForTitle(byTitle, 'The Rodrigo Duterte ICC case');
+  assert.equal(duterte.posts24h, 50);
+  assert.equal(metaSignal(duterte).capped, true);
+  assert.equal(metaSignal(duterte).metFloor, true);
+  assert.equal(metaSignal(duterte).rising, false);
+  const expected = {
+    'The Rodrigo Duterte ICC case': 50,
+    'The Idaho student murders: the Bryan Kohberger case': 48,
+    "Maggie and Paul Murdaugh: Alex Murdaugh's retrial": 40,
+    'The Lindsay Clancy case': 24,
+    'The Susan Smith parole hearing': 7,
+    'The Naresh Bhatt case': 3,
+    'The Richard Glossip case': 2,
+    'The Dwain Hall case': 1,
+    'The Jared Bridegan case': 0,
+    'The Tomasz Kosowski case': 0,
+    'The Palisades Fire case: Jonathan Rinderknecht': 0,
+  };
+  for (const [title, posts] of Object.entries(expected)) {
+    const row = rowForTitle(byTitle, title);
+    assert.equal(row.posts24h, posts, title);
+    assert.equal(metaSignal(row).rising, false, title);
+    if (posts >= 5) {
+      assert.equal(metaSignal(row).metFloor, true, title);
+      assert.equal(metaSignal(row).positive, false, title);
+      assert.equal(metaSignal(row).pctRiseAvailable, false, title);
+    }
+  }
+  const csv = [
+    'date,case,posts 24h,% rise,capped',
+    '2026-12-17,Lindsay Clancy,24,,false',
+    '2026-12-18,Lindsay Clancy,30,25%,false',
+  ].join('\n');
+  const parsed = parseMetaCsv(csv);
+  assert.equal(parsed[0].pctRise, null);
+  assert.equal(metaSignal(parsed[0]).rising, false);
+  const batch = newestRadarBatch(parsed);
+  assert.equal(batch.rows.length, 1);
+  assert.equal(metaSignal(batch.rows[0]).rising, true);
+  assert.equal(metaSignal(batch.rows[0]).pctRise, 25);
+});
+
+test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of-4 list', () => {
   const ranked = rankCases(cards.cases, trends);
   const medals = medalsOf(ranked, cards.updated);
   assert.equal(medals.length, 3);
@@ -210,16 +484,23 @@ test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of
   }
 
   const snapshot = read('grok-radar.snapshot.json');
+  const metaSnapshot = read('meta-radar.snapshot.json');
   const batch = newestRadarBatch(radarRowsFromSnapshot(snapshot));
   const radarByTitle = {};
   for (const row of batch.rows) radarByTitle[normCaseName(row.case)] = row;
+  const metaByTitle = {};
+  for (const row of metaRowsFromSnapshot(metaSnapshot)) metaByTitle[normCaseName(row.case)] = row;
   const external = {
     radarAvailable: true,
     newsAvailable: true,
+    metaAvailable: true,
     radarSource: 'snapshot',
     newsSource: 'fixture',
+    metaSource: 'snapshot',
     radarBatch: batch.batch,
+    metaBatch: '2026-12-17',
     radarByTitle,
+    metaByTitle,
     newsByTitle: {},
   };
   for (const c of ranked) external.newsByTitle[normCaseName(c.title)] = { available: false };
@@ -237,6 +518,8 @@ test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of
     assert.equal(row.grokRadar.metFloor, true);
     assert.ok(row.grokRadar.posts24h >= 10);
     assert.ok(row.grokRadar.pctRise > 0);
+    assert.equal(row.metaRadar.rising, false);
+    assert.equal(row.metaRadar.pctRiseAvailable, false);
     assert.equal(typeof row.phase, 'string');
     assert.equal(typeof row.rank, 'number');
     assert.equal(row.url, 'https://cassiancreed.com/trending/');
@@ -252,4 +535,7 @@ test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of
   const murdaugh = snapshot.rows.find((r) => r.case.startsWith('Maggie and Paul Murdaugh'));
   assert.equal(grokSignal(murdaugh).rising, true);
   assert.equal(murdaugh.posts24h, 21);
+  const metaMurdaugh = rowForTitle(metaByTitle, "Maggie and Paul Murdaugh: Alex Murdaugh's retrial");
+  assert.equal(metaMurdaugh.posts24h, 40);
+  assert.equal(metaSignal(metaMurdaugh).rising, false);
 });

@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-12-17T08:00:00Z",
+  "sheetId": "1SvrivfHAm1RGYSWbFCmCZPazo7pUXlAsTkLSaZMmPyw",
+  "gid": 178699321,
+  "tab": "Meta Radar",
+  "note": "Day-1 Meta AI baseline for Dec 17, 2026. Percent rise is null until a second daily run exists, so none of these rows are a verified rise. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable. A capped count is the platform ceiling, not a rise.",
+  "rows": [
+    { "date": "2026-12-17", "case": "Rodrigo Duterte (ICC)", "posts24h": 50, "capped": true, "pctRise": null },
+    { "date": "2026-12-17", "case": "Bryan Kohberger", "posts24h": 48, "capped": false, "pctRise": null },
+    { "date": "2026-12-17", "case": "Alex Murdaugh", "posts24h": 40, "capped": false, "pctRise": null },
+    { "date": "2026-12-17", "case": "Lindsay Clancy", "posts24h": 24, "capped": false, "pctRise": null },
+    { "date": "2026-12-17", "case": "Susan Smith", "posts24h": 7, "capped": false, "pctRise": null },
+    { "date": "2026-12-17", "case": "Naresh Bhatt", "posts24h": 3, "capped": false, "pctRise": null },
+    { "date": "2026-12-17", "case": "Richard Glossip", "posts24h": 2, "capped": false, "pctRise": null },
+    { "date": "2026-12-17", "case": "Dwain Hall", "posts24h": 1, "capped": false, "pctRise": null },
+    { "date": "2026-12-17", "case": "Jared Bridegan", "posts24h": 0, "capped": false, "pctRise": null },
+    { "date": "2026-12-17", "case": "Tomasz Kosowski", "posts24h": 0, "capped": false, "pctRise": null },
+    { "date": "2026-12-17", "case": "Jonathan Rinderknecht", "posts24h": 0, "capped": false, "pctRise": null }
+  ]
+}

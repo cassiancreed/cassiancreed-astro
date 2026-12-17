@@ -27,21 +27,42 @@ export const MEDAL_ICON = { gold: '\u{1F947}', silver: '\u{1F948}', bronze: '\u{
 // Signal A reuses recentRise: last 3 full days minus the 7 days before them,
 // on the same series rankCases uses (shared chart for a top-5 case, otherwise
 // that case's own chart). A positive result means Google Trends says it is rising.
-// Signals B and C are counted in the caller (Grok Radar and news) and passed in.
-// A case is listed only when at least 2 of the 3 signals agree. B and C also
-// have minimum floors: under 10 X posts in 24h, or under 3 news stories in 24h,
-// that signal does not agree no matter how large its percent rise is.
+// Signals B, C, and D are counted in the caller (Grok Radar, news, Meta Radar).
+// A case is listed only when at least 2 of the 4 signals agree. The gate is an
+// unweighted count. Floors: under 10 X posts in 24h, under 3 news stories in 24h,
+// or under 5 Meta posts in 24h, that signal does not agree. A missing Meta
+// percent rise is not a rise. Weights are applied only after this gate, to order
+// the cases that already passed.
 export const X_POSTS_24H_FLOOR = 10;
 export const NEWS_24H_FLOOR = 3;
+export const META_POSTS_24H_FLOOR = 5;
 export const RISING_SIGNALS_REQUIRED = 2;
+export const RISING_SIGNALS_OF = 4;
 
-export const RISING_BY = 'Hybrid 2-of-3. A case is listed only when at least 2 signals agree it is rising: (A) Google Trends, U.S., last 3 full days above the 7 days before them; (B) Grok Radar, X posts in 24 hours at least 10 and percent rise above 0; (C) at least 3 news stories in the last 24 hours and above the prior 7-day daily baseline. Fewer than 10 X posts, or fewer than 3 news stories, does not count toward the 2. Ordered by how many signals agreed, then by the average percent rise of those signals. The rise field is still the Google Trends point change.';
+// Equal weights. Used only to average the percent rise of signals that already
+// agreed. They never add a vote and never pull a one-signal case into `rising`.
+export const RISING_RANK_WEIGHTS = {
+  googleTrends: 1,
+  grokRadar: 1,
+  news: 1,
+  metaRadar: 1,
+};
+
+export const RISING_BY = 'Hybrid 2-of-4. A case is listed only when at least 2 of 4 signals agree it is rising. The gate is an unweighted count: (A) Google Trends, U.S., last 3 full days above the 7 days before them, on the shared scale when the case is on that chart, otherwise that case\'s own scale; (B) Grok Radar on X, posts in 24 hours at least 10 and percent rise above 0; (C) news story counts from GDELT, or Google News RSS when GDELT fails for that case: at least 3 stories in 24 hours and more than the prior 7-day daily baseline; (D) Meta AI on the Meta Radar tab, posts in 24 hours at least 5 and percent rise above 0 when a percent rise is present. A blank or unverified percent rise is not a rise. Passing cases are ordered by how many signals agreed, then by the equal-weight average percent rise of the agreeing signals. Those weights are not applied before the gate. The rise field is still the Google Trends point change.';
 
 export const RISING_FLOORS = {
   xPosts24h: X_POSTS_24H_FLOOR,
   news24h: NEWS_24H_FLOOR,
+  metaPosts24h: META_POSTS_24H_FLOOR,
   signalsRequired: RISING_SIGNALS_REQUIRED,
-  signalsOf: 3,
+  signalsOf: RISING_SIGNALS_OF,
+};
+
+export const RISING_RANK = {
+  afterGate: true,
+  order: ['signalCount', 'weightedAverageRise'],
+  weights: RISING_RANK_WEIGHTS,
+  note: 'Weights rank cases that already passed the unweighted 2-of-4 gate. They do not add or remove a case.',
 };
 
 export function recentRise(vals) {
@@ -70,6 +91,30 @@ function finiteOrNull(n) {
   return Number.isFinite(x) ? x : null;
 }
 
+function percentOrNull(raw) {
+  if (raw == null || raw === '') return null;
+  const text = String(raw).replace(/%/g, '').trim();
+  if (!text || text.toLowerCase() === 'null') return null;
+  return finiteOrNull(text);
+}
+
+// Exact normalized title first. A short Meta name such as "Bryan Kohberger"
+// still matches "The Idaho student murders: the Bryan Kohberger case".
+export function rowForTitle(byTitle, title) {
+  if (!byTitle) return undefined;
+  const key = normCaseName(title);
+  if (key && byTitle[key]) return byTitle[key];
+  let best = null;
+  let bestLen = 0;
+  for (const [k, row] of Object.entries(byTitle)) {
+    if (!k || k.length < 4 || !key) continue;
+    const hit = key.includes(k) || k.includes(key);
+    if (!hit) continue;
+    if (k.length > bestLen) { best = row; bestLen = k.length; }
+  }
+  return best || undefined;
+}
+
 // Signal A. `rise` matches recentRise exactly. Rising means that number is above 0.
 export function trendsSignal(vals) {
   const rise = recentRise(vals);
@@ -91,8 +136,7 @@ export function grokSignal(row, { available = true } = {}) {
     return { available: true, inBatch: false, rising: false, posts24h: null, avg7: null, pctRise: null, metFloor: false, positive: false, floor: X_POSTS_24H_FLOOR };
   }
   const posts24h = finiteOrNull(row.posts24h);
-  const rawPct = row.pctRise == null || row.pctRise === '' ? null : String(row.pctRise).replace(/%/g, '').trim();
-  const pctRise = rawPct == null ? null : finiteOrNull(rawPct);
+  const pctRise = percentOrNull(row.pctRise);
   const metFloor = posts24h != null && posts24h >= X_POSTS_24H_FLOOR;
   const positive = pctRise != null && pctRise > 0;
   return {
@@ -112,7 +156,7 @@ export function grokSignal(row, { available = true } = {}) {
 // Signal C. The floor is news24h >= 3. Rise is news24h minus the prior-7-day daily average, and it must be positive.
 // When priorCount is present it wins over a pre-rounded baseline, so 3 stories against exactly 3.0 does not pass.
 export function newsSignal(row, { available = true } = {}) {
-  if (!available) return { available: false, rising: false, news24h: null, priorCount: null, baselineDaily: null, floor: NEWS_24H_FLOOR };
+  if (!available) return { available: false, rising: false, news24h: null, priorCount: null, baselineDaily: null, provider: null, floor: NEWS_24H_FLOOR };
   const news24h = finiteOrNull(row?.news24h);
   const priorCount = finiteOrNull(row?.priorCount);
   const givenBaseline = finiteOrNull(row?.baselineDaily);
@@ -131,28 +175,61 @@ export function newsSignal(row, { available = true } = {}) {
     metFloor,
     positive,
     floor: NEWS_24H_FLOOR,
+    provider: row?.provider === 'gdelt' || row?.provider === 'google-news-rss' ? row.provider : null,
     ...(pctRise == null ? {} : { pctRise }),
+    ...(row?.gdeltError ? { gdeltError: row.gdeltError } : {}),
     ...(fromZero ? { fromZero: true } : {}),
   };
 }
 
-function newsForCase(external, key) {
+// Signal D. Floor is posts24h >= 5. When a percent rise is present it must be
+// above 0. A null or unverified percent rise (the day-1 baseline) is not a rise:
+// metFloor can be true while positive, pctRiseAvailable, and rising stay false.
+export function metaSignal(row, { available = true } = {}) {
+  if (!available) {
+    return { available: false, rising: false, posts24h: null, pctRise: null, pctRiseAvailable: false, positive: false, metFloor: false, capped: false, floor: META_POSTS_24H_FLOOR };
+  }
+  if (!row) {
+    return { available: true, inBatch: false, rising: false, posts24h: null, pctRise: null, pctRiseAvailable: false, positive: false, metFloor: false, capped: false, floor: META_POSTS_24H_FLOOR };
+  }
+  const posts24h = finiteOrNull(row.posts24h);
+  const pctRise = percentOrNull(row.pctRise);
+  const pctRiseAvailable = pctRise != null;
+  const capped = row.capped === true || /^(?:true|yes|1|capped)$/i.test(String(row.capped ?? '').trim());
+  const metFloor = posts24h != null && posts24h >= META_POSTS_24H_FLOOR;
+  const positive = pctRiseAvailable && pctRise > 0;
+  return {
+    available: true,
+    inBatch: true,
+    rising: metFloor && positive,
+    posts24h,
+    pctRise,
+    pctRiseAvailable,
+    metFloor,
+    positive,
+    capped,
+    floor: META_POSTS_24H_FLOOR,
+  };
+}
+
+function newsForCase(external, title) {
   if (external.newsAvailable !== true) return newsSignal(null, { available: false });
-  const row = external.newsByTitle?.[key];
-  if (!row || row.available === false) return newsSignal(null, { available: false });
+  const row = rowForTitle(external.newsByTitle, title);
+  if (!row || row.available === false) return newsSignal(row && row.available === false ? row : null, { available: false });
   return newsSignal(row, { available: true });
 }
 
 export function caseSignals(c, trends, external = {}) {
   const googleTrends = trendsSignal(seriesFor(c, trends));
-  const key = normCaseName(c.title);
-  const grokRadar = grokSignal(external.radarAvailable === true ? external.radarByTitle?.[key] : undefined, { available: external.radarAvailable === true });
-  const news = newsForCase(external, key);
+  const grokRadar = grokSignal(external.radarAvailable === true ? rowForTitle(external.radarByTitle, c.title) : undefined, { available: external.radarAvailable === true });
+  const news = newsForCase(external, c.title);
+  const metaRadar = metaSignal(external.metaAvailable === true ? rowForTitle(external.metaByTitle, c.title) : undefined, { available: external.metaAvailable === true });
   const signals = [];
   if (googleTrends.rising) signals.push('googleTrends');
   if (grokRadar.rising) signals.push('grokRadar');
   if (news.rising) signals.push('news');
-  return { googleTrends, grokRadar, news, signals, signalCount: signals.length, qualifies: signals.length >= RISING_SIGNALS_REQUIRED };
+  if (metaRadar.rising) signals.push('metaRadar');
+  return { googleTrends, grokRadar, news, metaRadar, signals, signalCount: signals.length, qualifies: signals.length >= RISING_SIGNALS_REQUIRED };
 }
 
 function signalPct(detail) {
@@ -161,9 +238,23 @@ function signalPct(detail) {
 }
 
 function averageSpeed(sig) {
-  const ps = [signalPct(sig.googleTrends), signalPct(sig.grokRadar), signalPct(sig.news)].filter((n) => n != null);
-  if (!ps.length) return 0;
-  return Math.round((ps.reduce((a, b) => a + b, 0) / ps.length) * 10) / 10;
+  const parts = [
+    ['googleTrends', sig.googleTrends],
+    ['grokRadar', sig.grokRadar],
+    ['news', sig.news],
+    ['metaRadar', sig.metaRadar],
+  ];
+  let weight = 0;
+  let total = 0;
+  for (const [id, detail] of parts) {
+    const pct = signalPct(detail);
+    if (pct == null) continue;
+    const w = RISING_RANK_WEIGHTS[id];
+    weight += w;
+    total += w * pct;
+  }
+  if (!weight) return 0;
+  return Math.round((total / weight) * 10) / 10;
 }
 
 const scaleRank = (s) => (s === 'shared' ? 0 : s === 'solo' ? 1 : 2);
@@ -183,8 +274,15 @@ export function risingHeader(external = {}) {
   return {
     risingBy: RISING_BY,
     risingFloors: RISING_FLOORS,
+    risingRank: RISING_RANK,
     risingSignals: {
-      googleTrends: { id: 'A', available: true, method: 'last 3 full days minus the 7 days before them' },
+      googleTrends: {
+        id: 'A',
+        available: true,
+        rankWeight: RISING_RANK_WEIGHTS.googleTrends,
+        method: 'last 3 full days minus the 7 days before them, shared scale when the case is on that chart',
+        rule: 'recent average above the prior 7-day average',
+      },
       grokRadar: {
         id: 'B',
         available: external.radarAvailable === true,
@@ -192,16 +290,34 @@ export function risingHeader(external = {}) {
         batch: external.radarBatch || null,
         capturedAt: external.radarCapturedAt || null,
         floor: X_POSTS_24H_FLOOR,
+        rankWeight: RISING_RANK_WEIGHTS.grokRadar,
         rule: 'X posts 24h >= 10 and % rise > 0',
       },
       news: {
         id: 'C',
         available: external.newsAvailable === true,
         source: external.newsSource || 'unavailable',
+        primary: 'gdelt',
+        fallback: 'google-news-rss',
+        providers: external.newsProviders || { gdelt: 0, 'google-news-rss': 0, unavailable: 0 },
+        gdeltStatus: external.gdeltStatus || 'unused',
         checkedAt: external.newsCheckedAt || null,
         floor: NEWS_24H_FLOOR,
+        rankWeight: RISING_RANK_WEIGHTS.news,
         baseline: 'story count in the prior 7 days, divided by 7',
-        rule: 'news24h >= 3 and news24h above that daily baseline',
+        rule: 'news24h >= 3 and news24h > baselineDaily',
+        fallbackRule: 'If GDELT times out, rate-limits, or returns an error for a case, that case is counted with Google News RSS. The floor is the same.',
+        counts: Array.isArray(external.newsCases) ? external.newsCases : [],
+      },
+      metaRadar: {
+        id: 'D',
+        available: external.metaAvailable === true,
+        source: external.metaSource || 'unavailable',
+        batch: external.metaBatch || null,
+        capturedAt: external.metaCapturedAt || null,
+        floor: META_POSTS_24H_FLOOR,
+        rankWeight: RISING_RANK_WEIGHTS.metaRadar,
+        rule: 'posts24h >= 5 and % rise > 0 when % rise is present. A null or unverified % rise is not a rise.',
       },
     },
   };
@@ -231,6 +347,7 @@ export function risingFeed(ranked, trends, updated, phases = [], external = {}) 
       googleTrends: c.sig.googleTrends,
       grokRadar: c.sig.grokRadar,
       news: c.sig.news,
+      metaRadar: c.sig.metaRadar,
     };
     return row;
   });
