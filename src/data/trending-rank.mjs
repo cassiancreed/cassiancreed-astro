@@ -21,3 +21,61 @@ export function rankCases(cases, trends) {
 
 export const MEDALS = ['gold', 'silver', 'bronze'];
 export const MEDAL_ICON = { gold: '\u{1F947}', silver: '\u{1F948}', bronze: '\u{1F949}' };
+
+// JOB 479: the feed's `rising` list is separate from the medals.
+// Medals = highest 7-day average (most overall interest).
+// Rising = search interest moving up right now: average of the last 3 full days
+// minus the average of the 7 days before those 3, on the same series rankCases uses
+// (the shared chart for a top-5 case, otherwise that case's own chart).
+// Only a rise above 0 is listed. Shared-scale rises come first (one scale, so they
+// can be compared), then own-scale rises. Highest rise first. Ties keep trending.json order.
+export function recentRise(vals) {
+  if (!Array.isArray(vals) || vals.length < 4) return null;
+  const last3 = vals.slice(-3);
+  const prior = vals.slice(Math.max(0, vals.length - 10), -3);
+  if (!prior.length) return null;
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  return Math.round((mean(last3) - mean(prior)) * 10) / 10;
+}
+
+function seriesFor(c, trends) {
+  const k = c.trendKey;
+  if (!k) return null;
+  if (c.scale === 'shared' && trends.shared && trends.shared[k]) return trends.shared[k];
+  if (c.scale === 'solo' && trends.solo && trends.solo[k]) return trends.solo[k];
+  return null;
+}
+
+export function risingCases(ranked, trends) {
+  const rows = [];
+  for (const c of ranked) {
+    const series = seriesFor(c, trends);
+    if (!series) continue;
+    const rise = recentRise(series);
+    if (!(rise > 0)) continue;
+    rows.push({ ...c, rise });
+  }
+  rows.sort((a, b) => (a.scale === b.scale ? 0 : a.scale === 'shared' ? -1 : 1) || b.rise - a.rise || a._i - b._i);
+  return rows;
+}
+
+// Public rising rows for trending-medals.json. `rank` is the same 7-day search
+// rank as the medals (not a renumbering). Array order is the rising order.
+export function risingFeed(ranked, trends, updated, phases = []) {
+  const label = Object.fromEntries((phases || []).map((p) => [p.key, p.label]));
+  return risingCases(ranked, trends).map((c) => {
+    const row = {
+      rank: c.rank,
+      title: c.title,
+      phase: c.phase,
+      ...(label[c.phase] ? { phaseLabel: label[c.phase] } : {}),
+      status: c.status,
+      avg7: c.avg7,
+      rise: c.rise,
+      scale: c.scale,
+      checked: c.checked || updated,
+      url: 'https://cassiancreed.com/trending/',
+    };
+    return row;
+  });
+}
