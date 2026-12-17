@@ -485,7 +485,7 @@ export async function loadNewsCounts(cases, trends, { fetchImpl = globalThis.fet
   };
 }
 
-export async function loadHybridExternal(cases, trends, opts = {}) {
+async function loadHybridExternalUncached(cases, trends, opts = {}) {
   const [radar, meta, news] = await Promise.all([
     loadGrokRadar(opts),
     loadMetaRadar(opts),
@@ -514,4 +514,15 @@ export async function loadHybridExternal(cases, trends, opts = {}) {
     newsByTitle: news.byTitle,
     newsCases: news.cases,
   };
+}
+
+// The Trending page and trending-medals.json both read this during one build.
+// One memoized read keeps their blended numbers on the same news count.
+// globalThis survives a second evaluation of this module in the same process.
+const HYBRID_MEMO = '__cassianHybridExternal';
+export async function loadHybridExternal(cases, trends, opts = {}) {
+  const memo = opts.fetchImpl == null && opts.now == null && opts.memoize !== false;
+  if (!memo) return loadHybridExternalUncached(cases, trends, opts);
+  if (!globalThis[HYBRID_MEMO]) globalThis[HYBRID_MEMO] = loadHybridExternalUncached(cases, trends, opts);
+  return globalThis[HYBRID_MEMO];
 }
