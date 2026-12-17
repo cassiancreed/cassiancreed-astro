@@ -1,6 +1,8 @@
 // JOB 479: medals stay the top 3 by 7-day average. `rising` is a 2-of-4 hybrid
 // (Google Trends, Grok Radar, GDELT news with a Google News RSS backup, Meta Radar).
 // The gate is an unweighted count. Weights order the cases that already passed.
+// When fewer than 3 pass, open slots are filled by currentLevel + spikeDayProximity
+// and marked flatBoardFallback. since-last-peak stays on every rising row.
 // NEP Watch reads title and avg7 from rising.slice(0, 3). Code.gs is not changed here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -203,10 +205,15 @@ test('a case needs 2 of 4 agreeing signals, and a failed floor is not a vote', (
   assert.equal(rising[4].news.gdeltError, 'timeout');
   assert.equal(rising[4].news.floor, 3);
   assert.ok(rising[1].speed > rising[2].speed);
-  assert.ok(rising.every((row) => row.signalCount >= 2));
+  assert.ok(rising.every((row) => row.signalCount >= 2 && row.flatBoardFallback === false));
 
-  const googleOnly = risingFeed(ranked, sampleTrends, '2026-12-16', phases, {});
-  assert.deepEqual(googleOnly, []);
+  const googleOnly = risingBoard(ranked, sampleTrends, '2026-12-16', phases, {});
+  assert.equal(googleOnly.flatBoardFallback, true);
+  assert.equal(googleOnly.spikeDayTiebreakUsed, false);
+  assert.deepEqual(googleOnly.rising.map((r) => r.title), ['Up', 'Triple', 'Own scale']);
+  assert.ok(googleOnly.rising.every((row) => row.flatBoardFallback === true && row.signalCount < 2));
+  assert.ok(googleOnly.rising.every((row) => row.deltaBasis === 'since-last-peak' && row.sincePeakDelta === 0 && row.sincePeakPct === 0));
+  assert.ok(googleOnly.rising.every((row) => row.tiebreakValue === round1(row.currentLevel + row.spikeDayProximity)));
 
   const header = risingHeader({
     radarAvailable: true,
@@ -506,13 +513,41 @@ test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of
   };
   for (const c of ranked) external.newsByTitle[normCaseName(c.title)] = { available: false };
 
-  const rising = risingFeed(ranked, trends, cards.updated, cards.phases, external);
+  const board = risingBoard(ranked, trends, cards.updated, cards.phases, external);
+  const rising = board.rising;
   assert.ok(Array.isArray(rising));
   const titles = new Set(ranked.map((c) => c.title));
+  const expected = new Set(ranked.filter((c) => caseSignals(c, trends, external).qualifies).map((c) => c.title));
+  const movers = rising.filter((row) => row.flatBoardFallback !== true);
+  const fills = rising.filter((row) => row.flatBoardFallback === true);
+  assert.deepEqual(new Set(movers.map((r) => r.title)), expected);
+  assert.equal(board.flatBoardFallback, fills.length > 0);
+  if (expected.size >= 3) {
+    assert.equal(fills.length, 0);
+    assert.deepEqual(new Set(rising.map((r) => r.title)), expected);
+  } else {
+    assert.equal(rising.length, Math.min(3, ranked.length));
+    assert.equal(fills.length, rising.length - movers.length);
+    for (let i = 1; i < fills.length; i++) assert.ok(fills[i - 1].tiebreakValue >= fills[i].tiebreakValue);
+  }
   for (const row of rising) {
     assert.equal(typeof row.title, 'string');
     assert.ok(titles.has(row.title));
     assert.equal(typeof row.avg7, 'number');
+    assert.equal(row.deltaBasis, 'since-last-peak');
+    assert.equal(row.tiebreakValue, round1(row.currentLevel + row.spikeDayProximity));
+    assert.equal(typeof row.phase, 'string');
+    assert.equal(typeof row.rank, 'number');
+    assert.equal(row.url, 'https://cassiancreed.com/trending/');
+    assert.ok(row.phaseLabel);
+    const series = row.scale === 'shared' ? trends.shared[ranked.find((c) => c.title === row.title).trendKey] : trends.solo[ranked.find((c) => c.title === row.title).trendKey];
+    assert.equal(row.rise, recentRise(series));
+    if (row.flatBoardFallback) {
+      assert.ok(row.signalCount < 2);
+      assert.equal(expected.has(row.title), false);
+    }
+  }
+  for (const row of movers) {
     assert.ok(row.signalCount >= 2);
     assert.ok(row.signals.includes('googleTrends'));
     assert.ok(row.signals.includes('grokRadar'));
@@ -521,14 +556,7 @@ test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of
     assert.ok(row.grokRadar.pctRise > 0);
     assert.equal(row.metaRadar.rising, false);
     assert.equal(row.metaRadar.pctRiseAvailable, false);
-    assert.equal(typeof row.phase, 'string');
-    assert.equal(typeof row.rank, 'number');
-    assert.equal(row.url, 'https://cassiancreed.com/trending/');
-    assert.ok(row.phaseLabel);
-    assert.equal(row.rise, recentRise(row.scale === 'shared' ? trends.shared[ranked.find((c) => c.title === row.title).trendKey] : trends.solo[ranked.find((c) => c.title === row.title).trendKey]));
   }
-  const expected = new Set(ranked.filter((c) => caseSignals(c, trends, external).qualifies).map((c) => c.title));
-  assert.deepEqual(new Set(rising.map((r) => r.title)), expected);
 
   const smith = snapshot.rows.find((r) => r.case === 'The Susan Smith parole hearing');
   assert.equal(grokSignal(smith).rising, false);
@@ -740,7 +768,7 @@ test('spike-day proximity is 100 on the spike window and falls in a straight lin
   assert.equal(spikeDayFor({ title: 'No spike', trendKey: 'none' }, asOf).proximity, 0);
 });
 
-test('rising slots stay on 2-of-4 movement, and spike day only breaks an equal signal count and speed', () => {
+test('spike day breaks an equal signal count and speed, and a miss still keeps its since-last-peak delta when it fills a flat board', () => {
   const series = [1, 1, 1, 1, 1, 1, 1, 5, 5, 5];
   const sampleTrends = {
     lastFullDay: '2026-12-16',
@@ -821,8 +849,18 @@ test('rising slots stay on 2-of-4 movement, and spike day only breaks an equal s
   const flatSeries = { lastFullDay: '2026-12-16', top5: [], solo: { glossip: [8, 8, 8, 8, 4, 4, 4, 2, 2, 2] } };
   const flatRanked = [{ ...row('glossip', 'The Richard Glossip case', 0, 'solo'), scale: 'solo' }];
   const empty = risingBoard(flatRanked, flatSeries, '2026-12-16', phases, missed, { asOf: '2026-12-17' });
-  assert.deepEqual(empty.rising, []);
   assert.equal(empty.spikeDayTiebreakUsed, false);
+  assert.equal(empty.flatBoardFallback, true);
+  assert.equal(empty.rising.length, 1);
+  assert.equal(empty.rising[0].title, 'The Richard Glossip case');
+  assert.equal(empty.rising[0].flatBoardFallback, true);
+  assert.ok(empty.rising[0].signalCount < 2);
+  assert.equal(empty.rising[0].deltaBasis, 'since-last-peak');
+  assert.equal(empty.rising[0].spikeDayProximity, 100);
+  assert.equal(empty.rising[0].blendedValue, 2);
+  assert.equal(empty.rising[0].peakValue, 8);
+  assert.equal(empty.rising[0].sincePeakDelta, -6);
+  assert.equal(empty.rising[0].tiebreakValue, round1(empty.rising[0].currentLevel + 100));
   const inspected = caseDeltaFeed(flatRanked, flatSeries, missed, { asOf: '2026-12-17' });
   assert.equal(inspected.length, 1);
   assert.equal(inspected[0].spikeDayProximity, 100);
@@ -830,5 +868,119 @@ test('rising slots stay on 2-of-4 movement, and spike day only breaks an equal s
   assert.equal(inspected[0].blendedValue, 2);
   assert.equal(inspected[0].peakValue, 8);
   assert.equal(inspected[0].sincePeakDelta, -6);
-  assert.equal(empty.rising.find((r) => r.title === 'The Richard Glossip case'), undefined);
+});
+
+test('a flat board keeps 2-of-4 movers in front and fills open slots by current level plus spike-day proximity', () => {
+  const asOf = '2026-12-17';
+  const sampleTrends = {
+    lastFullDay: '2026-12-16',
+    top5: [],
+    solo: {
+      mover: [10, 10],
+      glossip: [8, 8, 8, 8, 4, 4, 4, 2, 2, 2],
+      kohberger: [20, 20],
+      clancy: [50, 40],
+      quiet: [1, 1],
+    },
+  };
+  const row = (trendKey, title, i) => ({
+    trendKey, title, phase: 'buildup', status: 'S', avg7: 1, scale: 'solo', rank: i + 1, _i: i, checked: '2026-12-16',
+  });
+  const ranked = [
+    row('mover', 'Quiet mover', 0),
+    row('glossip', 'The Richard Glossip case', 1),
+    row('kohberger', 'The Idaho student murders: the Bryan Kohberger case', 2),
+    { ...row('clancy', 'The Lindsay Clancy case', 3), phaseLabel: 'Expected to Rise — media coverage' },
+    row('quiet', 'No spike quiet', 4),
+  ];
+  const phases = [{ key: 'buildup', label: 'Building up' }];
+  const pair = (title, posts24h, pctRise, news24h) => ({
+    radar: { posts24h, pctRise, avg7: 4 },
+    news: { available: true, news24h, priorCount: 7 },
+    title,
+  });
+  const externalFor = (pairs) => ({
+    radarAvailable: true,
+    newsAvailable: true,
+    metaAvailable: false,
+    radarByTitle: Object.fromEntries(pairs.map((p) => [normCaseName(p.title), p.radar])),
+    newsByTitle: Object.fromEntries(pairs.map((p) => [normCaseName(p.title), p.news])),
+  });
+  const one = risingBoard(ranked, sampleTrends, '2026-12-16', phases, externalFor([
+    pair('Quiet mover', 10, 40, 4),
+  ]), { asOf });
+  assert.equal(one.flatBoardFallback, true);
+  assert.equal(one.spikeDayTiebreakUsed, false);
+  assert.equal(one.rising.length, 3);
+  assert.equal(one.rising[0].title, 'Quiet mover');
+  assert.equal(one.rising[0].flatBoardFallback, false);
+  assert.ok(one.rising[0].signalCount >= 2);
+  assert.equal(one.rising[0].deltaBasis, 'since-last-peak');
+  assert.equal(typeof one.rising[0].sincePeakDelta, 'number');
+  assert.ok(one.rising[0].tiebreakValue < one.rising[1].tiebreakValue);
+  assert.deepEqual(one.rising.slice(1).map((r) => r.title), [
+    'The Lindsay Clancy case',
+    'The Idaho student murders: the Bryan Kohberger case',
+  ]);
+  assert.equal(one.rising[1].flatBoardFallback, true);
+  assert.equal(one.rising[1].phase, 'buildup');
+  assert.equal(one.rising[1].phaseLabel, 'Expected to Rise — media coverage');
+  assert.equal(one.rising[1].sincePeakDelta, -10);
+  assert.equal(one.rising[1].sincePeakPct, -20);
+  assert.equal(one.rising[1].currentLevel, 40);
+  assert.equal(one.rising[1].spikeDayProximity, 81.7);
+  assert.equal(one.rising[1].tiebreakValue, round1(40 + 81.7));
+  assert.equal(one.rising[2].flatBoardFallback, true);
+  assert.equal(one.rising[2].sincePeakDelta, 0);
+  assert.equal(one.rising[2].sincePeakPct, 0);
+  assert.equal(one.rising[2].currentLevel, 20);
+  assert.equal(one.rising[2].spikeDayProximity, 90.8);
+  assert.equal(one.rising[2].tiebreakValue, round1(20 + 90.8));
+  assert.ok(one.rising.slice(1).every((r) => r.signalCount < 2 && r.deltaBasis === 'since-last-peak'));
+  assert.equal(one.rising.find((r) => r.title === 'The Richard Glossip case'), undefined);
+
+  const two = risingBoard(ranked, sampleTrends, '2026-12-16', phases, externalFor([
+    pair('Quiet mover', 10, 40, 4),
+    pair('No spike quiet', 11, 5, 5),
+  ]), { asOf });
+  assert.equal(two.flatBoardFallback, true);
+  assert.equal(two.rising.length, 3);
+  assert.deepEqual(two.rising.map((r) => r.flatBoardFallback), [false, false, true]);
+  assert.deepEqual(two.rising.map((r) => r.title), [
+    'No spike quiet',
+    'Quiet mover',
+    'The Lindsay Clancy case',
+  ]);
+  assert.equal(two.rising[2].sincePeakDelta, -10);
+  assert.equal(two.rising[2].tiebreakValue, round1(two.rising[2].currentLevel + two.rising[2].spikeDayProximity));
+
+  const nonePassed = risingBoard(ranked.slice(1), sampleTrends, '2026-12-16', phases, {}, { asOf });
+  assert.equal(nonePassed.flatBoardFallback, true);
+  assert.equal(nonePassed.spikeDayTiebreakUsed, false);
+  assert.deepEqual(nonePassed.rising.map((r) => r.title), [
+    'The Lindsay Clancy case',
+    'The Idaho student murders: the Bryan Kohberger case',
+    'The Richard Glossip case',
+  ]);
+  assert.ok(nonePassed.rising.every((r) => r.flatBoardFallback === true && r.deltaBasis === 'since-last-peak' && typeof r.sincePeakDelta === 'number'));
+  assert.equal(nonePassed.rising[0].phaseLabel, 'Expected to Rise — media coverage');
+  assert.equal(nonePassed.rising[2].sincePeakDelta, -6);
+  assert.equal(nonePassed.rising[2].sincePeakPct, -75);
+  assert.equal(nonePassed.rising[2].currentLevel, 2);
+  assert.equal(nonePassed.rising[2].spikeDayProximity, 100);
+  assert.equal(nonePassed.rising[2].tiebreakValue, 102);
+
+  const three = risingBoard(ranked, sampleTrends, '2026-12-16', phases, externalFor([
+    pair('Quiet mover', 10, 40, 4),
+    pair('The Richard Glossip case', 12, 10, 6),
+    pair('No spike quiet', 11, 5, 5),
+  ]), { asOf });
+  assert.equal(three.flatBoardFallback, false);
+  assert.deepEqual(three.rising.map((r) => r.title), [
+    'The Richard Glossip case',
+    'No spike quiet',
+    'Quiet mover',
+  ]);
+  assert.ok(three.rising.every((r) => r.flatBoardFallback === false && r.signalCount >= 2 && r.deltaBasis === 'since-last-peak'));
+  assert.equal(three.rising.find((r) => r.title === 'The Lindsay Clancy case'), undefined);
 });

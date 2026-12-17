@@ -28,19 +28,24 @@ export const MEDAL_ICON = { gold: '\u{1F947}', silver: '\u{1F948}', bronze: '\u{
 // on the same series rankCases uses (shared chart for a top-5 case, otherwise
 // that case's own chart). A positive result means Google Trends says it is rising.
 // Signals B, C, and D are counted in the caller (Grok Radar, news, Meta Radar).
-// A case is listed only when at least 2 of the 4 signals agree. The gate is an
+// A case passes the gate only when at least 2 of the 4 signals agree. The gate is an
 // unweighted count. Floors: under 10 X posts in 24h, under 3 news stories in 24h,
 // or under 5 Meta posts in 24h, that signal does not agree. A missing Meta
 // percent rise is not a rise. Weights are applied only after this gate, to order
-// the cases that already passed.
+// the cases that already passed. Those passing cases fill Rising slots first.
+// When fewer than 3 pass, the open slots are filled by current level plus
+// spike-day proximity and marked flatBoardFallback. That fill does not change
+// who passed the gate.
 export const X_POSTS_24H_FLOOR = 10;
 export const NEWS_24H_FLOOR = 3;
 export const META_POSTS_24H_FLOOR = 5;
 export const RISING_SIGNALS_REQUIRED = 2;
 export const RISING_SIGNALS_OF = 4;
+export const RISING_SLOTS = 3;
 
 // Equal weights. Used only to average the percent rise of signals that already
-// agreed. They never add a vote and never pull a one-signal case into `rising`.
+// agreed. They never add a vote. A one-signal case still fails the gate.
+// Flat-board slot fill is separate and does not use these weights.
 export const RISING_RANK_WEIGHTS = {
   googleTrends: 1,
   grokRadar: 1,
@@ -48,7 +53,7 @@ export const RISING_RANK_WEIGHTS = {
   metaRadar: 1,
 };
 
-export const RISING_BY = 'Hybrid 2-of-4. A case is listed only when at least 2 of 4 signals agree it is rising. The gate is an unweighted count: (A) Google Trends, U.S., last 3 full days above the 7 days before them, on the shared scale when the case is on that chart, otherwise that case\'s own scale; (B) Grok Radar on X, posts in 24 hours at least 10 and percent rise above 0; (C) news story counts from GDELT, or Google News RSS when GDELT fails for that case: at least 3 stories in 24 hours and more than the prior 7-day daily baseline; (D) Meta AI on the Meta Radar tab, posts in 24 hours at least 5 and percent rise above 0 when a percent rise is present. A blank or unverified percent rise is not a rise. Passing cases are ordered by how many signals agreed, then by the equal-weight average percent rise of the agreeing signals. Those weights are not applied before the gate. The rise field is still the Google Trends point change.';
+export const RISING_BY = 'Hybrid 2-of-4. A case passes only when at least 2 of 4 signals agree it is rising. The gate is an unweighted count: (A) Google Trends, U.S., last 3 full days above the 7 days before them, on the shared scale when the case is on that chart, otherwise that case\'s own scale; (B) Grok Radar on X, posts in 24 hours at least 10 and percent rise above 0; (C) news story counts from GDELT, or Google News RSS when GDELT fails for that case: at least 3 stories in 24 hours and more than the prior 7-day daily baseline; (D) Meta AI on the Meta Radar tab, posts in 24 hours at least 5 and percent rise above 0 when a percent rise is present. A blank or unverified percent rise is not a rise. Passing cases fill the Rising slots first and are ordered by how many signals agreed, then by the equal-weight average percent rise of the agreeing signals. Those weights are not applied before the gate. The rise field is still the Google Trends point change. When fewer than 3 cases pass, open Rising slots are filled so the list reaches 3 when that many cases exist. Fill rows did not pass the gate. They come after every case that passed, ordered by current level plus spike-day proximity, keep the since-last-peak delta, and have flatBoardFallback true.';
 
 export const RISING_FLOORS = {
   xPosts24h: X_POSTS_24H_FLOOR,
@@ -62,7 +67,16 @@ export const RISING_RANK = {
   afterGate: true,
   order: ['signalCount', 'weightedAverageRise'],
   weights: RISING_RANK_WEIGHTS,
-  note: 'Weights rank cases that already passed the unweighted 2-of-4 gate. They do not add or remove a case.',
+  note: 'Weights rank cases that already passed the unweighted 2-of-4 gate. They do not add or remove a case. A flat board fills any open Rising slot separately, after those cases, and marks the filled rows.',
+};
+
+// Open Rising slots when fewer than RISING_SLOTS cases pass the 2-of-4 gate.
+// Movers stay in front. The fill does not relax the gate.
+export const FLAT_BOARD = {
+  slots: RISING_SLOTS,
+  when: 'Fewer than 3 cases pass the unweighted 2-of-4 gate.',
+  rank: 'tiebreakValue = currentLevel + spikeDayProximity',
+  flag: 'flatBoardFallback',
 };
 
 export function recentRise(vals) {
@@ -277,14 +291,15 @@ export const DELTA_BASIS = 'since-last-peak';
 
 export const DELTA_SCALE = 'Since last peak on the blended scale. Google Trends daily values (shared chart when the case is on it, otherwise that case\'s own chart) are the backbone. Past days stay on that reading because Grok Radar, news, and Meta Radar have no daily history in this feed; they are not backfilled and they are not taken from a previous rebuild. The latest point multiplies that day\'s Trends value by (1 + the equal-weight mean percent rise of the proprietary signals that are available, clear their existing floor, and have a finite percent rise). A null percent rise is omitted. If none qualify, the latest point stays on the Trends value. The Google Trends 3-day-versus-prior-7 rise is internalTrendsRise and is not applied twice. peakValue is the highest blended point and peakDate is the last day that reached it. sincePeakDelta is the latest blended point minus peakValue, rounded to 1 decimal. sincePeakPct is that change as a percent of peakValue, rounded to 1 decimal. A case with no Trends series is null.';
 
-// Spike Day is not a ranking factor and it does not fill an empty Rising slot.
-// It breaks a tie only when two or more cases that already passed the 2-of-4 gate
-// share the same signalCount and the same speed.
+// Among cases that passed the gate, spike day breaks a tie only when two or
+// more share the same signalCount and the same speed. It never outranks a
+// higher signal count or a faster speed. On a flat board the same score
+// (currentLevel + spikeDayProximity) orders the cases that fill open slots.
 export const SPIKE_PROXIMITY_HORIZON_DAYS = 120;
 
 export const SPIKE_TIEBREAK = {
-  role: 'tiebreaker-only',
-  when: 'Two or more cases that already passed the unweighted 2-of-4 gate share the same signalCount and the same speed. Spike Day never adds a case that failed the gate, and it never outranks a higher signal count or a faster speed.',
+  role: 'tiebreaker-and-flat-board-ranker',
+  when: 'Two or more cases that already passed the unweighted 2-of-4 gate share the same signalCount and the same speed: tiebreakValue orders those tied cases and never outranks a higher signal count or a faster speed. When fewer than 3 cases pass, the same score orders the cases that fill the open Rising slots. Those filled rows are marked flatBoardFallback and did not pass the gate.',
   formula: 'tiebreakValue = currentLevel + spikeDayProximity',
   currentLevel: 'The current blended value on the since-last-peak scale. A case with no Trends series uses avg7.',
   proximity: '100 on the spike day or during its confirmed window, then a straight line to 0 at 120 days. 0 when the case has no confirmed upcoming spike day, when the date has passed, or when no as-of date was supplied. Measured to the first day of the window.',
@@ -470,19 +485,31 @@ function movementTie(rows) {
   return false;
 }
 
+function risingRow(c, sig, trends, external, asOf, flatBoardFallback) {
+  const delta = sincePeakFor(c, trends, external, sig);
+  const tie = tiebreakFor(c, delta, asOf);
+  return { ...c, rise: sig.googleTrends.rise, speed: averageSpeed(sig), sig, delta, ...tie, flatBoardFallback };
+}
+
 function orderRising(ranked, trends, external = {}, opts = {}) {
   const asOf = opts.asOf || external.spikeAsOf || null;
-  const rows = [];
+  const movers = [];
+  const pending = [];
   for (const c of ranked) {
     const sig = caseSignals(c, trends, external);
-    if (!sig.qualifies) continue;
-    const delta = sincePeakFor(c, trends, external, sig);
-    const tie = tiebreakFor(c, delta, asOf);
-    rows.push({ ...c, rise: sig.googleTrends.rise, speed: averageSpeed(sig), sig, delta, ...tie });
+    if (sig.qualifies) movers.push(risingRow(c, sig, trends, external, asOf, false));
+    else pending.push({ c, sig });
   }
-  const spikeDayTiebreakUsed = movementTie(rows);
-  rows.sort((a, b) => b.sig.signalCount - a.sig.signalCount || b.speed - a.speed || b.tiebreakValue - a.tiebreakValue || scaleRank(a.scale) - scaleRank(b.scale) || a._i - b._i);
-  return { rows, spikeDayTiebreakUsed };
+  const spikeDayTiebreakUsed = movementTie(movers);
+  movers.sort((a, b) => b.sig.signalCount - a.sig.signalCount || b.speed - a.speed || b.tiebreakValue - a.tiebreakValue || scaleRank(a.scale) - scaleRank(b.scale) || a._i - b._i);
+  const open = Math.max(0, RISING_SLOTS - movers.length);
+  const fills = [];
+  if (open > 0) {
+    for (const { c, sig } of pending) fills.push(risingRow(c, sig, trends, external, asOf, true));
+    fills.sort((a, b) => b.tiebreakValue - a.tiebreakValue || scaleRank(a.scale) - scaleRank(b.scale) || a._i - b._i);
+  }
+  const filled = fills.slice(0, open);
+  return { rows: movers.concat(filled), spikeDayTiebreakUsed, flatBoardFallback: filled.length > 0 };
 }
 
 export function risingCases(ranked, trends, external = {}, opts = {}) {
@@ -558,13 +585,15 @@ function publicDelta(delta) {
 
 // Public rising rows for trending-medals.json. `rank` is the same 7-day search
 // rank as the medals (not a renumbering). Array order is the rising order:
-// signal count, then speed, then tiebreakValue only when those two are tied.
+// passing cases first (signal count, then speed, then tiebreakValue only when
+// those two are tied), then flat-board fills when fewer than 3 cases passed.
 // Legacy fields (title, avg7, rank, phase, rise, url) stay so NEP Watch Code.gs
-// can keep reading rising.slice(0, 3). A case that failed the 2-of-4 gate is
-// not added to fill a slot. Extra fields are additive.
+// can keep reading rising.slice(0, 3). since-last-peak fields stay on every row.
+// flatBoardFallback is true only on a row that did not pass the gate.
+// Extra fields are additive.
 export function risingBoard(ranked, trends, updated, phases = [], external = {}, opts = {}) {
   const label = Object.fromEntries((phases || []).map((p) => [p.key, p.label]));
-  const { rows, spikeDayTiebreakUsed } = orderRising(ranked, trends, external, opts);
+  const { rows, spikeDayTiebreakUsed, flatBoardFallback } = orderRising(ranked, trends, external, opts);
   const rising = rows.map((c) => {
     // phase stays the catalog key. phaseLabel is the tag text, and a card may override it.
     const phaseLabel = c.phaseLabel || label[c.phase];
@@ -591,9 +620,10 @@ export function risingBoard(ranked, trends, updated, phases = [], external = {},
       spikeDay: c.spikeDay,
       spikeDayProximity: c.spikeDayProximity,
       tiebreakValue: c.tiebreakValue,
+      flatBoardFallback: c.flatBoardFallback === true,
     };
   });
-  return { spikeDayTiebreakUsed, rising };
+  return { spikeDayTiebreakUsed, flatBoardFallback, rising };
 }
 
 export function risingFeed(ranked, trends, updated, phases = [], external = {}, opts = {}) {
