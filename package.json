@@ -23,7 +23,7 @@
     "commerce-analytics:check": "node scripts/validate-commerce-analytics.mjs",
     "media:check": "node --test scripts/test-media-explainer-links.mjs",
     "media:built-check": "node --test scripts/test-media-built-html.mjs scripts/test-calendar-cost-badges.mjs",
-    "trending:check": "node scripts/validate-trending-cards.mjs",
+    "trending:check": "node scripts/validate-trending-cards.mjs && node --test scripts/test-trending-medals.mjs",
     "viral:test": "node --test scripts/test-viral-watch.mjs",
     "viral:dryrun": "node scripts/viral-watch-dryrun.mjs"
   },
