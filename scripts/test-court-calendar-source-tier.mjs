@@ -155,11 +155,9 @@ const OFFICIAL_IDS = [
 ];
 
 const NEWS_IDS = [
-  'bohm-pretrial-dec18',
   'isabelle-johnson-hearing',
   'arndt-motion-2026-12-16',
   'arndt-sentencing-2027-01-20',
-  'walsh-release-motion-2027-01-05',
   'unconfirmed-1',
   'unconfirmed-2',
   'unconfirmed-5',
@@ -222,4 +220,7 @@ test('recorded calendar rows keep the derived tiers and do not invent labels', (
   }
   assert.equal(rows.find((row) => row.id === 'mangione-federal-sentencing').sourceTier, 'confirmed');
   assert.equal(rows.find((row) => row.id === 'mangione-state-double-jeopardy-hearing').sourceTier, 'confirmed');
+  assert.equal(rows.find((row) => row.id === 'kearney-bail-hearing-2026-12-23').sourceTier, 'confirmed');
+  assert.equal(rows.find((row) => row.id === 'bohm-pretrial-dec18').sourceTier, 'confirmed');
+  assert.equal(rows.find((row) => row.id === 'walsh-release-motion-2027-01-05').sourceTier, 'confirmed');
 });
