@@ -4,9 +4,25 @@ import data from '../data/trending.json';
 import trends from '../data/trends.json';
 import CertaintyBadge from '../components/CertaintyBadge.astro';
 import CertaintyLegend from '../components/CertaintyLegend.astro';
-import { rankCases, MEDALS, MEDAL_ICON } from '../data/trending-rank.mjs';
+import snapshot from '../data/grok-radar.snapshot.json';
+import metaSnapshot from '../data/meta-radar.snapshot.json';
+import { rankCases, MEDALS, MEDAL_ICON, sincePeakFor } from '../data/trending-rank.mjs';
+import { loadHybridExternal } from '../data/trending-signals.mjs';
 // JOB 234-1211: one ranked list by 7-day search interest (see trending-rank.mjs); the phase is a tag on each card.
 const ranked = rankCases(data.cases, trends);
+const external = await loadHybridExternal(data.cases, trends, { snapshot, metaSnapshot });
+const deltaByTitle = new Map(ranked.map((c) => [c.title, sincePeakFor(c, trends, external)]));
+const signed1 = (n) => {
+  const v = Math.abs(n).toFixed(1);
+  return n < 0 ? `−${v}` : n > 0 ? `+${v}` : '0.0';
+};
+const vsPeakNote = (d) => {
+  if (!d || d.sincePeakDelta == null) return '';
+  if (d.sincePeakDelta === 0) return 'at peak';
+  const note = `${signed1(d.sincePeakDelta)} vs. peak`;
+  return d.sincePeakPct == null ? note : `${note} (${signed1(d.sincePeakPct)}%)`;
+};
+const vsPeakTitle = (d) => `Blended ${Number(d.blendedValue).toFixed(1)} versus peak ${Number(d.peakValue).toFixed(1)} on ${d.peakDate}. Change since that peak on the blended Google Trends and proprietary scale.`;
 const phaseOf = Object.fromEntries(data.phases.map((ph) => [ph.key, ph]));
 // Shared phase labels stay on the catalog. A card may set phaseLabel to change only its tag.
 const phaseLabelOf = (c) => c.phaseLabel || phaseOf[c.phase]?.label;
@@ -83,9 +99,12 @@ const jsonld = {
     <h2 class="trend-phase__title">Ranked by searches this week</h2>
     <p class="trend-phase__blurb">Cases in order of U.S. search interest over the past 7 days (Google Trends, through {trends.asOfText}). The top five are compared on one shared scale; the rest have small search numbers, so their order is rough. Each card&rsquo;s tag says where the case is in its news cycle: {data.phases.map((ph) => ph.label).join(', ')}.</p>
     <ol class="trend-grid">
-      {ranked.map((c, i) => (
+      {ranked.map((c, i) => {
+        const peakDelta = deltaByTitle.get(c.title);
+        const peakNote = vsPeakNote(peakDelta);
+        return (
         <li class={`trend-card${i < 3 ? ` trend-card--${MEDALS[i]}` : ''}`}>
-          <p class="trend-card__rank">{i < 3 && <span class="trend-card__medal" role="img" aria-label={`${MEDALS[i]} medal`}>{MEDAL_ICON[MEDALS[i]]}</span>} #{c.rank}{c.scale !== 'none' && <> &middot; 7-day average {c.avg7}{c.scale === 'solo' ? ' (own scale)' : ''}</>} {phaseOf[c.phase] && <span class={`trend-card__phase trend-card__phase--${c.phase}`} title={phaseOf[c.phase].blurb}>{phaseLabelOf(c)}</span>}</p>
+          <p class="trend-card__rank">{i < 3 && <span class="trend-card__medal" role="img" aria-label={`${MEDALS[i]} medal`}>{MEDAL_ICON[MEDALS[i]]}</span>} #{c.rank}{c.scale !== 'none' && <> &middot; 7-day average {c.avg7}{c.scale === 'solo' ? ' (own scale)' : ''}</>} {peakNote && <span class="trend-card__delta" title={vsPeakTitle(peakDelta)}>{peakNote}</span>} {phaseOf[c.phase] && <span class={`trend-card__phase trend-card__phase--${c.phase}`} title={phaseOf[c.phase].blurb}>{phaseLabelOf(c)}</span>}</p>
           {c.trendKey && trends.solo[c.trendKey] && (
             <figure class="trend-chart">
               <svg class="trend-svg trend-svg--sm" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Search interest in ${trends.caseNames[c.trendKey]}, U.S., last 30 days. Peak on ${peakDay(trends.solo[c.trendKey])}.`}>
@@ -101,7 +120,8 @@ const jsonld = {
           <p class="trend-card__why">{c.why}</p>
           <p class="trend-card__links">{c.explainer && <a class="trend-card__cta" href={c.explainer}>Read the case file &rarr;</a>} <a class="trend-card__cta" href={`/court-calendar/#${c.courtId}`}>{c.linkLabel || "Court date"} &rarr;</a> {c.sourceUrl && <a class="trend-card__cta" href={c.sourceUrl} rel="noopener">{c.sourceLabel || "Official source"} &rarr;</a>}</p>
         </li>
-      ))}
+        );
+      })}
     </ol>
   </section>
 
@@ -143,6 +163,7 @@ const jsonld = {
     .trend-card__rank{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-2);margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
     .trend-card__medal{font-size:20px;line-height:1}
     .trend-card__phase{font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink-3)}
+    .trend-card__delta{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink-3);white-space:nowrap}
     .trend-card--gold{border-left-color:#c9a227}
     .trend-card--silver{border-left-color:#a7adb5}
     .trend-card--bronze{border-left-color:#b87333}

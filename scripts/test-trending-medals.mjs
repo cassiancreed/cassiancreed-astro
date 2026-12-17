@@ -6,8 +6,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  rankCases, MEDALS, recentRise, risingFeed, risingHeader, grokSignal, newsSignal, metaSignal, caseSignals, normCaseName, rowForTitle,
+  rankCases, MEDALS, recentRise, risingFeed, risingHeader, risingBoard, grokSignal, newsSignal, metaSignal, caseSignals, normCaseName, rowForTitle,
   X_POSTS_24H_FLOOR, NEWS_24H_FLOOR, META_POSTS_24H_FLOOR, RISING_FLOORS, RISING_RANK,
+  sincePeakFor, round1, spikeDayFor, spikeDayProximityScore, caseDeltaFeed, DELTA_BASIS, SPIKE_PROXIMITY_HORIZON_DAYS,
 } from '../src/data/trending-rank.mjs';
 import {
   parseRadarCsv, parseMetaCsv, newestRadarBatch, countNewsRss, loadGrokRadar, loadMetaRadar, loadNewsCounts, radarRowsFromSnapshot, metaRowsFromSnapshot,
@@ -592,4 +593,242 @@ test('Clancy and Glossip show the media-coverage tag; Bhatt shows the sentencing
     }
     if (row.title === byKey.murdaugh.title) assert.equal(row.phaseLabel, 'Building up');
   }
+});
+
+const peakTrends = (vals, lastFullDay = '2026-12-16') => ({ lastFullDay, top5: [], solo: { demo: vals } });
+const peakCase = (title = 'Demo') => ({ trendKey: 'demo', title, scale: 'solo', avg7: 1, phase: 'fade', status: 'S', rank: 1, _i: 0 });
+
+test('since-last-peak delta is the blended latest point minus the last time the case hit its high', () => {
+  const plain = sincePeakFor(peakCase(), peakTrends([5, 20, 12, 20]), {});
+  assert.equal(plain.deltaBasis, DELTA_BASIS);
+  assert.equal(plain.blendedValue, 20);
+  assert.equal(plain.peakValue, 20);
+  assert.equal(plain.peakDate, '2026-12-16');
+  assert.equal(plain.sincePeakDelta, 0);
+  assert.equal(plain.sincePeakPct, 0);
+  assert.equal(plain.internalTrendsRise, recentRise([5, 20, 12, 20]));
+  assert.deepEqual(plain.blendSources, ['googleTrends']);
+  assert.equal(plain.proprietaryMeanPct, 0);
+
+  const dropped = sincePeakFor(peakCase(), peakTrends([10, 20, 5, 20, 10]), {});
+  assert.equal(dropped.peakValue, 20);
+  assert.equal(dropped.peakDate, '2026-12-15');
+  assert.equal(dropped.blendedValue, 10);
+  assert.equal(dropped.sincePeakDelta, -10);
+  assert.equal(dropped.sincePeakPct, -50);
+
+  const blended = sincePeakFor(peakCase(), peakTrends([5, 20, 12, 20]), {
+    radarAvailable: true,
+    radarByTitle: { [normCaseName('Demo')]: { posts24h: 10, pctRise: -21, avg7: 4 } },
+  });
+  assert.equal(blended.blendedValue, 15.8);
+  assert.equal(blended.peakValue, 20);
+  assert.equal(blended.peakDate, '2026-12-14');
+  assert.equal(blended.sincePeakDelta, -4.2);
+  assert.equal(blended.sincePeakPct, -21);
+  assert.deepEqual(blended.blendSources, ['googleTrends', 'grokRadar']);
+  assert.equal(blended.proprietaryMeanPct, -21);
+
+  const pct = sincePeakFor(peakCase(), peakTrends([8, 20, 20]), {
+    radarAvailable: true,
+    radarByTitle: { [normCaseName('Demo')]: { posts24h: 12, pctRise: -31.5, avg7: 4 } },
+  });
+  assert.equal(pct.blendedValue, 13.7);
+  assert.equal(pct.peakValue, 20);
+  assert.equal(pct.sincePeakDelta, -6.3);
+  assert.equal(pct.sincePeakPct, -31.5);
+
+  const climbed = sincePeakFor(peakCase(), peakTrends([1, 2, 3, 4]), {
+    radarAvailable: true,
+    radarByTitle: { [normCaseName('Demo')]: { posts24h: 10, pctRise: 50, avg7: 4 } },
+  });
+  assert.equal(climbed.blendedValue, 6);
+  assert.equal(climbed.peakValue, 6);
+  assert.equal(climbed.peakDate, '2026-12-16');
+  assert.equal(climbed.sincePeakDelta, 0);
+  assert.equal(climbed.sincePeakPct, 0);
+
+  const none = sincePeakFor({ trendKey: null, title: 'No chart', scale: 'none', avg7: 0 }, { solo: {}, shared: {} }, {});
+  assert.equal(none.blendedValue, null);
+  assert.equal(none.peakValue, null);
+  assert.equal(none.peakDate, null);
+  assert.equal(none.sincePeakDelta, null);
+  assert.equal(none.sincePeakPct, null);
+  assert.equal(none.internalTrendsRise, null);
+  assert.deepEqual(none.blendSources, []);
+
+  const short = sincePeakFor(peakCase(), peakTrends([1, 5, 2]), {});
+  assert.equal(short.internalTrendsRise, null);
+  assert.equal(short.peakValue, 5);
+  assert.equal(short.sincePeakDelta, -3);
+});
+
+test('proprietary signals adjust only the latest blended point, and a missing or below-floor signal does not invent one', () => {
+  const series = [40, 10];
+  const below = sincePeakFor(peakCase(), peakTrends(series), {
+    radarAvailable: true,
+    radarByTitle: { [normCaseName('Demo')]: { posts24h: 6, pctRise: 320, avg7: 1 } },
+  });
+  assert.equal(below.blendedValue, 10);
+  assert.equal(below.peakValue, 40);
+  assert.equal(below.sincePeakDelta, -30);
+  assert.deepEqual(below.blendSources, ['googleTrends']);
+
+  const fromZero = sincePeakFor(peakCase(), peakTrends([10, 10]), {
+    newsAvailable: true,
+    newsByTitle: { [normCaseName('Demo')]: { available: true, news24h: 3, priorCount: 0 } },
+  });
+  assert.equal(fromZero.blendedValue, 10);
+  assert.equal(fromZero.proprietaryMeanPct, 0);
+  assert.deepEqual(fromZero.blendSources, ['googleTrends']);
+
+  const dayOne = sincePeakFor(peakCase(), peakTrends([10, 10]), {
+    metaAvailable: true,
+    metaByTitle: { [normCaseName('Demo')]: { posts24h: 50, pctRise: null, capped: true } },
+  });
+  assert.equal(dayOne.blendedValue, 10);
+  assert.deepEqual(dayOne.blendSources, ['googleTrends']);
+
+  const both = sincePeakFor(peakCase(), peakTrends([30, 10]), {
+    radarAvailable: true,
+    newsAvailable: true,
+    radarByTitle: { [normCaseName('Demo')]: { posts24h: 12, pctRise: 10, avg7: 4 } },
+    newsByTitle: { [normCaseName('Demo')]: { available: true, news24h: 13, priorCount: 70 } },
+  });
+  assert.equal(both.proprietaryMeanPct, 20);
+  assert.equal(both.blendedValue, 12);
+  assert.equal(both.peakValue, 30);
+  assert.equal(both.sincePeakDelta, -18);
+  assert.deepEqual(both.blendSources, ['googleTrends', 'grokRadar', 'news']);
+
+  const down = sincePeakFor(peakCase(), peakTrends([10, 10]), {
+    radarAvailable: true,
+    radarByTitle: { [normCaseName('Demo')]: { posts24h: 10, pctRise: -50, avg7: 8 } },
+  });
+  assert.equal(down.blendedValue, 5);
+  assert.equal(down.sincePeakDelta, -5);
+  assert.equal(down.sincePeakPct, -50);
+
+  const trendsOnly = sincePeakFor(peakCase(), peakTrends([1, 1, 1, 1, 1, 1, 1, 5, 5, 5]), {});
+  assert.equal(trendsOnly.blendedValue, 5);
+  assert.equal(trendsOnly.internalTrendsRise, 4);
+  assert.notEqual(trendsOnly.sincePeakDelta, trendsOnly.internalTrendsRise);
+});
+
+test('spike-day proximity is 100 on the spike window and falls in a straight line to 0 at 120 days', () => {
+  const asOf = '2026-12-17';
+  const expectProx = (title, key, days, proximity) => {
+    const spike = spikeDayFor({ title, trendKey: key }, asOf);
+    assert.equal(spike.daysUntil, days, title);
+    assert.equal(spike.proximity, proximity, title);
+    assert.equal(spike.spikeDay.start <= asOf ? 0 : spike.daysUntil, days);
+  };
+  expectProx('The Richard Glossip case', 'glossip', 0, 100);
+  expectProx('The Idaho student murders: the Bryan Kohberger case', 'kohberger', 11, 90.8);
+  expectProx('The Lindsay Clancy case', 'clancy', 22, 81.7);
+  expectProx('The Rodrigo Duterte ICC case', null, 26, 78.3);
+  expectProx('The Naresh Bhatt case', 'bhatt', 85, 29.2);
+  expectProx('The Palisades Fire case: Jonathan Rinderknecht', 'rinderknecht', 90, 25);
+  assert.equal(spikeDayFor({ title: 'The Richard Glossip case', trendKey: 'glossip' }, '2026-12-18').proximity, 100);
+  assert.equal(spikeDayFor({ title: 'The Richard Glossip case', trendKey: 'glossip' }, '2026-12-16').daysUntil, 1);
+  assert.equal(spikeDayFor({ title: 'The Richard Glossip case', trendKey: 'glossip' }, '2026-12-16').proximity, 99.2);
+  const passed = spikeDayFor({ title: 'The Richard Glossip case', trendKey: 'glossip' }, '2026-12-19');
+  assert.equal(passed.proximity, 0);
+  assert.equal(passed.spikeDay, null);
+  assert.equal(spikeDayProximityScore(SPIKE_PROXIMITY_HORIZON_DAYS), 0);
+  assert.equal(spikeDayProximityScore(119), 0.8);
+  assert.equal(spikeDayFor({ title: 'No spike', trendKey: 'none' }, asOf).proximity, 0);
+});
+
+test('rising slots stay on 2-of-4 movement, and spike day only breaks an equal signal count and speed', () => {
+  const series = [1, 1, 1, 1, 1, 1, 1, 5, 5, 5];
+  const sampleTrends = {
+    lastFullDay: '2026-12-16',
+    top5: ['glossip', 'kohberger', 'clancy'],
+    shared: { glossip: series, kohberger: series, clancy: series },
+    solo: { flat: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3] },
+  };
+  const row = (trendKey, title, i, scale = 'shared') => ({
+    trendKey, title, phase: 'buildup', status: 'S', avg7: 2, scale, rank: i + 1, _i: i, checked: '2026-12-16',
+  });
+  const ranked = [
+    row('glossip', 'The Richard Glossip case', 0),
+    row('kohberger', 'The Idaho student murders: the Bryan Kohberger case', 1),
+    row('clancy', 'The Lindsay Clancy case', 2),
+  ];
+  const phases = [{ key: 'buildup', label: 'Building up' }];
+  const tied = {
+    radarAvailable: true,
+    newsAvailable: false,
+    metaAvailable: true,
+    radarByTitle: {
+      [normCaseName(ranked[0].title)]: { posts24h: 10, pctRise: 50, avg7: 4 },
+      [normCaseName(ranked[1].title)]: { posts24h: 10, pctRise: 50, avg7: 4 },
+      [normCaseName(ranked[2].title)]: { posts24h: 10, pctRise: 50, avg7: 4 },
+    },
+    metaByTitle: {
+      [normCaseName(ranked[2].title)]: { posts24h: 8, pctRise: 10, capped: false },
+    },
+    newsByTitle: {
+      [normCaseName(ranked[2].title)]: { available: true, news24h: 4, priorCount: 7 },
+    },
+  };
+  tied.newsAvailable = true;
+  const board = risingBoard(ranked, sampleTrends, '2026-12-16', phases, tied, { asOf: '2026-12-17' });
+  assert.equal(board.spikeDayTiebreakUsed, true);
+  assert.deepEqual(board.rising.map((r) => r.title), [
+    'The Lindsay Clancy case',
+    'The Richard Glossip case',
+    'The Idaho student murders: the Bryan Kohberger case',
+  ]);
+  assert.equal(board.rising[0].signalCount, 4);
+  assert.equal(board.rising[1].signalCount, 2);
+  assert.equal(board.rising[1].speed, board.rising[2].speed);
+  assert.equal(board.rising[1].spikeDayProximity, 100);
+  assert.equal(board.rising[2].spikeDayProximity, 90.8);
+  assert.equal(board.rising[1].currentLevel, board.rising[2].currentLevel);
+  assert.equal(board.rising[1].tiebreakValue, round1(board.rising[1].currentLevel + 100));
+  assert.ok(board.rising[1].tiebreakValue > board.rising[2].tiebreakValue);
+  assert.equal(board.rising[1].rise, 4);
+  assert.equal(board.rising[1].internalTrendsRise, 4);
+  assert.equal(board.rising[1].deltaBasis, 'since-last-peak');
+  assert.equal(board.rising[1].avg7, 2);
+  assert.equal(board.rising[1].phaseLabel, 'Building up');
+
+  const fasterLater = {
+    radarAvailable: true,
+    newsAvailable: false,
+    metaAvailable: false,
+    radarByTitle: {
+      [normCaseName(ranked[0].title)]: { posts24h: 10, pctRise: 10, avg7: 4 },
+      [normCaseName(ranked[1].title)]: { posts24h: 10, pctRise: 80, avg7: 4 },
+    },
+  };
+  const speedBoard = risingBoard(ranked.slice(0, 2), sampleTrends, '2026-12-16', phases, fasterLater, { asOf: '2026-12-17' });
+  assert.equal(speedBoard.spikeDayTiebreakUsed, false);
+  assert.equal(speedBoard.rising[0].title, 'The Idaho student murders: the Bryan Kohberger case');
+  assert.ok(speedBoard.rising[0].speed > speedBoard.rising[1].speed);
+  assert.equal(speedBoard.rising[1].spikeDayProximity, 100);
+
+  const missed = {
+    radarAvailable: true,
+    newsAvailable: false,
+    metaAvailable: false,
+    radarByTitle: {
+      [normCaseName('The Richard Glossip case')]: { posts24h: 6, pctRise: 320, avg7: 1 },
+    },
+  };
+  const flatSeries = { lastFullDay: '2026-12-16', top5: [], solo: { glossip: [8, 8, 8, 8, 4, 4, 4, 2, 2, 2] } };
+  const flatRanked = [{ ...row('glossip', 'The Richard Glossip case', 0, 'solo'), scale: 'solo' }];
+  const empty = risingBoard(flatRanked, flatSeries, '2026-12-16', phases, missed, { asOf: '2026-12-17' });
+  assert.deepEqual(empty.rising, []);
+  assert.equal(empty.spikeDayTiebreakUsed, false);
+  const inspected = caseDeltaFeed(flatRanked, flatSeries, missed, { asOf: '2026-12-17' });
+  assert.equal(inspected.length, 1);
+  assert.equal(inspected[0].spikeDayProximity, 100);
+  assert.equal(inspected[0].tiebreakValue, round1(inspected[0].currentLevel + 100));
+  assert.equal(inspected[0].blendedValue, 2);
+  assert.equal(inspected[0].peakValue, 8);
+  assert.equal(inspected[0].sincePeakDelta, -6);
+  assert.equal(empty.rising.find((r) => r.title === 'The Richard Glossip case'), undefined);
 });

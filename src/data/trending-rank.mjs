@@ -259,15 +259,234 @@ function averageSpeed(sig) {
 
 const scaleRank = (s) => (s === 'shared' ? 0 : s === 'solo' ? 1 : 2);
 
-export function risingCases(ranked, trends, external = {}) {
+// Public delta. Not the 7-day average, and not a stored snapshot from the last rebuild.
+// The Google Trends daily series is the backbone (shared chart when the case is on it,
+// otherwise that case's own chart). Past days stay on that reading: this feed has no
+// daily history for Grok Radar, news, or Meta Radar, so those days are not backfilled.
+// The latest point is that day's Trends value times (1 + the equal-weight mean percent
+// rise of the proprietary signals that are available). A proprietary signal counts only
+// when it is available, clears its existing floor, and has a finite percent rise. A null
+// percent rise is left out, not treated as zero. If none qualify, the latest point stays
+// on the Trends value. Signal A is that series. Its 3-day-versus-prior-7 rise is
+// internalTrendsRise and is not applied a second time. peakValue is the highest blended
+// point. peakDate is the last day that reached it. sincePeakDelta is the latest blended
+// point minus peakValue, rounded to 1 decimal (0 at the peak). sincePeakPct is that
+// change as a percent of peakValue, rounded to 1 decimal. A case with no Trends series
+// is null. Nothing here is invented from a missing series.
+export const DELTA_BASIS = 'since-last-peak';
+
+export const DELTA_SCALE = 'Since last peak on the blended scale. Google Trends daily values (shared chart when the case is on it, otherwise that case\'s own chart) are the backbone. Past days stay on that reading because Grok Radar, news, and Meta Radar have no daily history in this feed; they are not backfilled and they are not taken from a previous rebuild. The latest point multiplies that day\'s Trends value by (1 + the equal-weight mean percent rise of the proprietary signals that are available, clear their existing floor, and have a finite percent rise). A null percent rise is omitted. If none qualify, the latest point stays on the Trends value. The Google Trends 3-day-versus-prior-7 rise is internalTrendsRise and is not applied twice. peakValue is the highest blended point and peakDate is the last day that reached it. sincePeakDelta is the latest blended point minus peakValue, rounded to 1 decimal. sincePeakPct is that change as a percent of peakValue, rounded to 1 decimal. A case with no Trends series is null.';
+
+// Spike Day is not a ranking factor and it does not fill an empty Rising slot.
+// It breaks a tie only when two or more cases that already passed the 2-of-4 gate
+// share the same signalCount and the same speed.
+export const SPIKE_PROXIMITY_HORIZON_DAYS = 120;
+
+export const SPIKE_TIEBREAK = {
+  role: 'tiebreaker-only',
+  when: 'Two or more cases that already passed the unweighted 2-of-4 gate share the same signalCount and the same speed. Spike Day never adds a case that failed the gate, and it never outranks a higher signal count or a faster speed.',
+  formula: 'tiebreakValue = currentLevel + spikeDayProximity',
+  currentLevel: 'The current blended value on the since-last-peak scale. A case with no Trends series uses avg7.',
+  proximity: '100 on the spike day or during its confirmed window, then a straight line to 0 at 120 days. 0 when the case has no confirmed upcoming spike day, when the date has passed, or when no as-of date was supplied. Measured to the first day of the window.',
+  horizonDays: SPIKE_PROXIMITY_HORIZON_DAYS,
+};
+
+// Confirmed spike days. Court dates match the court calendar. The Kohberger date is
+// the One Night in Idaho documentary premiere on the Watch Guide, not a hearing.
+export const SPIKE_DAYS = [
+  { keys: ['glossip'], names: ['richard glossip'], kind: 'sentencing', label: 'Sentencing', start: '2026-12-17', end: '2026-12-18' },
+  { keys: ['kohberger'], names: ['bryan kohberger'], kind: 'documentary', label: 'One Night in Idaho documentary', start: '2026-12-28', end: '2026-12-28' },
+  { keys: ['clancy'], names: ['lindsay clancy'], kind: 'appeal', label: 'Massachusetts SJC double-jeopardy appeal hearing', start: '2027-01-08', end: '2027-01-08' },
+  { keys: [], names: ['rodrigo duterte'], kind: 'trial', label: 'ICC trial resumes', start: '2027-01-12', end: '2027-01-12' },
+  { keys: ['bhatt'], names: ['naresh bhatt'], kind: 'sentencing', label: 'Sentencing', start: '2027-03-12', end: '2027-03-12' },
+  { keys: ['rinderknecht'], names: ['jonathan rinderknecht'], kind: 'sentencing', label: 'Sentencing', start: '2027-03-17', end: '2027-03-17' },
+];
+
+export function round1(n) {
+  if (!Number.isFinite(n)) return null;
+  const sign = n < 0 ? -1 : 1;
+  const rounded = sign * Math.round((Math.abs(n) + 1e-10) * 10) / 10;
+  return Object.is(rounded, -0) ? 0 : rounded;
+}
+
+function addDaysISO(iso, days) {
+  const ms = Date.parse(`${iso}T00:00:00Z`) + days * 86400000;
+  if (!Number.isFinite(ms)) return null;
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+export function spikeAsOfDate(explicit, now = new Date()) {
+  if (explicit && /^\d{4}-\d{2}-\d{2}$/.test(explicit)) return explicit;
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const get = (type) => parts.find((p) => p.type === type)?.value;
+  const year = get('year');
+  const month = get('month');
+  const day = get('day');
+  return year && month && day ? `${year}-${month}-${day}` : null;
+}
+
+function catalogSpike(c) {
+  const key = c?.trendKey || '';
+  const name = normCaseName(c?.title);
+  return SPIKE_DAYS.find((s) => (key && s.keys.includes(key)) || s.names.some((n) => name.includes(n))) || null;
+}
+
+export function daysUntilSpike(spike, asOf) {
+  if (!spike?.start || !/^\d{4}-\d{2}-\d{2}$/.test(String(asOf || ''))) return null;
+  const end = spike.end || spike.start;
+  if (asOf >= spike.start && asOf <= end) return 0;
+  if (asOf < spike.start) {
+    const ms = Date.parse(`${spike.start}T00:00:00Z`) - Date.parse(`${asOf}T00:00:00Z`);
+    return Math.round(ms / 86400000);
+  }
+  return null;
+}
+
+export function spikeDayProximityScore(daysUntil) {
+  if (daysUntil == null || daysUntil < 0 || daysUntil >= SPIKE_PROXIMITY_HORIZON_DAYS) return 0;
+  return round1(100 * (1 - daysUntil / SPIKE_PROXIMITY_HORIZON_DAYS));
+}
+
+export function spikeDayFor(c, asOf) {
+  const found = catalogSpike(c);
+  if (!found) return { spikeDay: null, daysUntil: null, proximity: 0 };
+  const daysUntil = daysUntilSpike(found, asOf);
+  const upcoming = daysUntil != null;
+  return {
+    spikeDay: upcoming || !asOf ? {
+      kind: found.kind,
+      label: found.label,
+      start: found.start,
+      end: found.end,
+      daysUntil,
+    } : null,
+    daysUntil,
+    proximity: spikeDayProximityScore(daysUntil),
+  };
+}
+
+function proprietaryAdjustments(sig) {
+  const parts = [];
+  const sources = ['googleTrends'];
+  const take = (id, detail, ok) => {
+    if (!ok || !Number.isFinite(detail?.pctRise)) return;
+    parts.push(detail.pctRise);
+    sources.push(id);
+  };
+  take('grokRadar', sig?.grokRadar, sig?.grokRadar?.available === true && sig?.grokRadar?.metFloor === true);
+  take('news', sig?.news, sig?.news?.available === true && sig?.news?.metFloor === true);
+  take('metaRadar', sig?.metaRadar, sig?.metaRadar?.available === true && sig?.metaRadar?.metFloor === true && sig?.metaRadar?.pctRiseAvailable === true);
+  const meanPct = parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 0;
+  return { meanPct, sources };
+}
+
+function emptyDelta() {
+  return {
+    deltaBasis: DELTA_BASIS,
+    blendedValue: null,
+    peakValue: null,
+    peakDate: null,
+    sincePeakDelta: null,
+    sincePeakPct: null,
+    internalTrendsRise: null,
+    blendSources: [],
+    proprietaryMeanPct: null,
+  };
+}
+
+export function sincePeakFor(c, trends, external = {}, sig = null) {
+  const series = seriesFor(c, trends);
+  if (!Array.isArray(series) || !series.length) return emptyDelta();
+  const points = series.map((v) => {
+    const n = typeof v === 'number' ? v : Number(v);
+    return Number.isFinite(n) ? n : null;
+  });
+  if (points.every((n) => n == null)) return emptyDelta();
+  const signals = sig || caseSignals(c, trends, external);
+  const { meanPct, sources } = proprietaryAdjustments(signals);
+  const last = points[points.length - 1];
+  const lastRaw = last == null ? 0 : last;
+  const currentRaw = Math.max(0, lastRaw * (1 + meanPct / 100));
+  let peakRaw = -Infinity;
+  let peakIndex = -1;
+  for (let i = 0; i < points.length - 1; i++) {
+    if (points[i] == null) continue;
+    if (points[i] >= peakRaw) {
+      peakRaw = points[i];
+      peakIndex = i;
+    }
+  }
+  if (peakIndex < 0 || currentRaw >= peakRaw) {
+    peakRaw = currentRaw;
+    peakIndex = points.length - 1;
+  }
+  const anchor = trends?.lastFullDay || trends?.asOf;
+  const peakDate = /^\d{4}-\d{2}-\d{2}$/.test(String(anchor || ''))
+    ? addDaysISO(anchor, peakIndex - (points.length - 1))
+    : null;
+  const deltaRaw = currentRaw - peakRaw;
+  const sincePeakPct = peakRaw > 0 ? round1((deltaRaw / peakRaw) * 100) : 0;
+  return {
+    deltaBasis: DELTA_BASIS,
+    blendedValue: round1(currentRaw),
+    peakValue: round1(peakRaw),
+    peakDate,
+    sincePeakDelta: round1(deltaRaw),
+    sincePeakPct,
+    internalTrendsRise: recentRise(points.map((n) => (n == null ? 0 : n))),
+    blendSources: sources,
+    proprietaryMeanPct: round1(meanPct),
+  };
+}
+
+function currentLevelOf(c, delta) {
+  if (delta?.blendedValue != null) return delta.blendedValue;
+  return Number.isFinite(c?.avg7) ? c.avg7 : 0;
+}
+
+function tiebreakFor(c, delta, asOf) {
+  const spike = spikeDayFor(c, asOf);
+  const currentLevel = currentLevelOf(c, delta);
+  return {
+    currentLevel,
+    spikeDay: spike.spikeDay,
+    spikeDayProximity: spike.proximity,
+    tiebreakValue: round1(currentLevel + spike.proximity),
+  };
+}
+
+function movementTie(rows) {
+  const seen = new Set();
+  for (const row of rows) {
+    const key = `${row.sig.signalCount}\0${row.speed}`;
+    if (seen.has(key)) return true;
+    seen.add(key);
+  }
+  return false;
+}
+
+function orderRising(ranked, trends, external = {}, opts = {}) {
+  const asOf = opts.asOf || external.spikeAsOf || null;
   const rows = [];
   for (const c of ranked) {
     const sig = caseSignals(c, trends, external);
     if (!sig.qualifies) continue;
-    rows.push({ ...c, rise: sig.googleTrends.rise, speed: averageSpeed(sig), sig });
+    const delta = sincePeakFor(c, trends, external, sig);
+    const tie = tiebreakFor(c, delta, asOf);
+    rows.push({ ...c, rise: sig.googleTrends.rise, speed: averageSpeed(sig), sig, delta, ...tie });
   }
-  rows.sort((a, b) => b.sig.signalCount - a.sig.signalCount || b.speed - a.speed || scaleRank(a.scale) - scaleRank(b.scale) || a._i - b._i);
-  return rows;
+  const spikeDayTiebreakUsed = movementTie(rows);
+  rows.sort((a, b) => b.sig.signalCount - a.sig.signalCount || b.speed - a.speed || b.tiebreakValue - a.tiebreakValue || scaleRank(a.scale) - scaleRank(b.scale) || a._i - b._i);
+  return { rows, spikeDayTiebreakUsed };
+}
+
+export function risingCases(ranked, trends, external = {}, opts = {}) {
+  return orderRising(ranked, trends, external, opts).rows;
 }
 
 export function risingHeader(external = {}) {
@@ -323,16 +542,33 @@ export function risingHeader(external = {}) {
   };
 }
 
+function publicDelta(delta) {
+  return {
+    deltaBasis: delta.deltaBasis,
+    blendedValue: delta.blendedValue,
+    peakValue: delta.peakValue,
+    peakDate: delta.peakDate,
+    sincePeakDelta: delta.sincePeakDelta,
+    sincePeakPct: delta.sincePeakPct,
+    internalTrendsRise: delta.internalTrendsRise,
+    blendSources: delta.blendSources,
+    proprietaryMeanPct: delta.proprietaryMeanPct,
+  };
+}
+
 // Public rising rows for trending-medals.json. `rank` is the same 7-day search
-// rank as the medals (not a renumbering). Array order is the rising order.
+// rank as the medals (not a renumbering). Array order is the rising order:
+// signal count, then speed, then tiebreakValue only when those two are tied.
 // Legacy fields (title, avg7, rank, phase, rise, url) stay so NEP Watch Code.gs
-// can keep reading rising.slice(0, 3). Extra signal fields are additive.
-export function risingFeed(ranked, trends, updated, phases = [], external = {}) {
+// can keep reading rising.slice(0, 3). A case that failed the 2-of-4 gate is
+// not added to fill a slot. Extra fields are additive.
+export function risingBoard(ranked, trends, updated, phases = [], external = {}, opts = {}) {
   const label = Object.fromEntries((phases || []).map((p) => [p.key, p.label]));
-  return risingCases(ranked, trends, external).map((c) => {
+  const { rows, spikeDayTiebreakUsed } = orderRising(ranked, trends, external, opts);
+  const rising = rows.map((c) => {
     // phase stays the catalog key. phaseLabel is the tag text, and a card may override it.
     const phaseLabel = c.phaseLabel || label[c.phase];
-    const row = {
+    return {
       rank: c.rank,
       title: c.title,
       phase: c.phase,
@@ -350,7 +586,34 @@ export function risingFeed(ranked, trends, updated, phases = [], external = {}) 
       grokRadar: c.sig.grokRadar,
       news: c.sig.news,
       metaRadar: c.sig.metaRadar,
+      ...publicDelta(c.delta),
+      currentLevel: c.currentLevel,
+      spikeDay: c.spikeDay,
+      spikeDayProximity: c.spikeDayProximity,
+      tiebreakValue: c.tiebreakValue,
     };
-    return row;
+  });
+  return { spikeDayTiebreakUsed, rising };
+}
+
+export function risingFeed(ranked, trends, updated, phases = [], external = {}, opts = {}) {
+  return risingBoard(ranked, trends, updated, phases, external, opts).rising;
+}
+
+// Every ranked case, including cases that are not in medals or rising.
+// Medals themselves stay the top 3 by 7-day average.
+export function caseDeltaFeed(ranked, trends, external = {}, opts = {}) {
+  const asOf = opts.asOf || external.spikeAsOf || null;
+  return ranked.map((c) => {
+    const delta = sincePeakFor(c, trends, external);
+    const tie = tiebreakFor(c, delta, asOf);
+    return {
+      rank: c.rank,
+      title: c.title,
+      avg7: c.avg7,
+      scale: c.scale,
+      ...publicDelta(delta),
+      ...tie,
+    };
   });
 }

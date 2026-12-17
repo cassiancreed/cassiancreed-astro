@@ -6,20 +6,28 @@ import data from '../data/trending.json';
 import trends from '../data/trends.json';
 import snapshot from '../data/grok-radar.snapshot.json';
 import metaSnapshot from '../data/meta-radar.snapshot.json';
-import { rankCases, MEDALS, risingFeed, risingHeader } from '../data/trending-rank.mjs';
+import { rankCases, MEDALS, risingBoard, risingHeader, caseDeltaFeed, DELTA_BASIS, DELTA_SCALE, SPIKE_TIEBREAK, spikeAsOfDate } from '../data/trending-rank.mjs';
 import { loadHybridExternal } from '../data/trending-signals.mjs';
 
 export async function GET() {
   const ranked = rankCases(data.cases, trends);
   const external = await loadHybridExternal(data.cases, trends, { snapshot, metaSnapshot });
+  const spikeAsOf = spikeAsOfDate();
+  const board = risingBoard(ranked, trends, data.updated, data.phases, external, { asOf: spikeAsOf });
   const body = {
     source: 'https://cassiancreed.com/trending/',
     rankedBy: 'Google Trends, U.S., 7-day average (shared scale for the top 5)',
+    deltaBasis: DELTA_BASIS,
+    deltaScale: DELTA_SCALE,
+    spikeAsOf,
+    spikeDayTiebreakUsed: board.spikeDayTiebreakUsed,
+    spikeTiebreak: SPIKE_TIEBREAK,
     trendsLastFullDay: trends.lastFullDay,
     cardsChecked: data.updated,
     medals: ranked.slice(0, 3).map((c, i) => ({ medal: MEDALS[i], rank: c.rank, title: c.title, status: c.status, avg7: c.avg7, scale: c.scale, checked: c.checked || data.updated, url: 'https://cassiancreed.com/trending/' })),
     ...risingHeader(external),
-    rising: risingFeed(ranked, trends, data.updated, data.phases, external),
+    rising: board.rising,
+    cases: caseDeltaFeed(ranked, trends, external, { asOf: spikeAsOf }),
   };
   return new Response(JSON.stringify(body, null, 2) + '\n', { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }
