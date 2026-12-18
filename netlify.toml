@@ -245,3 +245,15 @@
   from = "/mangione/"
   to = "/court-dates/luigi-mangione/"
   status = 301
+
+# Short link: cassiancreed.com/mangione-federal-sentencing -> the Beehiiv sentencing page.
+# Same paired 301 shape as /mangione (no trailing slash and with trailing slash).
+[[redirects]]
+  from = "/mangione-federal-sentencing"
+  to = "https://cassiancreed.beehiiv.com/mangione-federal-sentencing"
+  status = 301
+
+[[redirects]]
+  from = "/mangione-federal-sentencing/"
+  to = "https://cassiancreed.beehiiv.com/mangione-federal-sentencing"
+  status = 301
