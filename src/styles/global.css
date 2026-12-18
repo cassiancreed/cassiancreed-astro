@@ -37,7 +37,7 @@ img{max-width:100%}
 @media(min-width:1100px){.nav--desktop{display:grid;grid-template-columns:repeat(8,1fr)}.nav--desktop a{display:flex;align-items:center;justify-content:center;white-space:normal;line-height:1.2}}
 .nav--desktop a{padding:7px 13px;border:1px solid var(--line-strong);border-radius:999px;white-space:nowrap;color:var(--ink)}
 .nav--desktop a:hover{border-color:var(--accent)}
-.nav--desktop a.active{background:var(--ink);color:#14110f;border-color:var(--ink);font-weight:600}
+.nav--desktop a.active{background:rgba(232,93,61,.14);color:var(--ink);border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);font-weight:700}
 @media(min-width:861px){.site-head{position:relative}main,h1,h2,[id]{scroll-margin-top:24px}}
 .nav--desktop a.nav__cta{background:var(--accent);color:#1a0f0a;border-color:var(--accent)}
 .nav__explore{position:relative}
@@ -383,13 +383,11 @@ h1,h2,h3{letter-spacing:-.012em}
 .brand{font-size:18px;letter-spacing:.005em}
 .nav a{position:relative;transition:color .15s}
 .nav a:hover{color:var(--ink)}
-/* AK5 — CURRENT-PAGE INDICATOR. The old treatment was a 2px underline in
-   accent colour, which a low-vision reader cannot pick out at a glance, and
-   the homepage had no nav item to carry it at all. Now: a filled high-contrast
-   pill on the active item, plus an explicit Home entry so "/" has something to
-   light up. Same treatment on every page — one pattern, not a special case. */
-.nav a.active{background:var(--accent);color:#1a0f0a;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.02em}
+/* Current page: tint plus an orange underline. The signup CTA is the only
+   solid orange pill, including when that CTA is the current page. */
+.nav a.active{background:rgba(232,93,61,.14);color:var(--ink);font-weight:700;border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);letter-spacing:.02em}
 .nav a.active::after{content:none}
+.nav a.nav__cta,.nav--desktop a.nav__cta{background:var(--accent);color:#1a0f0a!important;border-color:var(--accent);box-shadow:none}
 
 /* buttons: more tactile, with lift + glow */
 .btn{

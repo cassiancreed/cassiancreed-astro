@@ -103,6 +103,8 @@ const navItems = [
   { href: '/good-news/',            label: 'Good News' },
   { href: '/today/',                label: 'What Changed' },
   { href: '/court-calendar/',      label: 'Court Calendar' },
+  { href: '/case-summaries/',      label: 'Case Summaries' },
+  { href: '/case-summaries/#case-search', label: 'Search Cases' },
   { href: '/watch-guide/',        label: 'Watch Guide' },
   // Watch Calendar tab off the menu (owner, Nov 20: empty and stale); the page file stays and is still linked from Books and Court Calendar.
   { href: '/missing-persons/',     label: 'Missing Persons' },
@@ -119,7 +121,7 @@ const navItems = [
   // worthiness review. /the-trail/ now 301s (see netlify.toml).
   { href: '/books/',               label: 'Our Books' },
   { href: '/about/',               label: 'About' },
-  { href: '/court-calendar/#court-updates', label: 'Court Updates', cta: true },
+  { href: '/free-updates/', label: 'Free Updates', cta: true },
 ];
 const resolvedNav = navItems;
 const tabExplainer = tabExplainerFor(Astro.url.pathname);
@@ -159,10 +161,13 @@ const NAV_CATEGORY = {
 const homeActive = (navPath === '/');
 
 function navActive(href){
-  if (href.startsWith('/#') || href.startsWith('#')) return false; // in-page anchor, never "current page"
+  // Hash jumps (Search Cases) are not the current page. Court Calendar owns
+  // /court-calendar/; Free Updates is its own page.
+  if (href.startsWith('/#') || href.startsWith('#') || href.includes('#')) return false;
   const h = (href.replace(/\/+$/, '') || '/');   // '/' must survive the strip (AK5)
   if (navPath === h) return true;                    // exact page match
   if (h === '/case-files' && navPath.startsWith('/post/')) return true; // case/explainer posts live under Case Files
+  if (h === '/case-summaries' && navPath.startsWith('/case-summaries/')) return true;
   if (NAV_CATEGORY[navPath] === h) return true;      // standalone page -> its category
   return false;
 }
@@ -387,6 +392,22 @@ if(s&&s.href&&s.href.indexOf('cassiancreed.beehiiv.com')!==-1&&s.href.indexOf('/
 if(typeof gtag!=='undefined'){gtag('event','capture_outbound',{link_url:s.href,method:'beehiiv'});}
 }
 });
+    // Already on the court calendar: the Court Calendar tab scrolls to the
+    // active calendar instead of reloading the same URL.
+    document.querySelectorAll('nav a[href="/court-calendar/"]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var path = location.pathname.replace(/\/+$/, '') || '/';
+        if (path !== '/court-calendar') return;
+        event.preventDefault();
+        var target = document.getElementById('home-calendar-title');
+        var header = document.querySelector('.site-head');
+        var offset = header ? header.getBoundingClientRect().height + 12 : 0;
+        var top = target
+          ? target.getBoundingClientRect().top + window.scrollY - offset
+          : 0;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      });
+    });
     // Beehiiv product outbound tracking. A click leaves this site for a product
     // page; it does not prove that Beehiiv checkout has begun.
     document.addEventListener('click',function(e){
