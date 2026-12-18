@@ -1,10 +1,10 @@
-# Brian Thompson, Two Courts, and a Sentence at 11 a.m.
+# Brian Thompson, Two Courts, and a 425-Month Federal Sentence
 
-**Free teaser.** A plain overview of the two prosecutions and what is at stake this morning. The strategic breakdown — what the federal number actually does to the New York trial — is in the $1.99 Case Chess guide.
+**Free teaser.** A plain overview of the two prosecutions after the December 18, 2026 federal sentencing. The strategic breakdown — what the 425-month term does to the New York trial — is in the $1.99 Case Chess guide.
 
 **By Cassian Creed · Neural Edge Publishing**
 
-**Checked:** the morning of Friday, December 18, 2026, before the 11:00 a.m. Eastern hearing. No sentence was on the public docket yet. General education. Not legal advice.
+**Checked:** Friday, December 18, 2026, after the federal sentencing. General education. Not legal advice.
 
 ---
 
@@ -15,15 +15,11 @@ This is the free cut. It is meant to stand on its own as a briefing. It is also 
 Do not paste in any of the following from `drafts/mangione-dec18-199-explainer-shell.md`:
 
 - the section “What the federal sentence changes in the New York trial”
-- the life-versus-years breakdown
+- the concurrent-sentence and state-time breakdown
 - the *Gamble* / Criminal Procedure Law § 40.20 decoder
 - the admitted / alleged / ruled ledger
 - the two-clock appeal section
 - the family letters beyond the one quotation below
-
-Do not add `[SENTENCE_TERM]` or the other swap-in tokens here. After the sentence is public, send readers to the court-dates page for the number and to the $1.99 guide for what that number does. One new sentence is enough on this page: “Judge Garnett sentenced him on December 18, 2026. The term, and what it changes, are in the guide.” Get the term from the shell after its placeholders are filled. Do not analyze it here.
-
-Leave `/court-dates/luigi-mangione/` and `/post/luigi-mangione-psychiatric-defense-withdrawn-trial-2026/` untouched. Another update is already in progress on those two pages.
 
 The $1.00 rolling update pass is part of the paid offer. As of this cutoff, confirm it is actually for sale on the Beehiiv product page before the price line below goes live. The public page sells the $1.99 guide. Both buttons use that URL until a separate $1 checkout exists.
 
@@ -45,7 +41,7 @@ Luigi Mangione is in two cases. They are not the same case, and they are not at 
 
 On August 14, 2026, he pleaded guilty to two counts: interstate stalking resulting in death, and cyberstalking through use of interstate facilities resulting in death. Each count carries a maximum of life in prison. At the plea he told the judge, “I shot Mr Thompson in Manhattan and he died.”
 
-He did not plead guilty to murder. On January 30, 2026, Judge Garnett dismissed the federal firearms-murder count that had carried the death penalty, and the federal firearms count beside it. On February 27, 2026, the government told her it would not appeal that ruling. The death penalty is off this sentencing. The most the law allows today is life in prison. The judge decides the term.
+He did not plead guilty to murder. On January 30, 2026, Judge Garnett dismissed the federal firearms-murder count that had carried the death penalty, and the federal firearms count beside it. On February 27, 2026, the government told her it would not appeal that ruling. The death penalty is off this judgment. The most the law allowed was life in prison.
 
 **New York Supreme Court.** New York County, Part 32, Indictment No. 75657-24, Justice Gregory Carro.
 
@@ -53,31 +49,31 @@ He has pleaded not guilty. He is presumed innocent of the charges still pending,
 
 A federal guilty plea is not a New York conviction.
 
-## What this morning’s hearing is
+## The federal sentence
 
-Sentencing is Friday, December 18, 2026, at 11:00 a.m. Eastern, which is 8:00 a.m. Pacific, in Judge Garnett’s courtroom in Manhattan. The time is the time on the August 14, 2026 federal minute entry, confirmed again on our Court Calendar as of December 16 and reported again on the morning of the hearing.
+On Friday, December 18, 2026, at about 1:27 p.m. Pacific (4:27 p.m. Eastern), Judge Garnett sentenced Mangione to 425 months (35 years, 5 months) in federal prison. The U.S. Attorney’s Office for the Southern District of New York announced that term the same day. Judge Garnett stated the federal sentence should run concurrently with any state sentence.
 
-You cannot watch it on a court camera. Federal criminal courtrooms do not allow cameras or broadcasting.
+You cannot watch a federal criminal sentencing on a court camera. Federal criminal courtrooms do not allow cameras or broadcasting.
 
-Three numbers were in front of the judge before she walked in:
+Three numbers were in front of the judge before she imposed sentence:
 
 - Prosecutors asked for life. They filed that request on December 11.
 - The defense asked for no more than 25 years.
 - The BBC reported that the U.S. Probation Office recommended 24 to 30 years.
 
-Those are requests and a recommendation. The sentence is whatever Judge Garnett imposes. This page was written before she imposed it.
+Those were requests and a recommendation. The sentence is 425 months (35 years, 5 months).
 
 ## The New York trial is still on the calendar
 
 On December 10, 2026, Justice Carro denied Mangione’s request to throw out the state case as double jeopardy. He said he was not persuaded. The Associated Press reported his finding that the state charges involve “very different harms or evils” from the federal stalking counts.
 
-He set a trial date of February 9, 2027. The defense asked him to pause the case while it appeals. He said no, and he said he will proceed unless an appeals court tells him otherwise. The defense says it will appeal. The start time on February 9 has not been publicly verified, and the date can still move.
+He set a trial date of February 9, 2027. The defense asked him to pause the case while it appeals. He said no, and he said he will proceed unless an appeals court tells him otherwise. The defense says it will appeal. The start time on February 9 has not been publicly verified, and the date can still move. After the December 18 federal sentencing, that state trial remained set for February 9, 2027.
 
-He is presumed innocent of the state charges on that morning, whatever the federal sentence is.
+He is presumed innocent of the state charges, whatever the federal sentence is.
 
 ## Where the free page stops
 
-A federal sentence does not dismiss the New York case. Justice Carro already said so. What the length of today’s sentence changes about that February trial — a life term on one side, a term of years on the other, and which appeal can still stop the trial — is the rest of the case.
+A federal sentence does not dismiss the New York case. Justice Carro already said so. What the 425-month term changes about that February trial — concurrent time, a later state sentence if there is a conviction, and which appeal can still stop the trial — is the rest of the case.
 
 That breakdown is the $1.99 Case Chess guide, *The Brian Thompson Case — What’s Actually Happening and What It Means*. The $1.00 rolling update pass keeps the same guide current through the appeals. Both are here:
 
@@ -93,14 +89,16 @@ Cassian Creed · Neural Edge Publishing
 
 ## Sources
 
-1. U.S. Attorney’s Office, Southern District of New York, August 14, 2026 — plea, counts, December 18 sentencing date, maximum of life. https://www.justice.gov/usao-sdny/pr/luigi-mangione-pleads-guilty-connection-his-murder-united-healthcare-ceo-brian
-2. Judge Garnett, January 30, 2026 opinion — capital count and firearms count dismissed; death penalty foreclosed. https://www.courtlistener.com/opinion/11090356/united-states-v-luigi-nicholas-mangione/
-3. Government letter, February 27, 2026 — no appeal of that dismissal. https://www.courthousenews.com/wp-content/uploads/2026/02/luigi-letter-no-death-penalty.pdf
-4. Federal docket via CourtListener, last updated December 18, 2026, 12:48 a.m. — no sentence yet. https://www.courtlistener.com/docket/69908890/united-states-v-mangione/
-5. Al Jazeera, December 18, 2026 — hearing at 11:00 a.m. Eastern; plea quotation. https://www.aljazeera.com/news/2026/12/18/luigi-mangione-to-be-sentenced-for-killing-us-health-chief-what-to-expect
-6. BBC, December 18, 2026 — life ask, 25-year defense request, 24-to-30-year probation range, Paulette Thompson’s letter. https://www.bbc.com/news/articles/cm3eglnlvn8po
-7. Justice Carro, September 16, 2025 decision, Ind. No. 75657-24, Part 32 — terrorism murder counts dismissed; intentional second-degree murder and the other remaining counts held legally sufficient. https://www.nycourts.gov/legacypdfs/press/pdfs/PeoplevLuigiMangione-omnidecision-091625.pdf
-8. Associated Press, December 10, 2026 — double-jeopardy motion denied. https://apnews.com/article/mangione-double-jeopardy-unitedhealthcare-killing-d2bc68d9316c8b10a0ed28481a66628f
-9. Court TV, December 10, 2026 — not-guilty plea; February 9, 2027; stay refused. https://www.courttv.com/news/judge-refuses-to-dismiss-ny-murder-case-against-luigi-mangione-finding-charges-address-very-different-kinds-of-evil/
-10. Federal Rule of Criminal Procedure 53 — no cameras in federal criminal proceedings. https://www.law.cornell.edu/rules/frcrmp/rule_53
-11. Cassian Creed court page and calendar. https://cassiancreed.com/court-dates/luigi-mangione/ and https://cassiancreed.com/court-calendar/
+1. U.S. Attorney’s Office, Southern District of New York, December 18, 2026 — sentenced to 425 months in prison. https://www.justice.gov/usao-sdny/pr/statement-us-attorney-jamie-mcdonald-sentencing-luigi-mangione
+2. The Guardian, December 18, 2026 — 425 months, or 35 years and five months. https://www.theguardian.com/us-news/live/2026/dec/18/luigi-mangione-sentencing-updates
+3. FOX 5 New York, December 18, 2026 — concurrent with any state sentence; state trial remains set for February 9. https://www.fox5ny.com/news/luigi-mangione-sentenced-what-know-state-trial
+4. U.S. Attorney’s Office, Southern District of New York, August 14, 2026 — plea, counts, December 18 sentencing date, maximum of life. https://www.justice.gov/usao-sdny/pr/luigi-mangione-pleads-guilty-connection-his-murder-united-healthcare-ceo-brian
+5. Judge Garnett, January 30, 2026 opinion — capital count and firearms count dismissed; death penalty foreclosed. https://www.courtlistener.com/opinion/11090356/united-states-v-luigi-nicholas-mangione/
+6. Government letter, February 27, 2026 — no appeal of that dismissal. https://www.courthousenews.com/wp-content/uploads/2026/02/luigi-letter-no-death-penalty.pdf
+7. Federal docket via CourtListener. https://www.courtlistener.com/docket/69908890/united-states-v-mangione/
+8. BBC, December 18, 2026 — life ask, 25-year defense request, 24-to-30-year probation range, Paulette Thompson’s letter. https://www.bbc.com/news/articles/cm3eglnlvn8po
+9. Justice Carro, September 16, 2025 decision, Ind. No. 75657-24, Part 32 — terrorism murder counts dismissed; intentional second-degree murder and the other remaining counts held legally sufficient. https://www.nycourts.gov/legacypdfs/press/pdfs/PeoplevLuigiMangione-omnidecision-091625.pdf
+10. Associated Press, December 10, 2026 — double-jeopardy motion denied. https://apnews.com/article/mangione-double-jeopardy-unitedhealthcare-killing-d2bc68d9316c8b10a0ed28481a66628f
+11. Court TV, December 10, 2026 — not-guilty plea; February 9, 2027; stay refused. https://www.courttv.com/news/judge-refuses-to-dismiss-ny-murder-case-against-luigi-mangione-finding-charges-address-very-different-kinds-of-evil/
+12. Federal Rule of Criminal Procedure 53 — no cameras in federal criminal proceedings. https://www.law.cornell.edu/rules/frcrmp/rule_53
+13. Cassian Creed court page and calendar. https://cassiancreed.com/court-dates/luigi-mangione/ and https://cassiancreed.com/court-calendar/
