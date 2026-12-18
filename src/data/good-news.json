@@ -1,8 +1,73 @@
 {
-  "updated": "2026-12-17",
-  "updatedText": "Dec. 17, 2026",
-  "windowText": "news from Dec. 4 to Dec. 17, 2026",
+  "updated": "2026-12-18",
+  "updatedText": "Dec. 18, 2026",
+  "windowText": "news from Dec. 8 to Dec. 18, 2026",
   "items": [
+    {
+      "id": "jesse-holmes",
+      "kind": "A safe return",
+      "title": "Jesse Holmes was found safe in Arkansas",
+      "body": [
+        "Texarkana, Texas, police said Jesse Holmes, 30, was found safe on the night of Dec. 17, 2026. Officers found him in Arkansas. Police thanked people who helped look for him."
+      ],
+      "status": "found safe",
+      "sources": [
+        {
+          "label": "KTBS, Dec. 17, 2026",
+          "url": "https://www.ktbs.com/health/found-texarkana-missing-man-with-intellectual-disability/article_8489e42a-16f9-4b9d-b48b-ff77d9733432.html"
+        },
+        {
+          "label": "KTYT, Dec. 18, 2026",
+          "url": "https://ktytradio.com/news/missing-texarkana-man-jesse-holmes-found-safe"
+        }
+      ]
+    },
+    {
+      "id": "linda-jane-rhodes",
+      "kind": "A name given back",
+      "title": "Linda Jane Rhodes was named 52 years after she was found",
+      "body": [
+        "Linda Jane Rhodes was found dead in Cleveland County, Oklahoma, in 1974. No one knew her name for more than 50 years. On Dec. 16, 2026, the Oklahoma attorney general said DNA tests showed the remains were hers. The medical examiner ruled her death a homicide from a blow to the head. No one has been charged."
+      ],
+      "status": "named",
+      "sources": [
+        {
+          "label": "Oklahoma Attorney General, Dec. 16, 2026",
+          "url": "https://oklahoma.gov/oag/news/newsroom/2026/december/cold-case-unit-identifies-1974-cleveland-county-homicide-victim.html"
+        },
+        {
+          "label": "News 9, Dec. 16, 2026",
+          "url": "https://www.news9.com/crime/linda-rhodes-identified-1974-cleveland-county-cold-case"
+        },
+        {
+          "label": "CBS News, Dec. 17, 2026",
+          "url": "https://www.cbsnews.com/news/slain-woman-identified-half-century-remains-found-oil-worker-dna/"
+        }
+      ]
+    },
+    {
+      "id": "jianlan-zhu",
+      "kind": "A name given back",
+      "title": "JianLan Zhu was named after 13 years missing",
+      "body": [
+        "JianLan Zhu was 47 when she was reported missing in Reading, Pennsylvania, in 2013. Remains found in Cumru Township in April 2025 were tested for DNA. On Dec. 2, 2026, those tests showed the remains were hers. Officials ruled her death a homicide. No one has been charged."
+      ],
+      "status": "named",
+      "sources": [
+        {
+          "label": "Berks County District Attorney, Dec. 16, 2026",
+          "url": "https://www.berkspa.gov/departments/da/da-news/news/2026-press-releases/positive-identification-of-human-remains"
+        },
+        {
+          "label": "The Philadelphia Inquirer, Dec. 16, 2026",
+          "url": "https://www.inquirer.com/news/pennsylvania/berks-county-jianlan-zhu-dna-20261216.html"
+        },
+        {
+          "label": "WFMZ, Dec. 16, 2026",
+          "url": "https://www.wfmz.com/news/area/berks/reading-area/our-work-is-far-from-over-berks-da-seeks-justice-for-woman-identified-through-human-remains/article_6227b586-7873-4299-b9db-7a91e8c7d2bf.html"
+        }
+      ]
+    },
     {
       "id": "shannon-carrillo",
       "kind": "A safe return",
@@ -19,6 +84,29 @@
         {
           "label": "Hawaii News Now, Dec. 14, 2026",
           "url": "https://www.hawaiinewsnow.com/2026/12/14/missing-woman-kona-considered-endangered/"
+        }
+      ]
+    },
+    {
+      "id": "clyde-coppage",
+      "kind": "In court",
+      "title": "Clyde Coppage’s 1970 death is now in court",
+      "body": [
+        "Clyde Coppage was 35. He was found dead in Andover, New York, in 1970. DNA tests in early 2026 gave him his name back. On Dec. 2, 2026, police charged Darleen Allen with second-degree murder in his death. She was his wife. She is presumed innocent unless and until a court finds her guilty."
+      ],
+      "status": "charged, not convicted",
+      "sources": [
+        {
+          "label": "Wellsville Sun, Dec. 11, 2026",
+          "url": "https://wellsvillesun.com/blog/2026/12/11/allegany-county-da-arrest-made-in-the-murder-of-clyde-coppage-in-1970/"
+        },
+        {
+          "label": "CBS Pittsburgh, Dec. 17, 2026",
+          "url": "https://www.cbsnews.com/pittsburgh/news/wife-arrested-headless-handless-body/"
+        },
+        {
+          "label": "The Guardian, Dec. 17, 2026",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/florida-woman-arrested-50-year-old-murder"
         }
       ]
     },
@@ -61,6 +149,29 @@
         {
           "label": "CBS Bay Area, Dec. 10, 2026",
           "url": "https://www.cbsnews.com/sanfrancisco/video/pierre-rushing-released-from-alameda-county-prison-15-years-after-wrongful-conviction/"
+        }
+      ]
+    },
+    {
+      "id": "mark-julian-franklin",
+      "kind": "A name given back",
+      "title": "Mark Julian Franklin was named 14 years after a bone washed ashore",
+      "body": [
+        "A bone washed ashore near Yachats, Oregon, in 2012. No one knew whose it was. The Oregon State Medical Examiner said DNA tests identified Mark Julian Franklin. He was 44. He died in a boating accident off the Oregon coast in 2010."
+      ],
+      "status": "named",
+      "sources": [
+        {
+          "label": "Oregon State Police, Dec. 8, 2026",
+          "url": "https://www.flashalert.net/id/OSPOre/192352"
+        },
+        {
+          "label": "KPTV, Dec. 8, 2026",
+          "url": "https://www.kptv.com/2026/12/08/remains-found-oregon-beach-2012-identified/"
+        },
+        {
+          "label": "KTVZ, Dec. 8, 2026",
+          "url": "https://ktvz.com/news/2026/12/08/remains-found-on-oregon-coast-in-2012-identified-via-dna-technology/"
         }
       ]
     },
