@@ -284,7 +284,7 @@ test('a signed-out radar CSV falls back to the snapshot and does not throw', asy
   });
   assert.equal(denied.source, 'snapshot');
   assert.equal(denied.available, true);
-  assert.equal(denied.batch, '2026-12-17 18:01 PT');
+  assert.equal(denied.batch, '2026-12-18 05:58 PT');
   const live = await loadGrokRadar({
     snapshot,
     fetchImpl: async () => ({
@@ -300,7 +300,7 @@ test('a signed-out radar CSV falls back to the snapshot and does not throw', asy
   });
   assert.equal(down.source, 'unavailable');
   assert.equal(down.available, false);
-  assert.equal(radarRowsFromSnapshot(snapshot).length, 11);
+  assert.equal(radarRowsFromSnapshot(snapshot).length, 5);
 });
 
 test('GDELT raw timeline sums article counts and ignores the norm field', () => {
@@ -436,7 +436,7 @@ test('newest Meta batch stays Unverified and does not count as a rise', async ()
     fetchImpl: async () => ({ ok: false, status: 302, text: async () => '<html>Sign in</html>' }),
   });
   assert.equal(denied.source, 'snapshot');
-  assert.equal(denied.batch, '2026-12-17 04:00 PT');
+  assert.equal(denied.batch, '2026-12-18 04:00 PT');
   const byTitle = {};
   for (const row of denied.rows) byTitle[normCaseName(row.case)] = row;
   const duterte = rowForTitle(byTitle, 'The Rodrigo Duterte ICC case');
@@ -478,12 +478,12 @@ test('top cases are the five biggest followings by Grok Radar 7-day average, and
   assert.equal(top.length, 5);
   assert.deepEqual(top.map((c) => c.title), [
     'The Lindsay Clancy case',
-    'The Rodrigo Duterte ICC case',
-    'The Idaho student murders: the Bryan Kohberger case',
     'The Richard Glossip case',
+    'The Idaho student murders: the Bryan Kohberger case',
     "Maggie and Paul Murdaugh: Alex Murdaugh's retrial",
+    'The Susan Smith parole hearing',
   ]);
-  assert.deepEqual(top.map((c) => c.followingAvg7), [316.57, 54.14, 27.71, 16.86, 12.57]);
+  assert.deepEqual(top.map((c) => c.followingAvg7), [315.57, 28.14, 25.29, 13.43, 1.43]);
   assert.deepEqual(top.map((c) => c.rank), [1, 2, 3, 4, 5]);
   const tied = rankByFollowing(
     [{ title: 'Low' }, { title: 'Tied B' }, { title: 'High' }, { title: 'Tied A' }, { title: 'Missing' }, { title: 'Mid' }],
@@ -580,12 +580,12 @@ test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of
   assert.equal(grokSignal(smith).rising, false);
   assert.equal(smith.posts24h, 0);
   const murdaugh = snapshot.rows.find((r) => r.case.startsWith('Maggie and Paul Murdaugh'));
-  assert.equal(grokSignal(murdaugh).metFloor, false);
-  assert.equal(grokSignal(murdaugh).rising, false);
-  assert.equal(murdaugh.posts24h, 9);
+  assert.equal(grokSignal(murdaugh).metFloor, true);
+  assert.equal(grokSignal(murdaugh).rising, true);
+  assert.equal(murdaugh.posts24h, 16);
   const glossip = snapshot.rows.find((r) => r.case === 'The Richard Glossip case');
   assert.equal(grokSignal(glossip).rising, true);
-  assert.equal(glossip.posts24h, 111);
+  assert.equal(glossip.posts24h, 177);
   const metaMurdaugh = rowForTitle(metaByTitle, "Maggie and Paul Murdaugh: Alex Murdaugh's retrial");
   assert.equal(metaMurdaugh.posts24h, 'Unverified');
   assert.equal(metaSignal(metaMurdaugh).rising, false);
