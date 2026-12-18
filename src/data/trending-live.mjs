@@ -37,18 +37,23 @@ export function peakDayMove(delta) {
     : since > 0
       ? `${since.toFixed(1)} above previous peak`
       : 'at previous peak';
-  const titlePeak = current != null && peak != null
+  const move = finiteOrNull(delta.dailyMove);
+  const offScale = (current != null && current > 100) || (peak != null && peak > 100) || (move != null && Math.abs(move) > 100);
+  const titlePeak = !offScale && current != null && peak != null
     ? `Current ${current.toFixed(1)} versus previous peak ${peak.toFixed(1)}${when}. ${srPeak}.`
     : `${srPeak}.`;
-  const move = finiteOrNull(delta.dailyMove);
   let dayText = '';
   let srDay = '';
   let titleDay = '';
-  if (move != null) {
+  // A one-day move on this 0–100 index cannot exceed 100 points. A larger
+  // figure is the percent blend, not the day's search change (Glossip's
+  // "up 2329.2", and the same blend at a smaller scale). Leave the arrow off.
+  if (move != null && Math.abs(move) <= 100) {
     const arrow = move > 0 ? '↑' : move < 0 ? '↓' : '→';
-    dayText = `, ${arrow}`;
-    if (move > 0) srDay = `, up ${move.toFixed(1)} from the previous day`;
-    else if (move < 0) srDay = `, down ${Math.abs(move).toFixed(1)} from the previous day`;
+    const size = Math.abs(move).toFixed(1);
+    dayText = `${arrow} ${size}`;
+    if (move > 0) srDay = `, up ${size} from the previous day`;
+    else if (move < 0) srDay = `, down ${size} from the previous day`;
     else srDay = ', unchanged from the previous day';
     const prev = finiteOrNull(delta.previousDayValue);
     titleDay = ` Daily move ${signed1(move)}.${prev == null ? '' : ` Previous day ${prev.toFixed(1)}.`}`;
@@ -68,6 +73,13 @@ export function peakDayMove(delta) {
 
 export function viewFromFeedRow(row) {
   if (!row) return null;
+  const daily = finiteOrNull(row.dailyMove);
+  const blended = finiteOrNull(row.blendedValue);
+  const peak = finiteOrNull(row.peakValue);
+  // A 0–100 search index cannot jump by thousands in one day. That number is a
+  // percent blend that blew up (Richard Glossip, "up 2329.2"). Reject the row
+  // and leave the painted fallback in place.
+  if ((daily != null && Math.abs(daily) > 100) || (blended != null && blended > 200) || (peak != null && peak > 200)) return null;
   return peakDayMove({
     sincePeakDelta: row.sincePeakDelta,
     blendedValue: row.blendedValue,
