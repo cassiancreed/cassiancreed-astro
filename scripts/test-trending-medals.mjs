@@ -283,7 +283,7 @@ test('a signed-out radar CSV falls back to the snapshot and does not throw', asy
   });
   assert.equal(denied.source, 'snapshot');
   assert.equal(denied.available, true);
-  assert.equal(denied.batch, '2026-12-17 00:09 PT');
+  assert.equal(denied.batch, '2026-12-17 18:01 PT');
   const live = await loadGrokRadar({
     snapshot,
     fetchImpl: async () => ({
@@ -427,7 +427,7 @@ test('repeated GDELT timeouts stop further GDELT calls and keep the RSS backup',
   assert.ok(fetched.cases.every((row) => row.provider === 'google-news-rss' && row.gdeltError === 'timeout'));
 });
 
-test('day-1 Meta baseline matches short names and does not count a null rise', async () => {
+test('newest Meta batch stays Unverified and does not count as a rise', async () => {
   const metaSnapshot = read('meta-radar.snapshot.json');
   assert.equal(metaRowsFromSnapshot(metaSnapshot).length, 11);
   const denied = await loadMetaRadar({
@@ -435,36 +435,26 @@ test('day-1 Meta baseline matches short names and does not count a null rise', a
     fetchImpl: async () => ({ ok: false, status: 302, text: async () => '<html>Sign in</html>' }),
   });
   assert.equal(denied.source, 'snapshot');
-  assert.equal(denied.batch, '2026-12-17');
+  assert.equal(denied.batch, '2026-12-17 04:00 PT');
   const byTitle = {};
   for (const row of denied.rows) byTitle[normCaseName(row.case)] = row;
   const duterte = rowForTitle(byTitle, 'The Rodrigo Duterte ICC case');
-  assert.equal(duterte.posts24h, 50);
+  assert.equal(duterte.posts24h, 'Unverified');
+  assert.equal(duterte.pctRise, 'Unverified');
   assert.equal(metaSignal(duterte).capped, true);
-  assert.equal(metaSignal(duterte).metFloor, true);
+  assert.equal(metaSignal(duterte).metFloor, false);
+  assert.equal(metaSignal(duterte).pctRiseAvailable, false);
   assert.equal(metaSignal(duterte).rising, false);
-  const expected = {
-    'The Rodrigo Duterte ICC case': 50,
-    'The Idaho student murders: the Bryan Kohberger case': 48,
-    "Maggie and Paul Murdaugh: Alex Murdaugh's retrial": 40,
-    'The Lindsay Clancy case': 24,
-    'The Susan Smith parole hearing': 7,
-    'The Naresh Bhatt case': 3,
-    'The Richard Glossip case': 2,
-    'The Dwain Hall case': 1,
-    'The Jared Bridegan case': 0,
-    'The Tomasz Kosowski case': 0,
-    'The Palisades Fire case: Jonathan Rinderknecht': 0,
-  };
-  for (const [title, posts] of Object.entries(expected)) {
+  for (const title of cards.cases.map((c) => c.title)) {
     const row = rowForTitle(byTitle, title);
-    assert.equal(row.posts24h, posts, title);
-    assert.equal(metaSignal(row).rising, false, title);
-    if (posts >= 5) {
-      assert.equal(metaSignal(row).metFloor, true, title);
-      assert.equal(metaSignal(row).positive, false, title);
-      assert.equal(metaSignal(row).pctRiseAvailable, false, title);
-    }
+    assert.equal(row.posts24h, 'Unverified', title);
+    assert.equal(row.pctRise, 'Unverified', title);
+    const sig = metaSignal(row);
+    assert.equal(sig.rising, false, title);
+    assert.equal(sig.positive, false, title);
+    assert.equal(sig.pctRise, null, title);
+    assert.equal(sig.pctRiseAvailable, false, title);
+    assert.equal(sig.metFloor, false, title);
   }
   const csv = [
     'date,case,posts 24h,% rise,capped',
@@ -487,12 +477,12 @@ test('top cases are the five biggest followings by Grok Radar 7-day average, and
   assert.equal(top.length, 5);
   assert.deepEqual(top.map((c) => c.title), [
     'The Lindsay Clancy case',
-    'The Idaho student murders: the Bryan Kohberger case',
     'The Rodrigo Duterte ICC case',
+    'The Idaho student murders: the Bryan Kohberger case',
+    'The Richard Glossip case',
     "Maggie and Paul Murdaugh: Alex Murdaugh's retrial",
-    'The Naresh Bhatt case',
   ]);
-  assert.deepEqual(top.map((c) => c.followingAvg7), [316.57, 48.71, 38, 13.71, 2.29]);
+  assert.deepEqual(top.map((c) => c.followingAvg7), [316.57, 54.14, 27.71, 16.86, 12.57]);
   assert.deepEqual(top.map((c) => c.rank), [1, 2, 3, 4, 5]);
   const tied = rankByFollowing(
     [{ title: 'Low' }, { title: 'Tied B' }, { title: 'High' }, { title: 'Tied A' }, { title: 'Missing' }, { title: 'Mid' }],
@@ -587,13 +577,18 @@ test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of
 
   const smith = snapshot.rows.find((r) => r.case === 'The Susan Smith parole hearing');
   assert.equal(grokSignal(smith).rising, false);
-  assert.equal(smith.posts24h, 6);
+  assert.equal(smith.posts24h, 0);
   const murdaugh = snapshot.rows.find((r) => r.case.startsWith('Maggie and Paul Murdaugh'));
-  assert.equal(grokSignal(murdaugh).rising, true);
-  assert.equal(murdaugh.posts24h, 21);
+  assert.equal(grokSignal(murdaugh).metFloor, false);
+  assert.equal(grokSignal(murdaugh).rising, false);
+  assert.equal(murdaugh.posts24h, 9);
+  const glossip = snapshot.rows.find((r) => r.case === 'The Richard Glossip case');
+  assert.equal(grokSignal(glossip).rising, true);
+  assert.equal(glossip.posts24h, 111);
   const metaMurdaugh = rowForTitle(metaByTitle, "Maggie and Paul Murdaugh: Alex Murdaugh's retrial");
-  assert.equal(metaMurdaugh.posts24h, 40);
+  assert.equal(metaMurdaugh.posts24h, 'Unverified');
   assert.equal(metaSignal(metaMurdaugh).rising, false);
+  assert.equal(metaSignal(metaMurdaugh).pctRiseAvailable, false);
 });
 
 test('a card phaseLabel overrides the shared phase tag without changing the phase key', () => {
