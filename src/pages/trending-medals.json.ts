@@ -5,6 +5,9 @@
 // fields stay on every rising row. NEP Watch Code.gs reads rising.slice(0, 3);
 // this file does not change Code.gs.
 // The medals array is the top 3 by 7-day average. Do not change that mapping.
+// JOB 493: rising and cases rows also carry previousDayValue, previousDayDate,
+// dailyMove, and dailyDirection. Those fields are additive. sincePeakDelta,
+// peakValue, and the medal objects are unchanged.
 import data from '../data/trending.json';
 import trends from '../data/trends.json';
 import snapshot from '../data/grok-radar.snapshot.json';

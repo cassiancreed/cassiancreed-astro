@@ -284,12 +284,16 @@ const scaleRank = (s) => (s === 'shared' ? 0 : s === 'solo' ? 1 : 2);
 // on the Trends value. Signal A is that series. Its 3-day-versus-prior-7 rise is
 // internalTrendsRise and is not applied a second time. peakValue is the highest blended
 // point. peakDate is the last day that reached it. sincePeakDelta is the latest blended
-// point minus peakValue, rounded to 1 decimal (0 at the peak). sincePeakPct is that
-// change as a percent of peakValue, rounded to 1 decimal. A case with no Trends series
-// is null. Nothing here is invented from a missing series.
+// point minus peakValue, rounded to 1 decimal (0 at the peak, including when the latest
+// point is a new high). sincePeakPct is that change as a percent of peakValue, rounded
+// to 1 decimal. previousDayValue is the Google Trends reading on the day before the
+// latest full day. dailyMove is the latest blended point minus that reading.
+// dailyDirection is up, down, or flat. A case with no Trends series is null, and a
+// series with no prior day leaves the daily-move fields null. Nothing here is invented
+// from a missing series.
 export const DELTA_BASIS = 'since-last-peak';
 
-export const DELTA_SCALE = 'Since last peak on the blended scale. Google Trends daily values (shared chart when the case is on it, otherwise that case\'s own chart) are the backbone. Past days stay on that reading because Grok Radar, news, and Meta Radar have no daily history in this feed; they are not backfilled and they are not taken from a previous rebuild. The latest point multiplies that day\'s Trends value by (1 + the equal-weight mean percent rise of the proprietary signals that are available, clear their existing floor, and have a finite percent rise). A null percent rise is omitted. If none qualify, the latest point stays on the Trends value. The Google Trends 3-day-versus-prior-7 rise is internalTrendsRise and is not applied twice. peakValue is the highest blended point and peakDate is the last day that reached it. sincePeakDelta is the latest blended point minus peakValue, rounded to 1 decimal. sincePeakPct is that change as a percent of peakValue, rounded to 1 decimal. A case with no Trends series is null.';
+export const DELTA_SCALE = 'Since last peak on the blended scale. Google Trends daily values (shared chart when the case is on it, otherwise that case\'s own chart) are the backbone. Past days stay on that reading because Grok Radar, news, and Meta Radar have no daily history in this feed; they are not backfilled and they are not taken from a previous rebuild. The latest point multiplies that day\'s Trends value by (1 + the equal-weight mean percent rise of the proprietary signals that are available, clear their existing floor, and have a finite percent rise). A null percent rise is omitted. If none qualify, the latest point stays on the Trends value. The Google Trends 3-day-versus-prior-7 rise is internalTrendsRise and is not applied twice. peakValue is the highest blended point and peakDate is the last day that reached it. sincePeakDelta is the latest blended point minus peakValue, rounded to 1 decimal. sincePeakPct is that change as a percent of peakValue, rounded to 1 decimal. A case with no Trends series is null. previousDayValue is the Google Trends reading on the day before the latest full day. Proprietary signals are not applied to past days, so they are not applied to previousDayValue. previousDayDate is that day. dailyMove is the latest blended point minus previousDayValue, rounded to 1 decimal. dailyDirection is up when that move is positive, down when it is negative, and flat when it is zero. A series with no prior day leaves previousDayValue, previousDayDate, dailyMove, and dailyDirection null.';
 
 // Among cases that passed the gate, spike day breaks a tie only when two or
 // more share the same signalCount and the same speed. It never outranks a
@@ -411,6 +415,10 @@ function emptyDelta() {
     internalTrendsRise: null,
     blendSources: [],
     proprietaryMeanPct: null,
+    previousDayValue: null,
+    previousDayDate: null,
+    dailyMove: null,
+    dailyDirection: null,
   };
 }
 
@@ -446,9 +454,17 @@ export function sincePeakFor(c, trends, external = {}, sig = null) {
     : null;
   const deltaRaw = currentRaw - peakRaw;
   const sincePeakPct = peakRaw > 0 ? round1((deltaRaw / peakRaw) * 100) : 0;
+  const blendedValue = round1(currentRaw);
+  const prevPoint = points.length >= 2 ? points[points.length - 2] : null;
+  const previousDayValue = prevPoint == null ? null : round1(prevPoint);
+  const dailyMove = previousDayValue == null ? null : round1(blendedValue - previousDayValue);
+  const dailyDirection = dailyMove == null ? null : dailyMove > 0 ? 'up' : dailyMove < 0 ? 'down' : 'flat';
+  const previousDayDate = previousDayValue != null && /^\d{4}-\d{2}-\d{2}$/.test(String(anchor || ''))
+    ? addDaysISO(anchor, -1)
+    : null;
   return {
     deltaBasis: DELTA_BASIS,
-    blendedValue: round1(currentRaw),
+    blendedValue,
     peakValue: round1(peakRaw),
     peakDate,
     sincePeakDelta: round1(deltaRaw),
@@ -456,6 +472,10 @@ export function sincePeakFor(c, trends, external = {}, sig = null) {
     internalTrendsRise: recentRise(points.map((n) => (n == null ? 0 : n))),
     blendSources: sources,
     proprietaryMeanPct: round1(meanPct),
+    previousDayValue,
+    previousDayDate,
+    dailyMove,
+    dailyDirection,
   };
 }
 
@@ -580,6 +600,10 @@ function publicDelta(delta) {
     internalTrendsRise: delta.internalTrendsRise,
     blendSources: delta.blendSources,
     proprietaryMeanPct: delta.proprietaryMeanPct,
+    previousDayValue: delta.previousDayValue,
+    previousDayDate: delta.previousDayDate,
+    dailyMove: delta.dailyMove,
+    dailyDirection: delta.dailyDirection,
   };
 }
 
