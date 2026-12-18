@@ -813,6 +813,28 @@ export const GUIDE_PREVIEWS = {
 };
 export const REMOVED_PREVIEWS = ['/previews/d4vd-guide-v2-preview.pdf'];
 export const PREVIEW_LINK_TEXT = 'Read a free sample';
+// Court-date case pages (/court-dates/<slug>/) are not calendar rows, so they
+// cannot use calendarLinksFor. Pass a live product key and the same campaign
+// the calendar uses. utm_medium stays court_dates so this surface is distinct
+// from court_calendar and post_cta. Returns null when the product is not live.
+export function courtDateGuideLink(bookKey, options = {}) {
+  const product = LIVE_PRODUCTS[bookKey];
+  if (!product) return null;
+  const placement = options.content || 'court_dates_page';
+  const params = new URLSearchParams({
+    utm_source: 'cassiancreed.com',
+    utm_medium: 'court_dates',
+    utm_campaign: options.campaign || ('explainer_' + bookKey + '_v1'),
+    utm_content: placement,
+  });
+  const link = classifyCalendarLink({
+    url: product.url + '?' + params,
+    text: 'Get the ' + product.price + ' guide: ' + product.title,
+    bookKey,
+    placement,
+  });
+  return { ...link, href: link.url, label: link.text + ' →' };
+}
 export function previewLinkFor(paidLink) {
   const url = GUIDE_PREVIEWS[paidLink?.bookKey];
   if (!url) return null;
