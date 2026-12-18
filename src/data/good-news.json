@@ -1,146 +1,87 @@
 {
-  "updated": "2026-12-02",
-  "updatedText": "Dec. 2, 2026",
-  "windowText": "news from Nov. 19 to Dec. 2, 2026",
+  "updated": "2026-12-17",
+  "updatedText": "Dec. 17, 2026",
+  "windowText": "news from Dec. 4 to Dec. 17, 2026",
   "items": [
     {
-      "id": "george-sotelo",
+      "id": "shannon-carrillo",
+      "kind": "A safe return",
+      "title": "Shannon Carrillo was found safe in Kona",
+      "body": [
+        "Hawaiʻi Island police found Shannon Carrillo, 58, in Kona on Dec. 14. She was in good health. Police thanked everyone who helped look for her."
+      ],
+      "status": "found safe",
+      "sources": [
+        {
+          "label": "Hawaiʻi Police Department, Dec. 14, 2026",
+          "url": "https://www.hawaiipolice.gov/update-missing-endangered-woman-shannon-carrillo-located/"
+        },
+        {
+          "label": "Hawaii News Now, Dec. 14, 2026",
+          "url": "https://www.hawaiinewsnow.com/2026/12/14/missing-woman-kona-considered-endangered/"
+        }
+      ]
+    },
+    {
+      "id": "guilbert-heard-thomas",
       "kind": "A name given back",
-      "title": "A man found in Tallahassee in 2002 has his name back",
+      "title": "Guilbert Heard Thomas was named nearly a century after he went missing",
       "body": [
-        "In 2002, a maintenance crew clearing a drainage ditch near West Orange Avenue and Springhill Road in Tallahassee, Florida, found human remains. For 24 years, no one knew who he was.",
-        "On Nov. 24, 2026, the Tallahassee Police Department named him: George Sotelo, a California man who left home in 2001 and was not heard from again.",
-        "A 2025 state grant paid for advanced DNA testing and family-tree work. The San Diego County Sheriff's cold case unit helped reach his family, and DNA from his brother confirmed who he was, police say."
+        "Guilbert Heard Thomas went missing in California in 1928. DNA tests helped give him his name back. Placer County shared the news on Dec. 9. The state attorney general shared it on Dec. 11."
       ],
-      "help": "Did you know George Sotelo, or see him on his travels in 2001 or 2002? Call the Big Bend Cold Case Task Force at 850-410-7611. To stay anonymous, call 850-574-TIPS.",
-      "note": "Police say how he died, and how he got to Tallahassee, are still unknown.",
+      "status": "named",
       "sources": [
         {
-          "label": "25 News Now (WCTV and Gray News report), Nov. 27, 2026",
-          "url": "https://www.25newsnow.com/2026/11/27/advanced-dna-technology-identifies-human-remains-found-ending-24-year-mystery/"
+          "label": "Placer County, Dec. 9, 2026",
+          "url": "https://www.placer.ca.gov/m/NewsFlash/Home/Detail/1927"
         },
         {
-          "label": "News USA Today, Nov. 27, 2026",
-          "url": "https://news-usa.today/tallahassee-police-identify-remains-found-24-years-ago-as-george-sotelo/"
+          "label": "California Attorney General, Dec. 11, 2026",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-century-old-human-remains-identified-%E2%80%9Cthomas-guide%E2%80%9D"
         }
-      ],
-      "sourceNote": "Both reports trace to one Tallahassee Police Department news release. We did not find the release itself or a separate local report, so treat this one as confirmed by police and flagged for a second source."
+      ]
     },
     {
-      "id": "elizabeth-jean-acton",
-      "kind": "A name given back",
-      "title": "A woman missing since 1994 has been named after 32 years",
+      "id": "pierre-rushing",
+      "kind": "In court",
+      "title": "Pierre Rushing went free after 15 years",
       "body": [
-        "Elizabeth Jean Acton was 41 when she was last seen on Aug. 24, 1994, in Colonial Beach, Virginia.",
-        "On May 9, 2001, skeletal remains were found along U.S. Route 60 near the Alta exit of Interstate 64 in Greenbrier County, West Virginia. She was known only as the \"Greenbrier County Jane Doe.\"",
-        "In September 2024, West Virginia State Police sent the case to Marshall University for more DNA testing. On Aug. 12, 2026, the state medical examiner told investigators the remains were Elizabeth Acton's. A maternal DNA match confirmed it. Police shared the news on Nov. 18, 2026."
+        "On Dec. 10, a judge in Alameda County, California, dismissed the case against Pierre Rushing in the death of Dawonye Taylor. Rushing had spent more than 15 years in prison."
       ],
-      "help": "West Virginia State Police and the Colonial Beach Police Department are working to learn how she got from Virginia to the roadside site.",
-      "note": "The sources we read do not say how she died.",
+      "status": "case dismissed",
       "sources": [
         {
-          "label": "WCHS, Nov. 18, 2026",
-          "url": "https://wchstv.com/news/local/remains-found-in-greenbrier-county-in-2001-identified-as-woman-last-seen-in-va-in-1994"
+          "label": "Alameda County District Attorney, Dec. 10, 2026",
+          "url": "https://da.alamedacountyca.gov/statement-regarding-the-dismissal-of-the-case-against-pierre-rushing-for-the-death-of-dawonye-taylor/"
         },
         {
-          "label": "WDTV via WDBJ7, Nov. 19, 2026",
-          "url": "https://www.wdbj7.com/2026/11/19/woman-missing-since-1994-identified-decades-old-cold-case/"
+          "label": "KQED, Dec. 10, 2026",
+          "url": "https://www.kqed.org/news/12113467/after-more-than-15-years-in-prison-pierre-rushing-is-set-to-come-home"
         },
         {
-          "label": "The Charley Project case page, updated Nov. 19, 2026",
-          "url": "https://charleyproject.org/case/elizabeth-jean-acton"
+          "label": "CBS Bay Area, Dec. 10, 2026",
+          "url": "https://www.cbsnews.com/sanfrancisco/video/pierre-rushing-released-from-alameda-county-prison-15-years-after-wrongful-conviction/"
         }
-      ],
-      "sourceNote": "The two news reports both trace to one West Virginia State Police release. The Charley Project is a missing-persons database."
+      ]
     },
     {
-      "id": "giroux-two-cold-cases",
-      "kind": "Answers for two families",
-      "title": "Two western Massachusetts cold cases get a name, 35 years later",
+      "id": "andre-calwise",
+      "kind": "In court",
+      "title": "Andre Calwise went free after 23 years",
       "body": [
-        "Two women were assaulted in their own homes, in West Springfield on Feb. 9, 1990, and in Agawam on July 24, 1991. Both were adults. They are not named here.",
-        "On Dec. 1, 2026, Hampden District Attorney Anthony Gulluni and Massachusetts State Police said DNA and family-tree (genetic genealogy) work link Kelly R. Giroux, 59, to both cases. The DA said the two women waited years to learn who was responsible.",
-        "Prosecutors say complaints and arrest warrants were issued on Sept. 14, 2026, with eight charges in all. Officials say Giroux died around Oct. 1, 2026, in Canada, before he could be arrested."
+        "Herbert Thomas was shot and killed in Detroit. A judge set aside Andre Calwise’s conviction in his death. Calwise went free on Dec. 8 after more than 23 years in prison."
       ],
-      "status": "Kelly R. Giroux was charged. He died before any arrest or trial. He was never tried and never convicted, and officials say the cases cannot go to trial.",
+      "status": "conviction vacated",
       "sources": [
         {
-          "label": "Western Mass News, Dec. 1, 2026",
-          "url": "https://www.westernmassnews.com/2026/12/01/advances-dna-testing-help-solve-two-cold-cases/"
+          "label": "Michigan Law, Dec. 8, 2026",
+          "url": "https://michigan.law.umich.edu/news/wrongfully-convicted-man-goes-free-after-exoneration-50th-victory-michigan-innocence-clinic"
         },
         {
-          "label": "NBC Boston, Dec. 1, 2026",
-          "url": "https://www.nbcboston.com/news/local/western-mass-sex-assault-cold-cases-suspect-named/4057049/"
-        },
-        {
-          "label": "Boston 25 News, Dec. 1, 2026",
-          "url": "https://boston25news.com/news/local/suspect-2-massachusetts-cold-case-sexual-assaults-identified-after-36-years/3WZKKEEWBJHEHJHPEYRHR4DINI"
-        },
-        {
-          "label": "WAMC, Dec. 2, 2026",
-          "url": "https://www.wamc.org/news/2026-12-02/dna-analysis-leads-to-closure-of-western-mass-cold-cases-35-years-after-they-were-first-reported"
+          "label": "FOX 2 Detroit, Dec. 9, 2026",
+          "url": "https://www.fox2detroit.com/news/wrongful-murder-conviction-vacated-man-imprisoned-23-years-u-m-innocence-clinic"
         }
-      ],
-      "sourceNote": "All four reports trace to one Hampden District Attorney news conference. Outlets differ on one date: WAMC dates the arrest warrant Sept. 29. NBC Boston and Boston 25 say the complaints were issued Sept. 14 and Canada's provisional warrant was Sept. 29."
-    },
-    {
-      "id": "forest-wayne-loudermilk",
-      "kind": "A name given back",
-      "title": "A man found in Tennessee in 1991 has his name back",
-      "body": [
-        "On April 10, 1991, a man's remains were found in a neighborhood in McMinn County, Tennessee. For more than 30 years, no one knew who he was.",
-        "On Nov. 19, 2026, the Tennessee Bureau of Investigation (TBI) and the McMinn County Sheriff's Office named him: Forest Wayne Loudermilk, originally from North Carolina. His family last saw him around 1980.",
-        "In May 2025, investigators sent a sample to Othram, a DNA lab in Texas. Othram's tests pointed to possible relatives. Investigators then got DNA from one of those relatives, and it confirmed who he was, the TBI says."
-      ],
-      "help": "Did you know Forest Wayne Loudermilk? Detectives want to hear from you, and they are looking for any photo of him. Call the McMinn County Sheriff's Office at 423-745-5620, ext. 1928.",
-      "note": "The sources do not say how he died.",
-      "sources": [
-        {
-          "label": "Tennessee Bureau of Investigation news release, Nov. 19, 2026",
-          "url": "https://tbinewsroom.com/2026/11/19/three-decades-later-partnership-brings-identification-in-mcminn-county-case/"
-        },
-        {
-          "label": "WIVK, Nov. 19, 2026",
-          "url": "https://www.wivk.com/2026/11/19/decades-old-mcminn-county-john-doe-identified-through-dna-technology/"
-        },
-        {
-          "label": "NewsChannel 9, Nov. 19, 2026",
-          "url": "https://newschannel9.com/news/local/dna-testing-identifies-man-whose-remains-were-found-in-mcminn-county-in-1991"
-        },
-        {
-          "label": "DNASolves (Othram's own site), Nov. 19, 2026",
-          "url": "https://dnasolves.com/articles/mcminn-county-tennessee-1991-john-doe-forest-wayne-loudermilk/"
-        }
-      ],
-      "next": "Detectives are now trying to learn what happened to him before he died."
-    },
-    {
-      "id": "martha-vega",
-      "kind": "A cold case moves to court",
-      "title": "A 2007 Queens cold case moves to court",
-      "body": [
-        "Martha Vega, 51, was found dead in her home in Ridgewood, Queens, on Sept. 10, 2007.",
-        "Blood was found at the scene. The Queens District Attorney's Office says that in 2022, Othram, a DNA lab, turned it into a profile that could be used for family-tree DNA searches. The office's Cold Case Unit then built the family tree.",
-        "Prosecutors say that work led to Javier Segarra. On Nov. 24, 2026, he was arraigned in Queens on a charge of second-degree murder, the District Attorney's Office says, and a judge ordered him held in jail. His next court date is Jan. 15, 2027."
-      ],
-      "status": "He is charged, not convicted, and he is presumed innocent. The sources we read do not say how he pleaded.",
-      "quote": "For almost two decades, Martha Vega's murder went unsolved, but she was never forgotten.",
-      "quoteBy": "Queens District Attorney Melinda Katz",
-      "sources": [
-        {
-          "label": "Queens District Attorney, Nov. 24, 2026",
-          "url": "https://queensda.org/defendant-indicted-for-2007-cold-case-bludgeoning-and-strangulation-of-ridgewood-woman/"
-        },
-        {
-          "label": "amNewYork, Nov. 24, 2026",
-          "url": "https://www.amny.com/news/cold-case-arrest-dna-queens-murder/"
-        },
-        {
-          "label": "ABC7 New York, Nov. 24, 2026",
-          "url": "https://abc7ny.com/post/dna-leads-arrest-2007-queens-cold-case-killing-martha-vega/20075881/"
-        }
-      ],
-      "sourceNote": "All three reports name the man charged."
+      ]
     }
   ]
 }
