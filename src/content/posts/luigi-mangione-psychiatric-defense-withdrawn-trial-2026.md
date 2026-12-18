@@ -1,57 +1,58 @@
 ---
 title: "The Two Cases of Luigi Mangione: A Federal Guilty Plea and a Pending State Case"
-description: "Luigi Mangione pleaded guilty Aug. 14, 2026, to two federal stalking counts in the death of UnitedHealthcare CEO Brian Thompson. His New York state murder case is still pending. Here is where both cases stand."
+description: "Luigi Mangione pleaded guilty Aug. 14, 2026, to two federal stalking counts in Brian Thompson's death. Sentencing is Dec. 18 at 11 a.m. ET. The New York state case is still pending."
 pubDate: 2026-06-23
+updatedDate: 2026-12-18
 tag: Case Files
 featured: false
 victim: Brian Thompson, 50 (UnitedHealthcare CEO)
 incidentDate: December 4, 2024
 location: New York, New York
 jurisdiction: Federal (SDNY) + New York State
-status: "Federal: pleaded guilty Aug. 14, 2026 to two counts; sentencing set Dec. 18, 2026. New York state: pleaded not guilty and presumed innocent; Sept. 8, 2026 trial date dropped; no new trial date; next court date Dec. 10, 2026; psychiatric defense withdrawn"
+status: "Federal: pleaded guilty Aug. 14, 2026, to two stalking counts; sentencing set Friday, Dec. 18, 2026, at 11:00 a.m. ET (8:00 a.m. PT); prosecutors seek life; defense asked for 25 years; death penalty is off the table. New York state: pleaded not guilty and presumed innocent of second-degree murder, weapons charges, and a forged-instrument charge; on Dec. 10, 2026, Judge Carro denied the double-jeopardy motion and the due-process claim; tentative trial date Feb. 9, 2027; defense plans to appeal and seek a stay."
 ---
 
-*Updated Wednesday, October 21, 2026. Correction: An earlier version said the New York state murder trial was set for September 8, 2026. That date was dropped. On August 14, 2026, Luigi Mangione pleaded guilty in federal court to two counts. His federal sentencing is set for December 18, 2026. His New York state case is still pending, with no new trial date. He has pleaded not guilty to the state charges and is presumed innocent of them. An earlier version also said the state charges include first-degree murder; a judge dismissed that charge in September 2025. We changed the headline so it does not go beyond the court record, and we removed several business claims we could not verify. Sources are listed at the end.*
+*Updated Friday, December 18, 2026, before the 11:00 a.m. Eastern federal sentencing hearing. No sentence had been imposed. On December 10, 2026, a New York judge denied Luigi Mangione's motion to dismiss the state case and set a tentative trial date of February 9, 2027. He has pleaded not guilty to the state charges and is presumed innocent of them. Correction: An earlier version said the state murder trial was set for September 8, 2026. That date was dropped. An earlier version also said the state charges include first-degree murder. In September 2025 a judge dismissed the terrorism-related counts, including that charge. Sources are listed at the end.*
 
-## The Two Cases of Luigi Mangione
+## Brian Thompson
 
-At 6:44 a.m. on December 4, 2024, the glass-and-steel anonymity of the healthcare elite was pierced by a 3D-printed ghost. Outside the New York Hilton Midtown, Brian Thompson, the CEO of UnitedHealthcare, was walking toward an investor conference when a masked figure emerged from between two parked cars. With a suppressed 9mm pistol, the gunman shot Thompson, then vanished into the morning mist of Central Park on an electric bicycle.
+Brian Thompson was 50. He was a husband and the father of two sons. He had worked at UnitedHealth for nearly 20 years and became chief executive of UnitedHealthcare in 2021. His wife called him "an incredibly loving, generous, talented man" ([ABC News, Dec. 4, 2024](https://abcnews.com/news/story/unitedhealthcare-ceo-brian-thompson-116446881)).
 
-Luigi Mangione, then a 26-year-old University of Pennsylvania graduate, was later arrested. He was charged in two separate cases — one federal, one in New York state — over a killing that became a national Rorschach test. In August 2026 he pleaded guilty in the federal case. The state case is still pending.
+He was shot and killed on the morning of December 4, 2024, outside the New York Hilton Midtown in Manhattan, while walking toward an investor conference. Luigi Mangione was arrested five days later, on December 9, 2024, in Altoona, Pennsylvania. Two separate cases followed: one in federal court and one in New York state court. They are not the same case, and a result in one does not automatically decide the other.
 
-Brian Thompson was 50. He was a husband and the father of two sons. He had worked at UnitedHealth for nearly 20 years and became CEO of UnitedHealthcare in 2021. His wife called him "an incredibly loving, generous, talented man" ([ABC News, Dec. 4, 2024](https://abcnews.com/news/story/unitedhealthcare-ceo-brian-thompson-116446881)). He is the reason this case matters.
+## Where both cases stand
 
-## The Message on the Brass: "Delay, Deny, Depose"
+**Status as of December 18, 2026, before the federal sentencing hearing.**
 
-Police said they recovered spent 9mm shell casings at the scene etched with three words: "delay," "deny," and "depose." Critics have long used the phrase "Delay, Deny, Defend" to describe the tactical playbook insurers use to avoid paying out legitimate claims. The words on the brass echoed that phrase, with "Depose" in place of "Defend."
+### The federal case
 
-## The Ghost in the Machine: What Prosecutors Allege
+The case is *United States v. Mangione*, No. 1:25-cr-00176, in the U.S. District Court for the Southern District of New York. The judge is Margaret M. Garnett.
 
-Mangione allegedly utilized a 3D-printed "ghost gun" — a Glock 19 specification known as the "FMDA 19.2" design — and a 3D-printed suppressor, allowing him to move through the city with an unserialized, untraceable firearm. Prosecutors say that, using a fraudulent New Jersey ID under the alias "Mark Rosario," he stayed at a Manhattan hostel for ten days, casing the Hilton and tracking Thompson's movements. He was eventually apprehended at a McDonald's in Altoona, Pennsylvania.
+On August 14, 2026, Mangione pleaded guilty to Counts One and Two. The U.S. Attorney's Office says those counts are interstate stalking resulting in death and cyberstalking through use of interstate facilities resulting in death. Each carries a maximum of life in prison. A maximum is set by statute. It is not the sentence ([U.S. Attorney's Office, Aug. 14, 2026](https://www.justice.gov/usao-sdny/pr/luigi-mangione-pleads-guilty-connection-his-murder-united-healthcare-ceo-brian); [federal docket](https://www.courtlistener.com/docket/69908890/united-states-v-mangione/)).
 
-## The Manifesto: A Data-Driven Indictment
+In that plea he admitted that on the morning of December 4, 2024, he shot Brian Thompson in Manhattan and that Thompson died. He did not plead guilty to a murder count. On January 30, 2026, Judge Garnett dismissed Counts Three and Four, a murder charge and a firearms charge. Those were the counts that could have carried a death sentence. The death penalty is off the table in the federal case ([court docket](https://www.courtlistener.com/docket/69908890/united-states-v-mangione/); [Decision and Order, Dec. 10, 2026](https://webfiles.nycourts.gov/public/2026-12/mangione-decision-ind75657-24.pdf)).
 
-Police say that when he was arrested, Mangione was carrying a three-page, 262-word handwritten document addressed "To the Feds." It was less a rambling screed and more a cold, statistical indictment of American healthcare. He cited the immense wealth of UnitedHealth against the declining life expectancy of the average American, calling the industry a "greed-fueled health insurance cartel."
+Federal sentencing is scheduled for **Friday, December 18, 2026, at 11:00 a.m. Eastern (8:00 a.m. Pacific)**. The August 14 minute entry on the federal docket set that time. Prosecutors have asked Judge Garnett to impose a life sentence ([NBC News, Dec. 12, 2026](https://www.nbcnews.com/news/us-news/federal-prosecutors-life-sentence-luigi-mangione-unitedhealthcare-rcna614190)). The defense asked for no more than 25 years ([CNBC, Dec. 10, 2026](https://www.cnbc.com/2026/12/10/luigi-mangione-state-murder-case.html)). The judge does not have to choose either number. As of this update, the hearing had not been held and no sentence had been imposed.
 
-> "The US has the #1 most expensive healthcare system in the world, yet we rank roughly #42 in life expectancy... these parasites simply had it coming."
+The federal plea does not decide the New York state case.
 
-This document has been central to both prosecutions.
+### The New York state case
 
-## The Two Cases: Federal and State
+The case is *People v. Mangione*, Indictment No. 75657-24, in New York Supreme Court, New York County, Part 32. The judge is Gregory Carro.
 
-Status as of October 21, 2026:
+Mangione has pleaded not guilty. He is presumed innocent of the pending state charges. The indictment charges second-degree murder, weapons counts, and one count of criminal possession of a forged instrument. In September 2025, Justice Carro dismissed two terrorism-related counts. His December 10 decision also notes that one ammunition count was dismissed after a suppression hearing ([Decision and Order, Dec. 10, 2026](https://webfiles.nycourts.gov/public/2026-12/mangione-decision-ind75657-24.pdf)).
 
-**The federal case (Southern District of New York).** On August 14, 2026, Mangione pleaded guilty to Counts One and Two of the federal indictment ([court docket, *United States v. Mangione*, No. 1:25-cr-00176](https://www.courtlistener.com/docket/69908890/united-states-v-mangione/)). The U.S. Attorney's Office says those counts are interstate stalking resulting in death and cyberstalking through use of interstate facilities resulting in death. Each carries a maximum of life in prison. The judge decides the sentence ([U.S. Attorney's Office, Aug. 14, 2026](https://www.justice.gov/usao-sdny/pr/luigi-mangione-pleads-guilty-connection-his-murder-united-healthcare-ceo-brian)). Sentencing is set for **Friday, December 18, 2026, at 11:00 a.m. ET**, before Judge Margaret M. Garnett. No sentence has been imposed yet.
+On **December 10, 2026**, Justice Carro denied the defense motion to dismiss the state case. He rejected the double-jeopardy argument. He also rejected the due-process claim that state and federal prosecutors had improperly coordinated the two cases. The written decision says the federal stalking statutes and New York's homicide law are aimed at different kinds of harm, and that the defense had not shown improper collusion between the two offices. The order is dated December 10, 2026.
 
-**The New York state case.** Mangione has pleaded not guilty to the state charges, including second-degree murder, and is presumed innocent of them. In September 2025, Justice Gregory Carro dismissed the state's first-degree murder charge and a second terrorism-based murder charge ([Mediaite, Sept. 16, 2025](https://www.mediaite.com/media/news/just-in-judge-dismisses-two-of-the-major-charges-against-luigi-mangione)). In June 2026, his lawyers withdrew a planned Extreme Emotional Disturbance (EED) defense in the state case. EED is an affirmative defense that, if proved, can reduce murder to manslaughter ([CNN via ABC17, June 18, 2026](https://abc17news.com/news/national-world/cnn-national/2026/06/18/luigi-mangiones-attorneys-say-they-are-withdrawing-psychiatric-defense/)).
+At the hearing, Justice Carro told the lawyers to be ready for a trial starting **February 9, 2027**. He said he will proceed as if the trial begins that day unless an appeals court tells him otherwise ([Associated Press via MS NOW, Dec. 10, 2026](https://www.ms.now/news/luigi-mangione-state-murder-case-double-jeopardy)). The defense said it will appeal and will seek a delay while the appeal is pending ([CNBC, Dec. 10, 2026](https://www.cnbc.com/2026/12/10/luigi-mangione-state-murder-case.html); [CBS New York, Dec. 10, 2026](https://www.cbsnews.com/newyork/news/luigi-mangione-state-trial-double-jeopardy/)). The start time has not been publicly verified. The date can still move.
 
-After the federal plea, the defense filed a motion to dismiss under New York's double-jeopardy law. The state trial will no longer start on September 8, 2026 ([Courthouse News, Aug. 17, 2026](https://www.courthousenews.com/no-september-murder-trial-for-luigi-mangione-after-federal-guilty-plea/)). A court order set the prosecution's answer for October 9, a defense reply by October 30 and the next court date for December 10, 2026 ([N.Y. Supreme Court order, Aug. 17, 2026](https://www.nycourts.gov/LegacyPDFS/press/pdfs/order-081726.pdf)). Prosecutors filed their answer on October 9. They argue the state and federal crimes are "different crimes" ([CNN via ABC17, Oct. 9, 2026](https://abc17news.com/news/national-world/cnn-national/2026/10/09/state-prosecutors-argue-luigi-mangiones-different-crimes-mean-double-jeopardy-doesnt-apply-to-him/)). The judge has not ruled. No new state trial date has been set.
+In June 2026, his lawyers withdrew a planned extreme-emotional-disturbance defense in the state case. That defense, if proved, can reduce a murder charge to manslaughter. What that choice means next to today's federal sentence is part of the longer read below, not this page.
 
-## The "Federal Trap"
+## What this page does not answer
 
-Before the federal plea, the two cases created a strategic bind. To succeed with an EED defense in the state case, Mangione would have had to admit the killing. That admission could then have been used against him in the federal case, where New York's EED defense does not apply.
+This page is the current record of where both cases stand. It does not walk through how a life sentence, or a 25-year sentence, would sit beside the New York murder trial. It does not map the appeal and the request for a stay against the February 9 date. It does not lay out the courtroom choices still open in the state case.
 
-Prosecutors argued the contradiction was insurmountable: a man who manufactured a ghost gun, maintained a fake identity for ten days, used a suppressor, and executed a multi-state escape plan is not a man who lost self-control. In their view, the same careful planning that makes him sympathetic to some is the very evidence that defeats that defense. The defense withdrew the EED plan in June 2026.
+That breakdown is in the $1.99 Case Chess guide, *Case Chess: The Brian Thompson Case — What's Actually Happening and What It Means*.
 
 ## Want the full case in one place?
 
@@ -59,37 +60,31 @@ Prosecutors argued the contradiction was insurmountable: a man who manufactured 
 <a class="guide-btn" data-link-type="paid" href="https://cassiancreed.beehiiv.com/products/brian-thompson-luigi-mangione-two-courts?utm_source=cassiancreed.com&amp;utm_medium=post_cta&amp;utm_campaign=explainer_luigi_v1&amp;utm_content=mangione_free_post_end" target="_blank" rel="noopener noreferrer" data-book-key="brian-thompson-luigi-mangione-two-courts" data-cta-placement="mangione_free_post_end"><span class="calendar-badge" data-link-type="paid" aria-hidden="true">$1.99 GUIDE</span><span>Get the $1.99 guide: Case Chess: The Brian Thompson Case — What's Actually Happening and What It Means →</span></a>
 </div>
 
-## The Folk Hero Phenomenon
+## What comes next
 
-Perhaps more jarring than the killing was the "Free Luigi" movement that followed. A GiveSendGo fundraiser for his legal defense surpassed $1.3 million. Polls revealed a stark generational divide: a plurality of respondents aged 18–29 found the killing "acceptable or somewhat acceptable." The cultural response — viral protest songs, look-alike contests in Washington Square Park — represented propaganda of the deed in the social media age.
+- **Federal sentencing:** Friday, December 18, 2026, at 11:00 a.m. Eastern (8:00 a.m. Pacific), before Judge Margaret M. Garnett. Prosecutors are seeking life. The defense asked for 25 years. No sentence had been imposed when this page was updated.
+- **State appeal:** The defense said it plans to appeal the December 10 ruling and to ask that the state trial wait while that appeal is pending.
+- **State trial:** Tentative date February 9, 2027, in New York Supreme Court, New York County, Part 32. The start time has not been publicly verified. In the state case, Mangione is presumed innocent.
 
-## The Corporate Ripple Effect
-
-The months after the shooting were hard for the company Thompson worked for. UnitedHealth's stock reversed its earlier gains. In May 2025, UnitedHealth Group CEO Andrew Witty stepped down. The company said he left for personal reasons. It also suspended its 2025 outlook because medical costs ran higher than forecast. That reporting did not link his exit to the shooting ([FOX 7 Austin, May 13, 2025](https://www.fox7austin.com/news/unitedhealth-group-ceo-andrew-witty-steps-down)).
-
-## What Comes Next
-
-Status as of October 21, 2026:
-
-- **Federal sentencing:** Friday, December 18, 2026, at 11:00 a.m. ET. Judge Garnett will decide the sentence.
-- **State case:** The defense reply on the double-jeopardy motion is due October 30, 2026. That is a paper filing, not a hearing. The next state court date is December 10, 2026. The court order does not say the motion will be decided that day.
-- **State trial:** None set. In the state case, Mangione is presumed innocent.
-
-Court dates can change. See our [Court Calendar](/court-calendar/) for the latest (as of October 21, 2026).
+Court dates can change. See the [Court Calendar](/court-calendar/) and the [Mangione court-date page](/court-dates/luigi-mangione/) for the checked dates.
 
 ## Questions people ask
 
 ### Did Luigi Mangione plead guilty to murder?
 
-No. He pleaded guilty to two federal stalking counts that involve Brian Thompson's death. The federal murder count was dismissed in January 2026. The remaining murder charge is in the New York state case. There he has pleaded not guilty and is presumed innocent.
+No. He pleaded guilty to two federal stalking counts connected to Brian Thompson's death. During that plea he admitted shooting Thompson. He did not plead guilty to a murder count. The murder charge that remains is in the New York state case. There he has pleaded not guilty and is presumed innocent.
 
 ### Can Luigi Mangione get the death penalty?
 
-No. On January 30, 2026, Judge Garnett dismissed Counts Three and Four of the federal indictment, a murder charge and a weapons charge. Count Three was the charge that could have carried a death sentence ([court docket](https://www.courtlistener.com/docket/69908890/united-states-v-mangione/); [WRDW, Jan. 30, 2026](https://www.wrdw.com/2026/01/30/death-penalty-dropped-luigi-mangione-case/)).
+No. On January 30, 2026, Judge Garnett dismissed the federal murder count and a firearms count. Those were the charges that could have carried a death sentence. The two stalking counts that remain each carry a maximum of life in prison. A maximum is not the sentence.
 
-### What is double jeopardy, and why does it matter here?
+### What did the New York judge decide on December 10?
 
-Double jeopardy is the rule against being prosecuted twice for the same crime. His lawyers say New York's version of that rule bars the state case after his federal plea. Prosecutors say the state and federal cases involve different crimes. The judge has not ruled.
+Justice Gregory Carro denied the defense motion to dismiss the state case. He rejected the double-jeopardy argument and the due-process claim that the state and federal prosecutions were improperly coordinated. He told the lawyers to be ready for a trial on February 9, 2027. The defense said it plans to appeal and seek a stay. Mangione is still presumed innocent of the state charges.
+
+### What are prosecutors and the defense asking for at federal sentencing?
+
+Prosecutors are seeking a life sentence. The defense asked for no more than 25 years. Judge Garnett decides. She is not required to pick either number. As of this update, she had not imposed a sentence.
 
 ---
 
@@ -97,13 +92,12 @@ Double jeopardy is the rule against being prosecuted twice for the same crime. H
 
 ## Sources
 
-- U.S. District Court, S.D.N.Y. — [*United States v. Mangione*, No. 1:25-cr-00176, docket](https://www.courtlistener.com/docket/69908890/united-states-v-mangione/) (via CourtListener; Aug. 14, 2026 change-of-plea minute entry and sentencing order; read Oct. 21, 2026)
+- U.S. District Court, S.D.N.Y. — [*United States v. Mangione*, No. 1:25-cr-00176, docket](https://www.courtlistener.com/docket/69908890/united-states-v-mangione/) (via CourtListener; Aug. 14, 2026 change-of-plea minute entry sets sentencing for Dec. 18, 2026, at 11:00 a.m. Eastern; read Dec. 18, 2026)
 - U.S. Attorney's Office, Southern District of New York — [guilty-plea announcement](https://www.justice.gov/usao-sdny/pr/luigi-mangione-pleads-guilty-connection-his-murder-united-healthcare-ceo-brian) (Aug. 14, 2026)
-- New York Supreme Court, New York County, Part 32 — [order in *People v. Mangione*, Ind. No. 75657-24](https://www.nycourts.gov/LegacyPDFS/press/pdfs/order-081726.pdf) (Aug. 17, 2026)
-- Courthouse News Service — [report that the September 8 state trial date was dropped](https://www.courthousenews.com/no-september-murder-trial-for-luigi-mangione-after-federal-guilty-plea/) (Aug. 17, 2026)
-- CNN via ABC17 — [State prosecutors' double-jeopardy answer](https://abc17news.com/news/national-world/cnn-national/2026/10/09/state-prosecutors-argue-luigi-mangiones-different-crimes-mean-double-jeopardy-doesnt-apply-to-him/) (Oct. 9, 2026)
-- CNN via ABC17 — [Mangione's attorneys withdraw psychiatric defense](https://abc17news.com/news/national-world/cnn-national/2026/06/18/luigi-mangiones-attorneys-say-they-are-withdrawing-psychiatric-defense/) (June 18, 2026)
-- Mediaite — [Judge dismisses two of the major charges against Luigi Mangione](https://www.mediaite.com/media/news/just-in-judge-dismisses-two-of-the-major-charges-against-luigi-mangione) (Sept. 16, 2025)
-- WRDW — [Death Penalty Dropped in Luigi Mangione Case](https://www.wrdw.com/2026/01/30/death-penalty-dropped-luigi-mangione-case/) (Jan. 30, 2026)
+- New York Supreme Court, New York County, Part 32 — [Decision and Order in *People v. Mangione*, Ind. No. 75657-24](https://webfiles.nycourts.gov/public/2026-12/mangione-decision-ind75657-24.pdf) (Dec. 10, 2026; denies the double-jeopardy motion and the due-process claim)
+- Associated Press via MS NOW — [Justice Carro will proceed as if the state trial begins Feb. 9, 2027, unless an appeals court says otherwise; defense will appeal](https://www.ms.now/news/luigi-mangione-state-murder-case-double-jeopardy) (Dec. 10, 2026)
+- CNBC — [defense said it would seek a delay while appealing; lawyers should be ready for a Feb. 9, 2027 trial](https://www.cnbc.com/2026/12/10/luigi-mangione-state-murder-case.html) (Dec. 10, 2026)
+- CBS New York — [judge rejects the double-jeopardy argument; defense says it will appeal; state trial set for Feb. 9](https://www.cbsnews.com/newyork/news/luigi-mangione-state-trial-double-jeopardy/) (Dec. 10, 2026)
+- NBC News — [federal prosecutors seek a life sentence; defense asked for no more than 25 years](https://www.nbcnews.com/news/us-news/federal-prosecutors-life-sentence-luigi-mangione-unitedhealthcare-rcna614190) (Dec. 12, 2026)
+- New York Supreme Court, New York County, Part 32 — [Aug. 17, 2026 scheduling order in *People v. Mangione*](https://www.nycourts.gov/LegacyPDFS/press/pdfs/order-081726.pdf) (the September 8, 2026 trial date did not go forward)
 - ABC News — [Who was UnitedHealthcare CEO Brian Thompson?](https://abcnews.com/news/story/unitedhealthcare-ceo-brian-thompson-116446881) (Dec. 4, 2024)
-- FOX 7 Austin — [UnitedHealth Group CEO steps down, company suspends 2025 outlook](https://www.fox7austin.com/news/unitedhealth-group-ceo-andrew-witty-steps-down) (May 13, 2025)

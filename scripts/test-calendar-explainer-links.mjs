@@ -2,11 +2,24 @@ import test from 'node:test';
 import { JURY_CHESS_PRICE_TEXT } from '../src/data/book-prices.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { calendarLinksFor, classifyCalendarLink, calendarLinkTypesFor, juryChessEligible, JURY_CHESS_ENTRY_IDS, JURY_CHESS_EXCLUDED_IDS } from '../src/data/calendar-explainer-links.mjs';
+import { calendarLinksFor, classifyCalendarLink, calendarLinkTypesFor, courtDateGuideLink, juryChessEligible, JURY_CHESS_ENTRY_IDS, JURY_CHESS_EXCLUDED_IDS } from '../src/data/calendar-explainer-links.mjs';
 import { parseCourtCalendar } from '../src/data/court-calendar-parser.mjs';
 const calendar = parseCourtCalendar(readFileSync(new URL('../src/data/court-calendar.tsv', import.meta.url), 'utf8'));
 const entries = [...calendar.entries, ...calendar.appeals, ...calendar.unconfirmed, ...calendar.investigations, ...calendar.completed];
 
+test('a court-date page guide uses the live price and court_dates UTMs', () => {
+  const link = courtDateGuideLink('brian-thompson-luigi-mangione-two-courts', {
+    campaign: 'explainer_luigi_v1',
+    content: 'court_dates_mangione',
+  });
+  assert.equal(link.badge, '$1.99 GUIDE');
+  assert.equal(link.type, 'paid');
+  assert.equal(link.bookKey, 'brian-thompson-luigi-mangione-two-courts');
+  assert.equal(link.placement, 'court_dates_mangione');
+  assert.equal(link.href, 'https://cassiancreed.beehiiv.com/products/brian-thompson-luigi-mangione-two-courts?utm_source=cassiancreed.com&utm_medium=court_dates&utm_campaign=explainer_luigi_v1&utm_content=court_dates_mangione');
+  assert.equal(link.label, "Get the $1.99 guide: Case Chess: The Brian Thompson Case — What's Actually Happening and What It Means →");
+  assert.equal(courtDateGuideLink('not-a-live-product'), null);
+});
 test('classifies destinations with text badges and real catalog prices', () => {
   assert.equal(classifyCalendarLink({url:'/post/example/'}).badge, 'FREE');
   assert.equal(classifyCalendarLink({url:'https://cassiancreed.beehiiv.com/products/case-chess-erin-patterson'}).badge, '$1.99 GUIDE');

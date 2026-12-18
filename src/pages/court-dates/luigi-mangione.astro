@@ -7,13 +7,22 @@ import CaseCourtPage from '../../components/CaseCourtPage.astro';
   h1="When is Luigi Mangione's next court date?"
   lede={[
     'Brian Thompson, the UnitedHealthcare CEO, was shot and killed in Manhattan in December 2024.',
-    'Luigi Mangione has two cases. He pleaded guilty in federal court on August 14, 2026, and is waiting to be sentenced there. In the separate New York state case he has pleaded not guilty and is presumed innocent of those charges.',
+    'Luigi Mangione has two cases. He pleaded guilty in federal court on August 14, 2026, and is waiting to be sentenced there. In the separate New York state case he has pleaded not guilty and is presumed innocent. On December 10, 2026, the state judge denied a motion to dismiss that case and set a tentative trial date of February 9, 2027. The defense said it plans to appeal and seek a stay.',
   ]}
   cases={['Luigi Mangione — New York state case', 'Luigi Mangione — federal case']}
   content="court_dates_mangione"
   formHeadline="Get Mangione court date changes by email."
   formSubtext="Court dates move. Get the week's checked court dates, including this case, in one free weekly email. Unsubscribe anytime."
   questions={[
-    { q: 'When will Luigi Mangione be sentenced?', a: 'Federal sentencing is set for Friday, December 18, 2026, at 11:00 a.m. Eastern in the Southern District of New York, according to the federal docket. The New York state case is separate and still pending.' },
+    { q: 'When will Luigi Mangione be sentenced?', a: 'Federal sentencing is set for Friday, December 18, 2026, at 11:00 a.m. Eastern (8:00 a.m. Pacific) in the Southern District of New York, according to the federal docket. Prosecutors are seeking a life sentence. The defense asked for 25 years. The judge decides. The New York state case is separate and still pending.' },
+    { q: 'When is the New York state trial?', a: 'Justice Gregory Carro set a tentative trial date of February 9, 2027, after denying a double-jeopardy motion on December 10, 2026. The defense said it plans to appeal and seek a stay. The start time has not been publicly verified, and the date can still move. Mangione has pleaded not guilty to the state charges and is presumed innocent of them.' },
   ]}
+  guide={{
+    bookKey: 'brian-thompson-luigi-mangione-two-courts',
+    campaign: 'explainer_luigi_v1',
+    content: 'court_dates_mangione',
+    blurb: 'The dates on this page are the checked record. The $1.99 Case Chess guide is the longer read on how the federal sentence and the New York state case fit together.',
+    freeUrl: '/post/luigi-mangione-psychiatric-defense-withdrawn-trial-2026/',
+    freeText: 'Read the free Brian Thompson case explainer',
+  }}
 />
