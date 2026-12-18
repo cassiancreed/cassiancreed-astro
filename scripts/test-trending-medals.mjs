@@ -13,6 +13,9 @@ import {
   sincePeakFor, round1, spikeDayFor, spikeDayProximityScore, caseDeltaFeed, DELTA_BASIS, SPIKE_PROXIMITY_HORIZON_DAYS,
 } from '../src/data/trending-rank.mjs';
 import {
+  TRENDING_MEDALS_URL, peakDayMove, viewFromFeedRow, indexFeed, patchMoveElement, applyLiveBoard, fetchLiveMedals, applyLiveTrendMoves,
+} from '../src/data/trending-live.mjs';
+import {
   parseRadarCsv, parseMetaCsv, newestRadarBatch, countNewsRss, loadGrokRadar, loadMetaRadar, loadNewsCounts, radarRowsFromSnapshot, metaRowsFromSnapshot,
   sumGdeltTimeline, interpretGdeltResponse, gdeltWindowUrl,
 } from '../src/data/trending-signals.mjs';
@@ -637,6 +640,10 @@ test('since-last-peak delta is the blended latest point minus the last time the 
   assert.equal(plain.internalTrendsRise, recentRise([5, 20, 12, 20]));
   assert.deepEqual(plain.blendSources, ['googleTrends']);
   assert.equal(plain.proprietaryMeanPct, 0);
+  assert.equal(plain.previousDayValue, 12);
+  assert.equal(plain.previousDayDate, '2026-12-15');
+  assert.equal(plain.dailyMove, 8);
+  assert.equal(plain.dailyDirection, 'up');
 
   const dropped = sincePeakFor(peakCase(), peakTrends([10, 20, 5, 20, 10]), {});
   assert.equal(dropped.peakValue, 20);
@@ -644,6 +651,10 @@ test('since-last-peak delta is the blended latest point minus the last time the 
   assert.equal(dropped.blendedValue, 10);
   assert.equal(dropped.sincePeakDelta, -10);
   assert.equal(dropped.sincePeakPct, -50);
+  assert.equal(dropped.previousDayValue, 20);
+  assert.equal(dropped.previousDayDate, '2026-12-15');
+  assert.equal(dropped.dailyMove, -10);
+  assert.equal(dropped.dailyDirection, 'down');
 
   const blended = sincePeakFor(peakCase(), peakTrends([5, 20, 12, 20]), {
     radarAvailable: true,
@@ -654,6 +665,9 @@ test('since-last-peak delta is the blended latest point minus the last time the 
   assert.equal(blended.peakDate, '2026-12-14');
   assert.equal(blended.sincePeakDelta, -4.2);
   assert.equal(blended.sincePeakPct, -21);
+  assert.equal(blended.previousDayValue, 12);
+  assert.equal(blended.dailyMove, 3.8);
+  assert.equal(blended.dailyDirection, 'up');
   assert.deepEqual(blended.blendSources, ['googleTrends', 'grokRadar']);
   assert.equal(blended.proprietaryMeanPct, -21);
 
@@ -675,6 +689,9 @@ test('since-last-peak delta is the blended latest point minus the last time the 
   assert.equal(climbed.peakDate, '2026-12-16');
   assert.equal(climbed.sincePeakDelta, 0);
   assert.equal(climbed.sincePeakPct, 0);
+  assert.equal(climbed.previousDayValue, 3);
+  assert.equal(climbed.dailyMove, 3);
+  assert.equal(climbed.dailyDirection, 'up');
 
   const none = sincePeakFor({ trendKey: null, title: 'No chart', scale: 'none', avg7: 0 }, { solo: {}, shared: {} }, {});
   assert.equal(none.blendedValue, null);
@@ -683,12 +700,34 @@ test('since-last-peak delta is the blended latest point minus the last time the 
   assert.equal(none.sincePeakDelta, null);
   assert.equal(none.sincePeakPct, null);
   assert.equal(none.internalTrendsRise, null);
+  assert.equal(none.previousDayValue, null);
+  assert.equal(none.previousDayDate, null);
+  assert.equal(none.dailyMove, null);
+  assert.equal(none.dailyDirection, null);
   assert.deepEqual(none.blendSources, []);
 
   const short = sincePeakFor(peakCase(), peakTrends([1, 5, 2]), {});
   assert.equal(short.internalTrendsRise, null);
   assert.equal(short.peakValue, 5);
   assert.equal(short.sincePeakDelta, -3);
+  assert.equal(short.dailyMove, -3);
+  assert.equal(short.dailyDirection, 'down');
+
+  const flatDay = sincePeakFor(peakCase(), peakTrends([10, 10]), {});
+  assert.equal(flatDay.dailyMove, 0);
+  assert.equal(flatDay.dailyDirection, 'flat');
+  assert.equal(flatDay.previousDayDate, '2026-12-15');
+
+  const oneDay = sincePeakFor(peakCase(), peakTrends([10]), {});
+  assert.equal(oneDay.sincePeakDelta, 0);
+  assert.equal(oneDay.dailyMove, null);
+  assert.equal(oneDay.dailyDirection, null);
+
+  const gap = sincePeakFor(peakCase(), peakTrends([10, 'n/a', 4]), {});
+  assert.equal(gap.blendedValue, 4);
+  assert.equal(gap.previousDayValue, null);
+  assert.equal(gap.dailyMove, null);
+  assert.equal(gap.dailyDirection, null);
 });
 
 test('proprietary signals adjust only the latest blended point, and a missing or below-floor signal does not invent one', () => {
@@ -983,4 +1022,124 @@ test('a flat board keeps 2-of-4 movers in front and fills open slots by current 
   ]);
   assert.ok(three.rising.every((r) => r.flatBoardFallback === false && r.signalCount >= 2 && r.deltaBasis === 'since-last-peak'));
   assert.equal(three.rising.find((r) => r.title === 'The Lindsay Clancy case'), undefined);
+  assert.equal(three.rising[0].dailyDirection === 'up' || three.rising[0].dailyDirection === 'down' || three.rising[0].dailyDirection === 'flat', true);
+  assert.equal(typeof three.rising[0].dailyMove, 'number');
+});
+
+function classList(start) {
+  const names = new Set(start);
+  return {
+    names,
+    remove(...xs) { xs.forEach((x) => names.delete(x)); },
+    add(...xs) { xs.forEach((x) => names.add(x)); },
+  };
+}
+
+function moveEl(title, { peakText = '−1.0', state = 'cool', dayText = ', ↓', srPeak = '1.0 below previous peak', srDay = ', down 1.0 from the previous day' } = {}) {
+  const attrs = new Map([
+    ['data-trend-title', title],
+    ['data-sr-peak', srPeak],
+    ['data-sr-day', srDay],
+    ['data-title-peak', 'Current 9.0 versus previous peak 10.0. 1.0 below previous peak.'],
+    ['data-title-day', ' Daily move −1.0.'],
+    ['title', 'fallback'],
+  ]);
+  const kids = {
+    '[data-peak]': { textContent: peakText, classList: classList(['trend-card__peak', `trend-card__peak--${state}`]) },
+    '[data-day]': { textContent: dayText },
+    '[data-sr]': { textContent: `${srPeak}${srDay}` },
+  };
+  return {
+    getAttribute: (k) => attrs.get(k) ?? null,
+    setAttribute: (k, v) => attrs.set(k, String(v)),
+    querySelector: (sel) => kids[sel] || null,
+  };
+}
+
+test('peak versus previous peak is red when cooling and green at or above the peak, then the daily arrow', () => {
+  const cool = peakDayMove({ sincePeakDelta: -10, blendedValue: 10, peakValue: 20, peakDate: '2026-12-15', dailyMove: -10, previousDayValue: 20 });
+  assert.equal(cool.peakText, '−10.0');
+  assert.equal(cool.state, 'cool');
+  assert.equal(cool.dayText, ', ↓');
+  assert.match(cool.sr, /10\.0 below previous peak, down 10\.0 from the previous day/);
+
+  const atPeakUp = peakDayMove({ sincePeakDelta: 0, blendedValue: 20, peakValue: 20, peakDate: '2026-12-16', dailyMove: 8, previousDayValue: 12 });
+  assert.equal(atPeakUp.peakText, '0.0');
+  assert.equal(atPeakUp.state, 'rise');
+  assert.equal(atPeakUp.dayText, ', ↑');
+  assert.match(atPeakUp.sr, /at previous peak, up 8\.0 from the previous day/);
+
+  const above = peakDayMove({ sincePeakDelta: 2.5, blendedValue: 12.5, peakValue: 10, dailyMove: 2.5, previousDayValue: 10 });
+  assert.equal(above.state, 'rise');
+  assert.equal(above.peakText, '+2.5');
+  assert.equal(above.dayText, ', ↑');
+
+  const flat = peakDayMove({ sincePeakDelta: -4, blendedValue: 6, peakValue: 10, dailyMove: 0, previousDayValue: 6 });
+  assert.equal(flat.state, 'cool');
+  assert.equal(flat.dayText, ', →');
+  assert.match(flat.sr, /unchanged from the previous day/);
+
+  const noDay = peakDayMove({ sincePeakDelta: 0, blendedValue: 10, peakValue: 10 });
+  assert.equal(noDay.dayText, '');
+  assert.equal(noDay.state, 'rise');
+  assert.equal(peakDayMove({ sincePeakDelta: null }), null);
+  assert.equal(viewFromFeedRow({ title: 'Demo', sincePeakDelta: '-4.2', dailyMove: '3.8', blendedValue: '15.8', peakValue: '20', previousDayValue: '12' }).dayText, ', ↑');
+  assert.equal(viewFromFeedRow({ title: 'Demo' }), null);
+});
+
+test('the trending page pulls the live medals feed first and keeps the painted fallback when that pull fails', async () => {
+  assert.equal(TRENDING_MEDALS_URL, 'https://cassiancreed.com/trending-medals.json');
+  const page = readFileSync(new URL('../src/pages/trending.astro', import.meta.url), 'utf8');
+  assert.match(page, /applyLiveTrendMoves/);
+  assert.match(page, /data-trend-move/);
+  assert.match(page, /trend-card__peak--cool/);
+  assert.match(page, /trend-card__peak--rise/);
+  assert.doesNotMatch(page, /data\.updatedText = |updated": "2026-12-17"/);
+
+  const title = 'The Lindsay Clancy case';
+  const el = moveEl(title);
+  const doc = { querySelectorAll: () => [el] };
+  const body = {
+    medals: [{ title, medal: 'gold', avg7: 40 }],
+    rising: [{ title, sincePeakDelta: -3, dailyMove: -1, blendedValue: 17, peakValue: 20, previousDayValue: 18, peakDate: '2026-12-14' }],
+    cases: [{ title, sincePeakDelta: -10, dailyMove: 2, blendedValue: 10, peakValue: 20, previousDayValue: 8, peakDate: '2026-12-15' }],
+  };
+  assert.equal(indexFeed(body).get(normCaseName(title)).dailyMove, 2);
+  assert.equal(applyLiveBoard(doc, body), 1);
+  assert.equal(el.querySelector('[data-peak]').textContent, '−10.0');
+  assert.ok(el.querySelector('[data-peak]').classList.names.has('trend-card__peak--cool'));
+  assert.equal(el.querySelector('[data-day]').textContent, ', ↑');
+  assert.match(el.querySelector('[data-sr]').textContent, /10\.0 below previous peak, up 2\.0 from the previous day/);
+
+  const partial = moveEl(title);
+  const oldDay = partial.querySelector('[data-day]').textContent;
+  const oldSrDay = partial.getAttribute('data-sr-day');
+  assert.equal(patchMoveElement(partial, { title, sincePeakDelta: 0, blendedValue: 20, peakValue: 20, peakDate: '2026-12-16' }), true);
+  assert.equal(partial.querySelector('[data-peak]').textContent, '0.0');
+  assert.ok(partial.querySelector('[data-peak]').classList.names.has('trend-card__peak--rise'));
+  assert.equal(partial.querySelector('[data-day]').textContent, oldDay);
+  assert.equal(partial.getAttribute('data-sr-day'), oldSrDay);
+  assert.match(partial.querySelector('[data-sr]').textContent, /at previous peak, down 1\.0 from the previous day/);
+
+  const untouched = moveEl('Other case');
+  const before = untouched.querySelector('[data-peak]').textContent;
+  assert.equal(await applyLiveTrendMoves({ querySelectorAll: () => [untouched] }, async () => { throw new Error('offline'); }), 0);
+  assert.equal(untouched.querySelector('[data-peak]').textContent, before);
+  assert.equal(await fetchLiveMedals(TRENDING_MEDALS_URL, async () => ({ ok: false, json: async () => ({}) })), null);
+  assert.equal(await fetchLiveMedals(TRENDING_MEDALS_URL, async () => ({ ok: true, json: async () => [] })), null);
+  assert.equal(await fetchLiveMedals(TRENDING_MEDALS_URL, async () => { throw new Error('preview'); }), null);
+
+  let requested = null;
+  const live = await applyLiveTrendMoves(doc, async (url) => {
+    requested = url;
+    return { ok: true, json: async () => body };
+  });
+  assert.equal(requested, TRENDING_MEDALS_URL);
+  assert.equal(live, 1);
+
+  const ranked = rankCases(cards.cases, trends);
+  const feed = caseDeltaFeed(ranked, trends, {});
+  assert.ok(feed.some((row) => row.dailyMove != null && row.dailyDirection));
+  assert.ok(feed.every((row) => Object.prototype.hasOwnProperty.call(row, 'dailyMove')));
+  assert.ok(feed.every((row) => row.sincePeakDelta == null || row.peakValue != null));
 });
