@@ -7,6 +7,8 @@ export const TAB_EXPLAINERS = {
   '/good-news': 'Cold case wins we have checked: unknown people who got their names back, and old cases that moved forward in court.',
   '/today': 'What changed in the cases we track: court dates, case status and missing-person updates, each with an official source.',
   '/court-calendar': 'Upcoming hearings, trials and sentencings in the cases we follow. Each date shows its source and when we last checked it. Court dates can move.',
+  '/case-summaries': 'Active cases with the next date, then a search of older cases. Each name opens that case.',
+  '/free-updates': 'A free weekly court calendar, plus an email when a hearing date, time, or place changes.',
   '/watch-guide': 'True crime coming up on TV and streaming, laid out like a TV guide.',
   '/missing-persons': 'A map of some missing-person cases, with each one’s status, the agency in charge and the official way to send a tip.',
   '/genealogy': 'How DNA and family trees help give names back to unknown people, with the cases where it worked.',

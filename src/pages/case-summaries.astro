@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import { pageSchema } from '../utils/page-schema.mjs';
+import liveTsv from '../data/court-calendar.tsv?raw';
+import archiveTsv from '../data/court-calendar-archive.tsv?raw';
+import { buildCaseSummaryIndex } from '../data/case-summaries.mjs';
+
+const { active, past } = buildCaseSummaryIndex(liveTsv, archiveTsv);
+const description = 'Active cases we follow, each with its next date, and a search of older cases.';
+const jsonld = pageSchema({
+  type: 'CollectionPage',
+  title: 'Case Summaries | Cassian Creed',
+  headline: 'Active cases',
+  description,
+  path: '/case-summaries/',
+  source: 'src/pages/case-summaries.astro',
+});
+const pastJson = JSON.stringify(past).replace(/</g, '\\u003c');
+---
+<Base title="Case Summaries" description={description} jsonld={jsonld}>
+  <div class="wrap case-index">
+    <h1>Active cases</h1>
+    <ul class="case-index__active">
+      {active.map((row) => (
+        <li>
+          <a href={row.href}>
+            <span class="case-index__name">{row.name}</span>
+            <span class="case-index__date">{row.date}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="case-index__search" role="search">
+      <label for="case-search">Search past cases</label>
+      <input id="case-search" type="search" placeholder="Type a case name" autocomplete="off" enterkeyhint="search" />
+      <ul class="case-index__results" id="case-search-results" hidden></ul>
+    </div>
+  </div>
+  <script type="application/json" id="case-search-data" set:html={pastJson}></script>
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('case-search');
+      var list = document.getElementById('case-search-results');
+      var dataEl = document.getElementById('case-search-data');
+      if (!input || !list || !dataEl) return;
+      var cases = [];
+      try { cases = JSON.parse(dataEl.textContent || '[]'); } catch (e) { cases = []; }
+
+      function render() {
+        var query = input.value.trim().toLowerCase();
+        list.replaceChildren();
+        if (!query) {
+          list.hidden = true;
+          return;
+        }
+        var hits = cases.filter(function (row) {
+          return String(row.name || '').toLowerCase().indexOf(query) !== -1;
+        }).slice(0, 12);
+        if (!hits.length) {
+          var empty = document.createElement('li');
+          empty.className = 'case-index__empty';
+          empty.textContent = 'No past case matches that name.';
+          list.appendChild(empty);
+          list.hidden = false;
+          return;
+        }
+        hits.forEach(function (row) {
+          var item = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = row.href;
+          var name = document.createElement('span');
+          name.className = 'case-index__name';
+          name.textContent = row.name;
+          var date = document.createElement('span');
+          date.className = 'case-index__date';
+          date.textContent = row.date || '';
+          link.append(name, date);
+          item.appendChild(link);
+          list.appendChild(item);
+        });
+        list.hidden = false;
+      }
+
+      input.addEventListener('input', render);
+      if (location.hash === '#case-search') {
+        input.focus({ preventScroll: true });
+      }
+    })();
+  </script>
+</Base>
+
+<style>
+  .case-index { max-width: 760px; padding-block: 2rem 3.5rem; }
+  .case-index h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; margin: 0 0 1rem; }
+  .case-index__active, .case-index__results { list-style: none; margin: 0; padding: 0; }
+  .case-index__active a, .case-index__results a {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  }
+  .case-index__name { min-width: 0; }
+  .case-index__active a:hover .case-index__name, .case-index__results a:hover .case-index__name { text-decoration: underline; text-underline-offset: 3px; }
+  .case-index__date { flex: 0 0 auto; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .case-index__search { margin-top: 2.25rem; }
+  .case-index__search label { display: block; margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  #case-search { scroll-margin-top: 96px; width: 100%; min-height: 48px; background: var(--bg-2); border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 12px 14px; color: var(--ink); font: inherit; font-size: 16px; }
+  #case-search:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .case-index__results { margin-top: 8px; }
+  .case-index__empty { margin: 10px 0 0; color: var(--ink-3); font-size: 15px; }
+  @media (max-width: 560px) {
+    .case-index__active a, .case-index__results a { flex-direction: column; gap: 2px; align-items: flex-start; }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pageSchema } from '../../utils/page-schema.mjs';
+import '../../styles/calendar-explainer-links.css';
+
+const hook = 'CEO killed outside a Manhattan hotel. Federal sentencing today. State murder trial next.';
+const description = hook;
+const briefing = 'https://cassiancreed.beehiiv.com/mangione-federal-sentencing';
+const explainer = 'https://cassiancreed.beehiiv.com/products/brian-thompson-luigi-mangione-two-courts?utm_source=cassiancreed.com&utm_medium=case_summaries&utm_campaign=explainer_luigi_v1&utm_content=case_summaries_mangione';
+const jsonld = pageSchema({
+  type: 'WebPage',
+  title: 'Mangione Case Summary | Cassian Creed',
+  headline: hook,
+  description,
+  path: '/case-summaries/luigi-mangione/',
+  source: 'src/pages/case-summaries/luigi-mangione.astro',
+});
+---
+<Base title="Mangione Case Summary" description={description} jsonld={jsonld}>
+  <article class="wrap mangione-summary">
+    <h1>{hook}</h1>
+    <a class="calendar-resource mangione-summary__teaser" data-link-type="free" href={briefing} target="_blank" rel="noopener noreferrer">
+      <span class="calendar-badge" data-link-type="free">FREE</span>
+      <span>Why today's federal sentence does not end the New York murder trial — read the free briefing.</span>
+    </a>
+    <a class="mangione-summary__buy" data-link-type="paid" href={explainer} target="_blank" rel="noopener noreferrer" data-book-key="brian-thompson-luigi-mangione-two-courts" data-cta-placement="case_summaries_mangione">
+      <span class="calendar-badge" data-link-type="paid" aria-hidden="true">$1.99 GUIDE</span>
+      <span>Get the Full $1.99 Case Explainer →</span>
+    </a>
+  </article>
+</Base>
+
+<style>
+  .mangione-summary { max-width: 720px; padding-block: 2.5rem 4rem; }
+  .mangione-summary h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin: 0 0 1.4rem; max-width: 18ch; }
+  .mangione-summary__teaser { margin: 0 0 1.25rem; max-width: 42rem; }
+  .mangione-summary__buy {
+    display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 48px;
+    margin: 0; padding: 12px 16px; border-radius: 8px; background: #f6c76b; color: #14110f;
+    font-family: var(--sans); font-size: 16px; font-weight: 700; line-height: 1.35; text-align: left; text-decoration: none;
+  }
+  .mangione-summary__buy:hover { background: #ffd98a; color: #14110f; text-decoration: none; }
+  .mangione-summary__buy:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+  .mangione-summary__buy:focus-visible { outline: 3px solid #f4efe8; outline-offset: 3px; }
+  .mangione-summary__buy .calendar-badge { background: #14110f; color: #f6c76b !important; }
+  @media (max-width: 560px) {
+    .mangione-summary__buy { display: flex; width: 100%; }
+  }
+</style>

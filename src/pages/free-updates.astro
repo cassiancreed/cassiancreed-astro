@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import CaptureBlock from '../components/CaptureBlock.astro';
+import { pageSchema } from '../utils/page-schema.mjs';
+
+const description = 'Free weekly court calendar and breaking hearing alerts when a date, time, or place changes.';
+const jsonld = pageSchema({
+  type: 'WebPage',
+  title: 'Free Updates | Cassian Creed',
+  headline: 'Free updates',
+  description,
+  path: '/free-updates/',
+  source: 'src/pages/free-updates.astro',
+});
+---
+<Base title="Free Updates" description={description} jsonld={jsonld}>
+  <section class="wrap free-updates">
+    <h1>Free updates</h1>
+    <p>Free weekly court calendar and breaking hearing alerts.</p>
+    <CaptureBlock
+      offer="calendar"
+      content="free_updates_page"
+      headline="Get court dates by email."
+      subtext="A free weekly court calendar, plus an alert when a hearing date, time, or place changes."
+    />
+  </section>
+</Base>
+
+<style>
+  .free-updates { max-width: 720px; padding-block: 2.5rem 4rem; }
+  .free-updates h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 0 0 .6rem; }
+  .free-updates > p { margin: 0 0 1.25rem; color: var(--ink-2); max-width: 42rem; }
+</style>
