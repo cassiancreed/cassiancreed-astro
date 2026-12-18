@@ -1,20 +1,14 @@
 {
-  "capturedAt": "2026-12-18T04:36:27Z",
+  "capturedAt": "2026-12-18T16:32:19Z",
   "sheetId": "1SvrivfHAm1RGYSWbFCmCZPazo7pUXlAsTkLSaZMmPyw",
   "gid": 221806935,
   "tab": "Grok Radar",
-  "note": "Newest Grok Radar batch on the sheet, 2026-12-17 18:01 PT. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable. SETI 2 appends a new batch about every 12 hours; a readable CSV replaces this file at build time.",
+  "note": "Newest Grok Radar batch on the sheet, 2026-12-18 05:58 PT. The sheet listed 7 rows: Richard Glossip twice and Lindsay Clancy twice, with identical numbers, and no row for Rodrigo Duterte, Tomasz Kosowski, Naresh Bhatt, Jared Bridegan, Dwain Hall, or Jonathan Rinderknecht. This file keeps one row per case that was present. A case with no row gets no X vote. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable.",
   "rows": [
-    { "date": "2026-12-17 18:01 PT", "case": "The Richard Glossip case", "posts24h": 111, "avg7": 16.86, "pctRise": 558.5, "topPostId": "2133706763065037006", "topPostViews": 68138, "rank": 1 },
-    { "date": "2026-12-17 18:01 PT", "case": "The Rodrigo Duterte ICC case", "posts24h": 219, "avg7": 54.14, "pctRise": 304.5, "topPostId": "2133713932091003353", "topPostViews": 4718, "rank": 2 },
-    { "date": "2026-12-17 18:01 PT", "case": "The Lindsay Clancy case", "posts24h": 366, "avg7": 316.57, "pctRise": 15.6, "topPostId": "2133646274964619659", "topPostViews": 200, "rank": 3 },
-    { "date": "2026-12-17 18:01 PT", "case": "The Idaho student murders: the Bryan Kohberger case", "posts24h": 32, "avg7": 27.71, "pctRise": 15.5, "topPostId": "2133720017313427904", "topPostViews": 2010, "rank": 4 },
-    { "date": "2026-12-17 18:01 PT", "case": "The Tomasz Kosowski case", "posts24h": 1, "avg7": 1, "pctRise": 0, "topPostId": "2133654761068962011", "topPostViews": 2052, "rank": 5 },
-    { "date": "2026-12-17 18:01 PT", "case": "Maggie and Paul Murdaugh: Alex Murdaugh's retrial", "posts24h": 9, "avg7": 12.57, "pctRise": -28.4, "topPostId": "2133395323993354643", "topPostViews": 1185, "rank": 6 },
-    { "date": "2026-12-17 18:01 PT", "case": "The Naresh Bhatt case", "posts24h": 1, "avg7": 2.14, "pctRise": -53.3, "topPostId": null, "topPostViews": null, "rank": 7 },
-    { "date": "2026-12-17 18:01 PT", "case": "The Susan Smith parole hearing", "posts24h": 0, "avg7": 1.57, "pctRise": -100, "topPostId": null, "topPostViews": null, "rank": 8 },
-    { "date": "2026-12-17 18:01 PT", "case": "The Jared Bridegan case", "posts24h": 0, "avg7": 0.43, "pctRise": -100, "topPostId": null, "topPostViews": null, "rank": 9 },
-    { "date": "2026-12-17 18:01 PT", "case": "The Dwain Hall case", "posts24h": 0, "avg7": 0.29, "pctRise": -100, "topPostId": null, "topPostViews": null, "rank": 10 },
-    { "date": "2026-12-17 18:01 PT", "case": "The Palisades Fire case: Jonathan Rinderknecht", "posts24h": 0, "avg7": 1.43, "pctRise": -100, "topPostId": null, "topPostViews": null, "rank": 11 }
+    { "date": "2026-12-18 05:58 PT", "case": "The Richard Glossip case", "posts24h": 177, "avg7": 28.14, "pctRise": 528.9, "topPostId": "2133706763065037006", "topPostViews": 117452, "rank": 1 },
+    { "date": "2026-12-18 05:58 PT", "case": "The Idaho student murders: the Bryan Kohberger case", "posts24h": 35, "avg7": 25.29, "pctRise": 38.4, "topPostId": "2133720017313427904", "topPostViews": 6634, "rank": 3 },
+    { "date": "2026-12-18 05:58 PT", "case": "Maggie and Paul Murdaugh: Alex Murdaugh's retrial", "posts24h": 16, "avg7": 13.43, "pctRise": 19.1, "topPostId": "2133800527141945610", "topPostViews": 1272, "rank": 4 },
+    { "date": "2026-12-18 05:58 PT", "case": "The Lindsay Clancy case", "posts24h": 349, "avg7": 315.57, "pctRise": 10.6, "topPostId": "2133744113241460746", "topPostViews": 415, "rank": 5 },
+    { "date": "2026-12-18 05:58 PT", "case": "The Susan Smith parole hearing", "posts24h": 0, "avg7": 1.43, "pctRise": -100, "topPostId": null, "topPostViews": null, "rank": 7 }
   ]
 }
