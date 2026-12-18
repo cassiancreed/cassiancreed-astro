@@ -1,14 +1,17 @@
 ---
 title: "This Week in Court: December 14–18, 2026"
 seoTitle: "This Week in Court: Dec. 14–18, 2026 Hearings"
-description: "Court dates Dec. 14–18, 2026: the Buffalo federal trial of Payton Gendron, Lockerbie pretrial hearings, Isaac Arndt, Richard Glossip's sentencing, and Luigi Mangione's federal sentencing."
+description: "Court dates Dec. 14–18, 2026: the Buffalo federal trial of Payton Gendron, Lockerbie pretrial hearings, Isaac Arndt, Richard Glossip's sentencing, and Luigi Mangione's 425-month federal sentence."
 pubDate: 2026-12-11
+updatedDate: 2026-12-18
 tag: "Case Files"
 featured: false
 capture: "jury"
 ---
 
 **Status as of December 14, 2026, 10:36 a.m. PT:** We checked every date below against our Court Calendar again on Dec. 11. One big change since last week. On Thursday, Dec. 10, a New York judge rejected Luigi Mangione's double-jeopardy request, and his state case goes forward. Reports say the judge told both sides to be ready for trial on Feb. 9, 2027. Each section says what we could not confirm.
+
+*Mangione update, December 18, 2026: Judge Margaret Garnett sentenced him to 425 months (35 years, 5 months) in federal prison and stated the federal sentence should run concurrently with any state sentence. The New York state trial remains set for Feb. 9, 2027. He has pleaded not guilty to the state charges and is presumed innocent of them.*
 
 *One case this week is about a mass shooting at a supermarket in which ten people died. Another involves the death of a 14-year-old girl. We leave out graphic details. Times are local court time, with Pacific time next to them. We list a livestream only when a court or network confirms one, so none are listed here. Courts can change dates, so check the Court Calendar first.*
 
@@ -64,11 +67,11 @@ Full details: https://cassiancreed.com/court-calendar/
 
 ### Friday, Dec. 18 — Luigi Mangione, federal sentencing (New York)
 
-**Time:** 11:00 a.m. Eastern (8:00 a.m. PT), per the federal docket. The courtroom is not verified.
+**Time:** The hearing had been set for 11:00 a.m. Eastern (8:00 a.m. PT). The sentence was imposed later that afternoon, at about 1:27 p.m. Pacific (4:27 p.m. Eastern). The courtroom is not verified.
 
-On Aug. 14, Mangione pleaded guilty in federal court to two counts: interstate stalking resulting in death, and cyberstalking resulting in death, in the December 2024 shooting death of UnitedHealthcare CEO Brian Thompson. Judge Margaret Garnett decides the sentence. The defense filed its sentencing paper on Dec. 5 and asked for 25 years, according to Mediaite. Each count carries a maximum of life in prison. The state case is separate. He has pleaded not guilty there and is presumed innocent. On Dec. 10, the state judge, Gregory Carro, denied the request to dismiss it. The defense says it will appeal. The judge turned down a defense request to put the state case on hold during the appeal. He said he will plan for a Feb. 9, 2027, trial unless an appeals court says otherwise (MS NOW and Washington Examiner, Dec. 10).
+On Aug. 14, Mangione pleaded guilty in federal court to two counts: interstate stalking resulting in death, and cyberstalking resulting in death, in the December 2024 shooting death of UnitedHealthcare CEO Brian Thompson. On Friday, Dec. 18, 2026, Judge Margaret Garnett sentenced him to 425 months (35 years, 5 months) in federal prison. She stated the federal sentence should run concurrently with any state sentence. The state case is separate. He has pleaded not guilty there and is presumed innocent. On Dec. 10, the state judge, Gregory Carro, denied the request to dismiss it. The defense says it will appeal. The judge turned down a defense request to put the state case on hold during the appeal. He said he will plan for a Feb. 9, 2027, trial unless an appeals court says otherwise (MS NOW and Washington Examiner, Dec. 10). After the federal sentencing, that state trial remained set for Feb. 9, 2027.
 
-**What to watch:** The sentence, and whether an appeals court pauses the Feb. 9 state trial date.
+**What happened:** The federal sentence is 425 months. The next listed date is the Feb. 9, 2027 New York state trial. He is presumed innocent of the state charges.
 
 Case explainer: https://cassiancreed.com/post/luigi-mangione-psychiatric-defense-withdrawn-trial-2026/
 
