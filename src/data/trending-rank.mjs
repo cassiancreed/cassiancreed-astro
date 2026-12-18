@@ -19,6 +19,33 @@ export function rankCases(cases, trends) {
   return scored.map((c, i) => ({ ...c, rank: i + 1, avg7: Math.round(c._score * 10) / 10, scale: c._tier === 0 ? 'shared' : c._tier === 1 ? 'solo' : 'none' }));
 }
 
+// Top cases on /trending/ are the biggest-following cases, not the search sort above.
+// rankCases stays the Google Trends order. Medals and trending-medals.json still use it.
+// Following size is the Grok Radar 7-day average post count (field avg7) on each row.
+// A case with no radar row sorts last. Ties keep the order in trending.json.
+export const TOP_CASES_LIMIT = 5;
+
+export function rankByFollowing(cases, rows, { limit = TOP_CASES_LIMIT } = {}) {
+  const byTitle = {};
+  for (const row of rows || []) {
+    const key = normCaseName(row?.case || row?.title);
+    if (key) byTitle[key] = row;
+  }
+  const scored = (cases || []).map((c, i) => {
+    const row = rowForTitle(byTitle, c.title);
+    const raw = row?.avg7;
+    const score = raw == null || raw === '' ? null : Number(raw);
+    return { case: c, score: Number.isFinite(score) ? score : null, index: i };
+  });
+  scored.sort((a, b) => {
+    const as = a.score == null ? -Infinity : a.score;
+    const bs = b.score == null ? -Infinity : b.score;
+    return bs - as || a.index - b.index;
+  });
+  const cut = limit == null ? scored : scored.slice(0, Math.max(0, limit));
+  return cut.map((row, i) => ({ ...row.case, rank: i + 1, followingAvg7: row.score }));
+}
+
 export const MEDALS = ['gold', 'silver', 'bronze'];
 export const MEDAL_ICON = { gold: '\u{1F947}', silver: '\u{1F948}', bronze: '\u{1F949}' };
 

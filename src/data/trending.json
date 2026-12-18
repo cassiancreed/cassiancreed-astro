@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-16",
   "updatedText": "Wednesday, Dec. 16, 2026",
-  "method": "Ranked by search interest in the past 7 days (Google Trends, U.S.): the five most-searched cases on one shared scale first, then the rest. The phase tag on each card shows where the case is in its news cycle, not guilt. All 11 cards were re-checked on Dec. 12, 2026 against court coverage, official sources and our sourced court calendar; each fact names at least two outlets that reported it. Where only two independent sources agree, the card is marked so.",
+  "method": "The five Top cases are the biggest-following cases, ordered by the 7-day average of posts on X (Grok Radar), not by Google Trends search volume. The chart above is still U.S. search interest. The phase tag on each card shows where the case is in its news cycle, not guilt. All 11 cards were re-checked on Dec. 12, 2026 against court coverage, official sources and our sourced court calendar; each fact names at least two outlets that reported it. Where only two independent sources agree, the card is marked so.",
   "phases": [
     {
       "key": "buildup",
