@@ -688,18 +688,88 @@ export function risingFeed(ranked, trends, updated, phases = [], external = {}, 
   return risingBoard(ranked, trends, updated, phases, external, opts).rising;
 }
 
-// Trending cases on /trending/. Same 4-source hybrid as the rising board:
+// Trending cases on /trending/ (Fastest rising). Same 4-source hybrid as the rising board:
 // Google Trends, Grok Radar (X post count and percent change), news, and Meta Radar.
 // X posts are the Grok Radar measurement, not a fifth source. Flat-board fillers
-// are not gainers, so they stay off this list. Order is the hybrid order:
+// are not gainers, so they stay off this list. A row also stays off when the
+// headline percent (the largest real percent on the card) is below 0, or when
+// the phase tag or status reads "Past the peak" in any capitalization. Most
+// searched is rankCases and is not filtered here. Order is the hybrid order:
 // more agreeing signals first, then the higher average percent of those signals.
 export const HYBRID_SOURCE_LABEL = 'Google Trends, Grok Radar, Meta Radar, and X posts';
 export const TRENDING_CASES_LIMIT = 5;
 
+export function formatHeadlinePct(n) {
+  const body = Math.abs(n).toFixed(1);
+  if (n > 0) return `+${body}%`;
+  if (n < 0) return `−${body}%`;
+  return '0.0%';
+}
+
+// The number at the top of a card: the largest absolute real percent among
+// Google Trends, X posts, and Meta Radar. A 7-day search average is the
+// fallback when none of those percents exist. News is a gate signal only.
+export function headlineStatFor(sig, c = {}) {
+  const options = [];
+  const add = (n, label, detail) => {
+    if (!Number.isFinite(n)) return;
+    options.push({
+      kind: 'pct',
+      n,
+      label,
+      detail,
+      text: formatHeadlinePct(n),
+      state: n > 0 ? 'up' : n < 0 ? 'down' : 'flat',
+    });
+  };
+  const trendsPct = sig?.googleTrends;
+  if (trendsPct?.pctUnstable !== true) add(trendsPct?.pctRise, 'Google Trends', 'Google Trends percent change, last 3 full days versus the 7 days before them.');
+  const grok = sig?.grokRadar;
+  if (grok?.pctUnstable !== true) {
+    const posts = grok?.posts24h;
+    const label = Number.isFinite(posts) ? `X posts · ${posts} in 24h` : 'X posts';
+    const detail = Number.isFinite(posts)
+      ? `Grok Radar percent change in X posts. ${posts} posts in 24 hours.`
+      : 'Grok Radar percent change in X posts.';
+    add(grok?.pctRise, label, detail);
+  }
+  const meta = sig?.metaRadar;
+  if (meta?.pctRiseAvailable && meta?.pctUnstable !== true) add(meta?.pctRise, 'Meta Radar', 'Meta Radar percent change.');
+  if (options.length) {
+    options.sort((a, b) => Math.abs(b.n) - Math.abs(a.n) || b.n - a.n);
+    return options[0];
+  }
+  if (c.scale && c.scale !== 'none' && Number.isFinite(c.avg7)) {
+    return {
+      kind: 'avg',
+      n: c.avg7,
+      label: '7-day search',
+      detail: 'Google Trends 7-day average. On the shared chart, 100 is the peak across these cases.',
+      text: String(c.avg7),
+      state: 'flat',
+    };
+  }
+  return null;
+}
+
+// Phase tag and status. Case, spacing, and punctuation do not let a variant through.
+export function isPastThePeakText(value) {
+  const norm = String(value ?? '').toLowerCase().replace(/[^a-z]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return norm.includes('past the peak');
+}
+
+export function isFastestRisingGainer(row) {
+  if (!row || row.flatBoardFallback === true || !(row.speed > 0)) return false;
+  const hero = headlineStatFor(row, row);
+  if (hero?.kind === 'pct' && hero.n < 0) return false;
+  if (isPastThePeakText(row.phaseLabel) || isPastThePeakText(row.status)) return false;
+  return true;
+}
+
 export function rankTrendingHybrid(ranked, trends, updated, phases = [], external = {}, opts = {}) {
   const limit = opts.limit == null ? TRENDING_CASES_LIMIT : opts.limit;
   const board = risingBoard(ranked, trends, updated, phases, external, opts);
-  const gainers = board.rising.filter((row) => row.flatBoardFallback !== true && row.speed > 0);
+  const gainers = board.rising.filter((row) => isFastestRisingGainer(row));
   return gainers.slice(0, Math.max(0, limit));
 }
 
