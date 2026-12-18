@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   rankCases, rankByFollowing, rankTrendingHybrid, HYBRID_SOURCE_LABEL, TOP_CASES_LIMIT, MEDALS, recentRise, risingFeed, risingHeader, risingBoard, grokSignal, newsSignal, metaSignal, caseSignals, normCaseName, rowForTitle,
+  headlineStatFor, isPastThePeakText, isFastestRisingGainer,
   X_POSTS_24H_FLOOR, NEWS_24H_FLOOR, META_POSTS_24H_FLOOR, RISING_FLOORS, RISING_RANK,
   sincePeakFor, round1, spikeDayFor, spikeDayProximityScore, caseDeltaFeed, DELTA_BASIS, SPIKE_PROXIMITY_HORIZON_DAYS,
 } from '../src/data/trending-rank.mjs';
@@ -1120,6 +1121,7 @@ test('the trending page pulls the live medals feed first and keeps the painted f
   assert.match(page, /trend-card__peak--cool/);
   assert.match(page, /trend-card__peak--rise/);
   assert.match(page, /rankTrendingHybrid/);
+  assert.match(page, /headlineStatFor/);
   assert.match(page, /HYBRID_SOURCE_LABEL/);
   assert.match(page, /Most searched right now/);
   assert.match(page, /Fastest rising/);
@@ -1206,4 +1208,108 @@ test('a news percent off a sub-one-story baseline does not become a four-digit d
   }, { asOf: '2026-12-17' });
   assert.ok(hybrid.every((row) => row.flatBoardFallback !== true));
   assert.ok(hybrid.length <= 5);
+  assert.ok(hybrid.every((row) => isFastestRisingGainer(row)));
+});
+
+test('fastest rising excludes a negative headline and a Past the peak badge', () => {
+  assert.equal(isPastThePeakText('Past the peak'), true);
+  assert.equal(isPastThePeakText('PAST THE PEAK'), true);
+  assert.equal(isPastThePeakText('past the peak'), true);
+  assert.equal(isPastThePeakText('  Past   the   Peak. '), true);
+  assert.equal(isPastThePeakText('past-the-peak'), true);
+  assert.equal(isPastThePeakText('Building up'), false);
+  assert.equal(isPastThePeakText('In the spotlight now'), false);
+  assert.equal(isPastThePeakText('Expected to Rise — prior to sentencing'), false);
+  assert.equal(isPastThePeakText(''), false);
+
+  const snapshot = read('grok-radar.snapshot.json');
+  const metaSnapshot = read('meta-radar.snapshot.json');
+  const batch = newestRadarBatch(radarRowsFromSnapshot(snapshot));
+  const radarByTitle = {};
+  for (const row of batch.rows) radarByTitle[normCaseName(row.case)] = row;
+  const metaByTitle = {};
+  for (const row of metaRowsFromSnapshot(metaSnapshot)) metaByTitle[normCaseName(row.case)] = row;
+  const mild = [10, 10, 10, 10, 10, 10, 10, 11, 11, 11];
+  const ranked = rankCases(cards.cases, trends);
+  const searched = ranked.filter((c) => c.scale === 'shared').slice(0, TOP_CASES_LIMIT);
+  assert.deepEqual(searched.map((c) => c.title), [
+    'The Lindsay Clancy case',
+    'The Idaho student murders: the Bryan Kohberger case',
+    'The Susan Smith parole hearing',
+    'The Richard Glossip case',
+    "Maggie and Paul Murdaugh: Alex Murdaugh's retrial",
+  ]);
+  const extra = [
+    { trendKey: 'neghead', title: 'Negative headline gainer', phase: 'buildup', status: 'STILL BUILDING', avg7: 11, scale: 'solo', rank: 20, _i: 20, checked: '2026-12-16' },
+    { trendKey: 'peakbadge', title: 'Catalog past the peak gainer', phase: 'fade', status: 'HEARING DONE', avg7: 11, scale: 'solo', rank: 21, _i: 21, checked: '2026-12-16' },
+    { trendKey: 'variantbadge', title: 'Variant past the peak gainer', phase: 'buildup', phaseLabel: 'PAST THE PEAK', status: 'HEARING DONE', avg7: 11, scale: 'solo', rank: 22, _i: 22, checked: '2026-12-16' },
+    { trendKey: 'statusbadge', title: 'Status past the peak gainer', phase: 'buildup', phaseLabel: 'Building up', status: 'pAsT   tHe   PeAk', avg7: 11, scale: 'solo', rank: 23, _i: 23, checked: '2026-12-16' },
+  ];
+  radarByTitle[normCaseName('Negative headline gainer')] = { posts24h: 0, pctRise: -100, avg7: 1 };
+  radarByTitle[normCaseName('Catalog past the peak gainer')] = { posts24h: 20, pctRise: 40, avg7: 4 };
+  radarByTitle[normCaseName('Variant past the peak gainer')] = { posts24h: 20, pctRise: 40, avg7: 4 };
+  radarByTitle[normCaseName('Status past the peak gainer')] = { posts24h: 20, pctRise: 40, avg7: 4 };
+  const newsRow = { available: true, provider: 'gdelt', news24h: 6, priorCount: 7 };
+  const newsByTitle = {};
+  for (const c of ranked) newsByTitle[normCaseName(c.title)] = { available: false };
+  newsByTitle[normCaseName('The Susan Smith parole hearing')] = newsRow;
+  for (const c of extra) newsByTitle[normCaseName(c.title)] = newsRow;
+  const external = {
+    radarAvailable: true,
+    newsAvailable: true,
+    metaAvailable: true,
+    radarByTitle,
+    metaByTitle,
+    newsByTitle,
+  };
+  const trendsPlus = { ...trends, solo: { ...trends.solo, neghead: mild, peakbadge: mild, variantbadge: mild, statusbadge: mild } };
+  const pool = ranked.concat(extra);
+  const board = risingBoard(pool, trendsPlus, cards.updated, cards.phases, external, { asOf: '2026-12-17' });
+  const smith = board.rising.find((row) => row.title === 'The Susan Smith parole hearing');
+  assert.ok(smith);
+  assert.equal(smith.flatBoardFallback, false);
+  assert.ok(smith.speed > 0);
+  assert.equal(smith.phaseLabel, 'Past the peak');
+  const smithHeadline = headlineStatFor(smith, smith);
+  assert.equal(smithHeadline.n, -100);
+  assert.equal(smithHeadline.text, '−100.0%');
+  assert.match(smithHeadline.label, /X posts · 0 in 24h/);
+  assert.equal(isFastestRisingGainer(smith), false);
+
+  const negativeOnly = board.rising.find((row) => row.title === 'Negative headline gainer');
+  assert.equal(negativeOnly.phaseLabel, 'Building up');
+  assert.equal(headlineStatFor(negativeOnly, negativeOnly).n < 0, true);
+  assert.equal(isPastThePeakText(negativeOnly.phaseLabel), false);
+  assert.equal(isPastThePeakText(negativeOnly.status), false);
+  assert.equal(isFastestRisingGainer(negativeOnly), false);
+
+  for (const title of ['Catalog past the peak gainer', 'Variant past the peak gainer', 'Status past the peak gainer']) {
+    const row = board.rising.find((item) => item.title === title);
+    assert.ok(row, title);
+    assert.equal(row.flatBoardFallback, false);
+    assert.ok(headlineStatFor(row, row).n > 0, title);
+    assert.equal(isFastestRisingGainer(row), false, title);
+  }
+  assert.equal(isPastThePeakText(board.rising.find((row) => row.title === 'Catalog past the peak gainer').phaseLabel), true);
+  assert.equal(isPastThePeakText(board.rising.find((row) => row.title === 'Variant past the peak gainer').phaseLabel), true);
+  assert.equal(isPastThePeakText(board.rising.find((row) => row.title === 'Status past the peak gainer').status), true);
+
+  const hybrid = rankTrendingHybrid(pool, trendsPlus, cards.updated, cards.phases, external, { asOf: '2026-12-17' });
+  const titles = hybrid.map((row) => row.title);
+  assert.equal(titles.includes('The Susan Smith parole hearing'), false);
+  assert.equal(titles.includes('Negative headline gainer'), false);
+  assert.equal(titles.includes('Catalog past the peak gainer'), false);
+  assert.equal(titles.includes('Variant past the peak gainer'), false);
+  assert.equal(titles.includes('Status past the peak gainer'), false);
+  assert.equal(titles.includes('The Richard Glossip case'), true);
+  assert.equal(titles.includes('The Lindsay Clancy case'), true);
+  assert.ok(hybrid.every((row) => {
+    const hero = headlineStatFor(row, row);
+    return row.speed > 0 && !(hero?.kind === 'pct' && hero.n < 0) && !isPastThePeakText(row.phaseLabel) && !isPastThePeakText(row.status);
+  }));
+  const glossip = hybrid.find((row) => row.title === 'The Richard Glossip case');
+  const clancy = hybrid.find((row) => row.title === 'The Lindsay Clancy case');
+  assert.ok(headlineStatFor(glossip, glossip).n > 0);
+  assert.ok(headlineStatFor(clancy, clancy).n > 0);
+  assert.deepEqual(searched.map((c) => c.title), rankCases(cards.cases, trends).filter((c) => c.scale === 'shared').slice(0, TOP_CASES_LIMIT).map((c) => c.title));
 });
