@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-16",
-  "updatedText": "Wednesday, Dec. 16, 2026",
-  "method": "Most searched right now is the five biggest U.S. search totals, ordered by the Google Trends 7-day average on one shared scale, even when a percent is down. Fastest rising is the 4-source hybrid, upward percent only. The chart is U.S. search interest. The phase tag on each card shows where the case is in its news cycle, not guilt. All 11 cards were re-checked on Dec. 12, 2026 against court coverage, official sources and our sourced court calendar; each fact names at least two outlets that reported it. Where only two independent sources agree, the card is marked so.",
+  "updated": "2026-12-18",
+  "updatedText": "Friday, Dec. 18, 2026",
+  "method": "Most searched right now is the five biggest U.S. search totals, ordered by the Google Trends 7-day average on one shared scale, even when a percent is down. Fastest rising is the 4-source hybrid, upward percent only. The chart is U.S. search interest. The phase tag on each card shows where the case is in its news cycle, not guilt. Cards were re-checked on Dec. 18, 2026 against court coverage, official sources and our sourced court calendar; each fact names at least two outlets that reported it. Where only two independent sources agree, the card is marked so.",
   "phases": [
     {
       "key": "buildup",
@@ -29,16 +29,16 @@
       "courtId": "murdaugh-retrial",
       "trendKey": "murdaugh",
       "certainty": "confirmed",
-      "checked": "2026-12-16"
+      "checked": "2026-12-18"
     },
     {
       "phase": "spike",
       "title": "The Rodrigo Duterte ICC case",
-      "status": "TRIAL IN WINTER RECESS · 5 PROSECUTION WITNESSES HEARD · RESUMES JAN. 12, 2027",
-      "why": "Former Philippine President Rodrigo Duterte went on trial Nov. 30 at the International Criminal Court in The Hague, accused of crimes against humanity tied to the “war on drugs.” He pleaded not guilty. By Dec. 10, five prosecution witnesses had testified, the last two photojournalists Raffy Lerma and Vincent Go, GMA News reported. The court then broke for the year; hearings resume Jan. 12, 2027, GMA News and Politiko reported. He is presumed innocent until proven guilty.",
+      "status": "TRIAL IN WINTER RECESS · SHORTER HEARING DAYS FROM JAN. 12, 2027",
+      "why": "Former Philippine President Rodrigo Duterte went on trial Nov. 30 at the International Criminal Court in The Hague, accused of crimes against humanity tied to the “war on drugs.” He pleaded not guilty. By Dec. 10, five prosecution witnesses had testified, GMA News reported. The court then broke for the year. Hearings resume Jan. 12, 2027. On Dec. 17 the judges cut sitting days to four a week, with two 90-minute sessions each day, GMA News and Inquirer reported. He is presumed innocent until proven guilty.",
       "courtId": "duterte-trial-opening",
       "certainty": "confirmed",
-      "checked": "2026-12-16",
+      "checked": "2026-12-18",
       "sourceUrl": "https://www.icc-cpi.int/news/duterte-trial-opens-international-criminal-court",
       "sourceLabel": "ICC press release"
     },
@@ -46,13 +46,13 @@
       "phase": "buildup",
       "phaseLabel": "Expected to Rise — media coverage",
       "title": "The Lindsay Clancy case",
-      "status": "MISTRIAL · DOUBLE JEOPARDY APPEAL AT STATE HIGH COURT · STATE'S BRIEF DUE DEC. 17 · RETRIAL SET MARCH 29, 2027",
-      "why": "Her first trial ended in a mistrial in September 2026, which is not a verdict. On Dec. 3, her lawyers filed a brief asking the Massachusetts Supreme Judicial Court to dismiss the charges and bar a retrial, saying a holdout juror “hijacked” deliberations, ABC News, NBC Boston and WJAR reported. Prosecutors must answer by Dec. 17, and the court is expected to hear arguments in January 2027. The retrial is still set for March 29, 2027, with a status hearing on Dec. 30, Newsweek reported. She has pleaded not guilty and is presumed innocent.",
+      "status": "MISTRIAL · DOUBLE JEOPARDY APPEAL AT STATE HIGH COURT · STATE BRIEF WAS DUE DEC. 17 · RETRIAL SET MARCH 29, 2027",
+      "why": "Her first trial ended in a mistrial in September 2026, which is not a verdict. On Dec. 3, her lawyers filed a brief asking the Massachusetts Supreme Judicial Court to dismiss the charges and bar a retrial, ABC News, NBC Boston and WJAR reported. Prosecutors’ brief was due Dec. 17. WHDH reported on Dec. 18 that prosecutors had filed a 94-page brief. We have not found a second independent news report confirming that filing, and the high court has not ruled. On Dec. 18 her lawyers also asked a Plymouth judge for more crime-scene and discovery records, NBC Boston, WCVB and Boston 25 News reported. Arguments are set for Jan. 8, 2027. The retrial is still set for March 29, 2027, with a status hearing on Dec. 30. She has pleaded not guilty and is presumed innocent.",
       "explainer": "/post/lindsay-clancy-trial/",
       "courtId": "clancy-sjc-oral-argument-2027-01",
       "trendKey": "clancy",
       "certainty": "confirmed",
-      "checked": "2026-12-16"
+      "checked": "2026-12-18"
     },
     {
       "phase": "fade",
@@ -63,19 +63,18 @@
       "courtId": "smith-susan-second-parole-hearing",
       "trendKey": "smith",
       "certainty": "confirmed",
-      "checked": "2026-12-16"
+      "checked": "2026-12-18"
     },
     {
-      "phase": "buildup",
-      "phaseLabel": "Expected to Rise — media coverage",
+      "phase": "spike",
       "title": "The Richard Glossip case",
-      "status": "PLEADED GUILTY TO A LESSER CHARGE NOV. 12 · SENTENCING DEC. 17 AND 18",
-      "why": "On Nov. 12, 2026, Oklahoma prosecutors dropped the first-degree murder charge and Richard Glossip pleaded guilty to a lesser charge in the 1997 death of Barry Van Treese, CNN and The Intercept reported. The attorney general's office calls it accessory to murder; his defense calls it accessory after the fact. Sentencing is set for Dec. 17 and 18 in Oklahoma County, CNN and Radio Oklahoma News reported. The charge carries 5 to 45 years; his defense will ask for time served.",
+      "status": "SENTENCED DEC. 17 · 35 YEARS WITH CREDIT FOR TIME SERVED · WILL NOT RETURN TO PRISON",
+      "why": "Barry Van Treese was killed at an Oklahoma City motel in 1997. On Nov. 12, 2026, Richard Glossip pleaded guilty to accessory to first-degree murder. On Dec. 17, Judge Natalie Mai sentenced him to 35 years, gave him credit for time already served, and ordered probation, the Associated Press and the Oklahoma Attorney General reported. He will not return to prison under this sentence. Prosecutors had asked for 45 years.",
       "explainer": null,
       "courtId": "glossip-sentencing-2026-12-17",
       "trendKey": "glossip",
-      "certainty": "reported",
-      "checked": "2026-12-16"
+      "certainty": "confirmed",
+      "checked": "2026-12-18"
     },
     {
       "phase": "fade",
@@ -86,7 +85,7 @@
       "courtId": "rinderknecht-sentencing-2027-03-17",
       "trendKey": "rinderknecht",
       "certainty": "confirmed",
-      "checked": "2026-12-16"
+      "checked": "2026-12-18"
     },
     {
       "phase": "fade",
@@ -97,7 +96,7 @@
       "courtId": "dwain-hall-trial-2026-11-17",
       "trendKey": "hall",
       "certainty": "confirmed",
-      "checked": "2026-12-16"
+      "checked": "2026-12-18"
     },
     {
       "phase": "fade",
@@ -108,7 +107,7 @@
       "courtId": "kosowski-spencer-hearing",
       "trendKey": "kosowski",
       "certainty": "confirmed",
-      "checked": "2026-12-16"
+      "checked": "2026-12-18"
     },
     {
       "phase": "fade",
@@ -120,7 +119,7 @@
       "courtId": "bhatt-sentencing-2027-03-12",
       "trendKey": "bhatt",
       "certainty": "confirmed",
-      "checked": "2026-12-16"
+      "checked": "2026-12-18"
     },
     {
       "phase": "spike",
@@ -131,7 +130,7 @@
       "courtId": "kohberger-disqualification-hearing",
       "trendKey": "kohberger",
       "certainty": "confirmed",
-      "checked": "2026-12-16"
+      "checked": "2026-12-18"
     },
     {
       "phase": "fade",
@@ -145,7 +144,31 @@
       "sourceLabel": "State Attorney release",
       "trendKey": "bridegan",
       "certainty": "confirmed",
-      "checked": "2026-12-16"
+      "checked": "2026-12-18"
+    },
+    {
+      "phase": "spike",
+      "title": "The Luigi Mangione federal sentencing",
+      "status": "FEDERAL SENTENCE DEC. 18 · 425 MONTHS · STATE MURDER TRIAL STILL SET FEB. 9, 2027",
+      "why": "Brian Thompson, the UnitedHealthcare CEO, was shot and killed in Manhattan in December 2024. On Dec. 18, 2026, U.S. District Judge Margaret Garnett sentenced Luigi Mangione to 425 months in federal prison after his August guilty plea to federal stalking charges, NBC News and FOX 5 New York reported. That is 35 years and 5 months. The judge said the federal term should run at the same time as any later state sentence, FOX 5 New York and ABC7 New York reported. In the separate New York state case he has pleaded not guilty to murder and is presumed innocent. That trial stays set for Feb. 9, 2027.",
+      "explainer": null,
+      "courtId": "mangione-federal-sentencing",
+      "linkLabel": "Court date",
+      "certainty": "confirmed",
+      "checked": "2026-12-18"
+    },
+    {
+      "phase": "spike",
+      "title": "The Delphi murders: the Richard Allen appeal",
+      "status": "CONVICTIONS OVERTURNED DEC. 18 · NEW TRIAL ORDERED · PRESUMED INNOCENT",
+      "why": "Two teenage girls were killed near Delphi, Indiana, in February 2017. On Dec. 18, 2026, the Indiana Court of Appeals ruled 2-1 to overturn Richard Allen’s 2024 murder convictions and 130-year sentence and ordered a new trial, the Associated Press, WNDU and The Indiana Lawyer reported. The ruling is not an acquittal. Allen is presumed innocent. No new trial date has been announced.",
+      "explainer": null,
+      "courtId": "allen-appeal-argument",
+      "linkLabel": "Case status",
+      "sourceUrl": "https://apnews.com/article/richard-allen-murder-conviction-overturned-delphi-indiana-963cc3506f848d0b76663183a4bc49ac",
+      "sourceLabel": "Associated Press",
+      "certainty": "confirmed",
+      "checked": "2026-12-18"
     }
   ]
 }

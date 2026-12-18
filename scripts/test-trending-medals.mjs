@@ -448,6 +448,12 @@ test('newest Meta batch stays Unverified and does not count as a rise', async ()
   assert.equal(metaSignal(duterte).rising, false);
   for (const title of cards.cases.map((c) => c.title)) {
     const row = rowForTitle(byTitle, title);
+    if (!row) {
+      const missing = metaSignal(row);
+      assert.equal(missing.rising, false, title);
+      assert.equal(missing.inBatch, false, title);
+      continue;
+    }
     assert.equal(row.posts24h, 'Unverified', title);
     assert.equal(row.pctRise, 'Unverified', title);
     const sig = metaSignal(row);
@@ -610,7 +616,7 @@ test('a card phaseLabel overrides the shared phase tag without changing the phas
   assert.equal(rising[0].phaseLabel, 'Expected to Rise — media coverage');
 });
 
-test('Clancy and Glossip show the media-coverage tag; Bhatt shows the sentencing tag; Murdaugh stays Building up', () => {
+test('Clancy shows the media-coverage tag; Glossip is in the spotlight after sentencing; Bhatt shows the sentencing tag; Murdaugh stays Building up', () => {
   const byKey = Object.fromEntries(cards.cases.map((c) => [c.trendKey, c]));
   const catalog = Object.fromEntries(cards.phases.map((p) => [p.key, p.label]));
   const shown = (c) => c.phaseLabel || catalog[c.phase];
@@ -618,8 +624,9 @@ test('Clancy and Glossip show the media-coverage tag; Bhatt shows the sentencing
   const sentencingTag = 'Expected to Rise — prior to sentencing';
   assert.equal(byKey.clancy.phase, 'buildup');
   assert.equal(shown(byKey.clancy), mediaTag);
-  assert.equal(byKey.glossip.phase, 'buildup');
-  assert.equal(shown(byKey.glossip), mediaTag);
+  assert.equal(byKey.glossip.phase, 'spike');
+  assert.equal(byKey.glossip.phaseLabel, undefined);
+  assert.equal(shown(byKey.glossip), 'In the spotlight now');
   assert.equal(byKey.bhatt.phase, 'fade');
   assert.equal(shown(byKey.bhatt), sentencingTag);
   assert.equal(catalog.fade, 'Past the peak');
@@ -628,15 +635,19 @@ test('Clancy and Glossip show the media-coverage tag; Bhatt shows the sentencing
   assert.equal(shown(byKey.murdaugh), 'Building up');
   assert.equal(catalog.buildup, 'Building up');
   for (const c of cards.cases) {
-    if (c.trendKey === 'clancy' || c.trendKey === 'glossip' || c.trendKey === 'bhatt') continue;
+    if (c.trendKey === 'clancy' || c.trendKey === 'bhatt') continue;
     assert.equal(c.phaseLabel, undefined);
     assert.equal(shown(c), catalog[c.phase]);
   }
   const rising = risingFeed(rankCases(cards.cases, trends), trends, cards.updated, cards.phases);
   for (const row of rising) {
-    if (row.title === byKey.clancy.title || row.title === byKey.glossip.title) {
+    if (row.title === byKey.clancy.title) {
       assert.equal(row.phase, 'buildup');
       assert.equal(row.phaseLabel, mediaTag);
+    }
+    if (row.title === byKey.glossip.title) {
+      assert.equal(row.phase, 'spike');
+      assert.equal(row.phaseLabel, 'In the spotlight now');
     }
     if (row.title === byKey.bhatt.title) {
       assert.equal(row.phase, 'fade');
