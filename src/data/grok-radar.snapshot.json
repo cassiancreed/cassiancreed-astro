@@ -1,9 +1,9 @@
 {
-  "capturedAt": "2026-12-18T16:32:19Z",
+  "capturedAt": "2026-12-18T22:37:48Z",
   "sheetId": "1SvrivfHAm1RGYSWbFCmCZPazo7pUXlAsTkLSaZMmPyw",
   "gid": 221806935,
   "tab": "Grok Radar",
-  "note": "Newest Grok Radar batch on the sheet, 2026-12-18 05:58 PT. The sheet listed 7 rows: Richard Glossip twice and Lindsay Clancy twice, with identical numbers, and no row for Rodrigo Duterte, Tomasz Kosowski, Naresh Bhatt, Jared Bridegan, Dwain Hall, or Jonathan Rinderknecht. This file keeps one row per case that was present. A case with no row gets no X vote. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable.",
+  "note": "Newest Grok Radar batch on the sheet, re-read at 2026-12-18 2:37 p.m. PT, remains 2026-12-18 05:58 PT. The sheet listed 7 rows: Richard Glossip twice and Lindsay Clancy twice, with identical numbers, and no row for Rodrigo Duterte, Tomasz Kosowski, Naresh Bhatt, Jared Bridegan, Dwain Hall, or Jonathan Rinderknecht. This file keeps one row per case that was present. A case with no row gets no X vote. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable.",
   "rows": [
     { "date": "2026-12-18 05:58 PT", "case": "The Richard Glossip case", "posts24h": 177, "avg7": 28.14, "pctRise": 528.9, "topPostId": "2133706763065037006", "topPostViews": 117452, "rank": 1 },
     { "date": "2026-12-18 05:58 PT", "case": "The Idaho student murders: the Bryan Kohberger case", "posts24h": 35, "avg7": 25.29, "pctRise": 38.4, "topPostId": "2133720017313427904", "topPostViews": 6634, "rank": 3 },
