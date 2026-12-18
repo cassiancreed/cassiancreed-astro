@@ -2,6 +2,7 @@
 // scheduled proceedings. Past rows come from completed calendar entries and the
 // court-calendar archive. Links stay on routes this site already publishes.
 import { parseCourtCalendar } from './court-calendar-parser.mjs';
+import { buildCaseSummaryCards } from './case-summary-cards.mjs';
 
 const SPECIAL_PAGES = [
   { match: (name) => name.includes('luigi mangione'), href: '/case-summaries/luigi-mangione/', name: 'Luigi Mangione' },
@@ -38,7 +39,7 @@ function pastHref(row, source) {
   return `${base}#${row.id}`;
 }
 
-export function buildCaseSummaryIndex(liveTsv, archiveTsv, today = new Date().toISOString().slice(0, 10)) {
+export function buildCaseSummaryIndex(liveTsv, archiveTsv, today = new Date().toISOString().slice(0, 10), trendingCases = []) {
   const live = parseCourtCalendar(liveTsv);
   const archive = parseCourtCalendar(archiveTsv);
 
@@ -77,7 +78,7 @@ export function buildCaseSummaryIndex(liveTsv, archiveTsv, today = new Date().to
     .sort((a, b) => b.sort.localeCompare(a.sort) || a.name.localeCompare(b.name))
     .map(({ name, href, date }) => ({ name, href, date }));
 
-  return { active, past };
+  return { active: buildCaseSummaryCards(active, trendingCases), past };
 }
 
 function addPast(groups, row, source) {

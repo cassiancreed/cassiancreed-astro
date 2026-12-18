@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import CaptureBlock from '../components/CaptureBlock.astro';
 import { pageSchema } from '../utils/page-schema.mjs';
+import { gitLastmod } from '../utils/search-index.mjs';
+import { formatCalendarDate } from '../data/court-calendar-parser.mjs';
 
 const description = 'Free weekly court calendar and breaking hearing alerts when a date, time, or place changes.';
 const jsonld = pageSchema({
@@ -12,9 +14,13 @@ const jsonld = pageSchema({
   path: '/free-updates/',
   source: 'src/pages/free-updates.astro',
 });
+// Visible freshness line uses the same git last-modified date as JSON-LD.
+const updatesUpdatedISO = gitLastmod('src/pages/free-updates.astro');
+const updatesUpdatedText = updatesUpdatedISO ? formatCalendarDate(updatesUpdatedISO) : '';
 ---
 <Base title="Free Updates" description={description} jsonld={jsonld}>
   <section class="wrap free-updates">
+    {updatesUpdatedText && <p class="evidence evidence--accent free-updates__updated">Updated {updatesUpdatedText}</p>}
     <h1>Free updates</h1>
     <p>Free weekly court calendar and breaking hearing alerts.</p>
     <CaptureBlock
@@ -28,6 +34,7 @@ const jsonld = pageSchema({
 
 <style>
   .free-updates { max-width: 720px; padding-block: 2.5rem 4rem; }
+  .free-updates__updated { margin: 0 0 .65rem; }
   .free-updates h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 0 0 .6rem; }
-  .free-updates > p { margin: 0 0 1.25rem; color: var(--ink-2); max-width: 42rem; }
+  .free-updates > p:not(.free-updates__updated) { margin: 0 0 1.25rem; color: var(--ink-2); max-width: 42rem; }
 </style>

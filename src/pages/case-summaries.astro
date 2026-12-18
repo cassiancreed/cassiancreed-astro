@@ -4,8 +4,12 @@ import { pageSchema } from '../utils/page-schema.mjs';
 import liveTsv from '../data/court-calendar.tsv?raw';
 import archiveTsv from '../data/court-calendar-archive.tsv?raw';
 import { buildCaseSummaryIndex } from '../data/case-summaries.mjs';
+import trending from '../data/trending.json';
+import { gitLastmod } from '../utils/search-index.mjs';
+import { formatCalendarDate } from '../data/court-calendar-parser.mjs';
+import '../styles/calendar-explainer-links.css';
 
-const { active, past } = buildCaseSummaryIndex(liveTsv, archiveTsv);
+const { active, past } = buildCaseSummaryIndex(liveTsv, archiveTsv, undefined, trending.cases);
 const description = 'Active cases we follow, each with its next date, and a search of older cases.';
 const jsonld = pageSchema({
   type: 'CollectionPage',
@@ -16,17 +20,40 @@ const jsonld = pageSchema({
   source: 'src/pages/case-summaries.astro',
 });
 const pastJson = JSON.stringify(past).replace(/</g, '\\u003c');
+// Visible freshness line uses the same git last-modified date as JSON-LD.
+const summariesUpdatedISO = gitLastmod('src/pages/case-summaries.astro');
+const summariesUpdatedText = summariesUpdatedISO ? formatCalendarDate(summariesUpdatedISO) : '';
 ---
 <Base title="Case Summaries" description={description} jsonld={jsonld}>
   <div class="wrap case-index">
+    {summariesUpdatedText && <p class="evidence evidence--accent case-index__updated">Updated {summariesUpdatedText}</p>}
     <h1>Active cases</h1>
     <ul class="case-index__active">
       {active.map((row) => (
-        <li>
-          <a href={row.href}>
+        <li class="case-index__card">
+          <a class="case-index__heading" href={row.href}>
             <span class="case-index__name">{row.name}</span>
             <span class="case-index__date">{row.date}</span>
           </a>
+          <ul class="case-index__bullets">
+            {row.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+          {(row.freeHref || row.paid) && (
+            <p class="case-index__links">
+              {row.freeHref && (
+                <a class="calendar-resource" data-link-type="free" href={row.freeHref}>
+                  <span class="calendar-badge" data-link-type="free">FREE</span>
+                  <span>Read the free explainer</span>
+                </a>
+              )}
+              {row.paid && (
+                <a class="calendar-resource" data-link-type="paid" href={row.paid.href} target="_blank" rel="noopener noreferrer" data-book-key={row.paid.bookKey} data-cta-placement="case_summaries_card">
+                  <span class="calendar-badge" data-link-type="paid">$1.99 GUIDE</span>
+                  <span>{row.paid.label}</span>
+                </a>
+              )}
+            </p>
+          )}
         </li>
       ))}
     </ul>
@@ -92,15 +119,21 @@ const pastJson = JSON.stringify(past).replace(/</g, '\\u003c');
 
 <style>
   .case-index { max-width: 760px; padding-block: 2rem 3.5rem; }
+  .case-index__updated { margin: 0 0 .65rem; }
   .case-index h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; margin: 0 0 1rem; }
   .case-index__active, .case-index__results { list-style: none; margin: 0; padding: 0; }
-  .case-index__active a, .case-index__results a {
+  .case-index__card { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .case-index__heading, .case-index__results :global(a) {
     display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-    padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none;
+    color: var(--ink); text-decoration: none;
   }
+  .case-index__results :global(a) { padding: 11px 0; border-bottom: 1px solid var(--line); }
   .case-index__name { min-width: 0; }
-  .case-index__active a:hover .case-index__name, .case-index__results a:hover .case-index__name { text-decoration: underline; text-underline-offset: 3px; }
-  .case-index__date { flex: 0 0 auto; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .case-index__heading:hover .case-index__name, .case-index__results :global(a:hover) .case-index__name { text-decoration: underline; text-underline-offset: 3px; }
+  .case-index__date, .case-index__results :global(.case-index__date) { flex: 0 0 auto; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .case-index__bullets { margin: 10px 0 0; padding-left: 1.15rem; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+  .case-index__bullets li { margin: 0.25rem 0; }
+  .case-index__links { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 10px 0 0; }
   .case-index__search { margin-top: 2.25rem; }
   .case-index__search label { display: block; margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
   #case-search { scroll-margin-top: 96px; width: 100%; min-height: 48px; background: var(--bg-2); border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 12px 14px; color: var(--ink); font: inherit; font-size: 16px; }
@@ -108,6 +141,6 @@ const pastJson = JSON.stringify(past).replace(/</g, '\\u003c');
   .case-index__results { margin-top: 8px; }
   .case-index__empty { margin: 10px 0 0; color: var(--ink-3); font-size: 15px; }
   @media (max-width: 560px) {
-    .case-index__active a, .case-index__results a { flex-direction: column; gap: 2px; align-items: flex-start; }
+    .case-index__heading, .case-index__results :global(a) { flex-direction: column; gap: 2px; align-items: flex-start; }
   }
 </style>
