@@ -44,6 +44,14 @@ const pageUpdatedISO = newestDataISO;
 const stampText = chartIsStale
   ? `Data as of ${trends.asOfText}. The search chart is more than 2 days old. Case cards last checked ${data.updatedText}.`
   : `Updated through ${trends.asOfText} (newest full day of search data). Case cards last checked ${data.updatedText}.`;
+const fullDayShort = (() => {
+  const iso = String(trends.lastFullDay || trends.asOf || '');
+  const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return trends.asOfText;
+  const months = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+  return `${months[Number(match[2]) - 1]} ${Number(match[3])}`;
+})();
+const chartLagNote = `Search charts run one day behind (through ${fullDayShort}) because we wait for each full day of search data to close — giving you the clearest, most accurate picture instead of half-day guesses.`;
 const colors = ['#e0563b', '#6aa9ff', '#e6c04a', '#7bd88f', '#c792ea'];
 
 function accentOf(hero, move) {
@@ -175,7 +183,8 @@ const jsonld = {
 ---
 <Base title="Trending cases — Cassian Creed" description="Most searched right now is the biggest U.S. search totals. Fastest rising is the 4-source hybrid. Each card links to its court date." jsonld={jsonld}>
   <section class="hero wrap">
-    <p class="trend-updated"><time datetime={trends.refreshedAt}>Updated {trends.refreshedText}</time></p>
+    <p class="trend-updated"><time datetime={data.updated}>Updated {data.updatedText}</time></p>
+    <p class="trend-chart-lag">{chartLagNote}</p>
     <p class="evidence evidence--accent">Trending Now</p>
     <h1>Cases right now</h1>
     <p class="trend-kicker">What is rising, and what the most people are searching.</p>
@@ -264,8 +273,9 @@ const jsonld = {
     .trend-legend{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink-2)}
     .trend-legend em{color:var(--ink-3);font-style:normal;font-size:12px}
     .trend-key{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
-    .trend-updated{margin:4px 0 16px;padding:16px 18px;background:var(--bg-2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+    .trend-updated{margin:4px 0 10px;padding:16px 18px;background:var(--bg-2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
     .trend-updated time{font:inherit;color:inherit}
+    .trend-chart-lag{margin:0 0 16px;color:var(--ink-2);font-size:16px;line-height:1.5;max-width:68ch}
     .trend-kicker{color:var(--ink-2);font-size:18px;margin:12px 0 0}
     .trend-lede{color:var(--ink-2);max-width:62ch;font-size:18px;margin:10px 0 0}
     .trend-phase{padding-top:6px}
