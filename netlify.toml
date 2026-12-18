@@ -233,3 +233,15 @@
   to = "/books/"
   status = 301
   force = true
+
+# Short link: cassiancreed.com/mangione -> the Luigi Mangione court-dates page.
+# Same paired 301 shape as /gilson (no trailing slash and with trailing slash).
+[[redirects]]
+  from = "/mangione"
+  to = "/court-dates/luigi-mangione/"
+  status = 301
+
+[[redirects]]
+  from = "/mangione/"
+  to = "/court-dates/luigi-mangione/"
+  status = 301
