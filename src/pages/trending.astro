@@ -1,48 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
+import TrendCaseCard from '../components/TrendCaseCard.astro';
 import data from '../data/trending.json';
 import trends from '../data/trends.json';
-import CertaintyBadge from '../components/CertaintyBadge.astro';
 import CertaintyLegend from '../components/CertaintyLegend.astro';
 import snapshot from '../data/grok-radar.snapshot.json';
 import metaSnapshot from '../data/meta-radar.snapshot.json';
-import { rankCases, rankByFollowing, MEDALS, MEDAL_ICON, sincePeakFor } from '../data/trending-rank.mjs';
+import { rankCases, rankTrendingHybrid, HYBRID_SOURCE_LABEL, MEDALS, MEDAL_ICON, sincePeakFor, caseSignals, spikeAsOfDate, TOP_CASES_LIMIT } from '../data/trending-rank.mjs';
 import { peakDayMove } from '../data/trending-live.mjs';
 import { loadHybridExternal } from '../data/trending-signals.mjs';
-// JOB 234-1211: rankCases is still the Google Trends order used by the medals feed.
-// The Top cases grid uses rankByFollowing: Grok Radar 7-day average posts (avg7).
-// JOB 493: each card shows the current value versus its previous peak, then the daily move.
-// Those figures are painted here as the fallback. The client script below replaces them
-// from the live medals feed when that fetch succeeds.
+// Most searched right now: Google Trends search volume only (rankCases, shared 7-day average),
+// including cases whose percent is down.
+// Fastest rising: fastest gainers only, the 4-source hybrid (Google Trends, Grok Radar / X posts, news, Meta Radar).
+// JOB 493: vs-peak and the 1-day move are painted here. The client script replaces
+// them from the live medals feed when that row is still on the 0–100 scale.
+const external = await loadHybridExternal(data.cases, trends, { snapshot, metaSnapshot });
 const searchRanked = rankCases(data.cases, trends);
 const searchByTitle = new Map(searchRanked.map((c) => [c.title, c]));
-// Order is biggest-following. Search avg7, scale, and the peak series stay on the card.
-const ranked = rankByFollowing(data.cases, snapshot.rows).map((c) => {
-  const search = searchByTitle.get(c.title);
-  return search ? { ...search, rank: c.rank, followingAvg7: c.followingAvg7 } : c;
-});
-const external = await loadHybridExternal(data.cases, trends, { snapshot, metaSnapshot });
-const moveByTitle = new Map(ranked.map((c) => [c.title, peakDayMove(sincePeakFor(c, trends, external))]));
-const followingAsOf = snapshot.rows?.[0]?.date || snapshot.capturedAt || '';
+const topCases = searchRanked.filter((c) => c.scale === 'shared').slice(0, TOP_CASES_LIMIT);
+const trendingRows = rankTrendingHybrid(searchRanked, trends, data.updated, data.phases, external, { asOf: spikeAsOfDate(trends.lastFullDay || trends.asOf) });
 const phaseOf = Object.fromEntries(data.phases.map((ph) => [ph.key, ph]));
-// Shared phase labels stay on the catalog. A card may set phaseLabel to change only its tag.
 const phaseLabelOf = (c) => c.phaseLabel || phaseOf[c.phase]?.label;
+const phaseBlurbOf = (c) => phaseOf[c.phase]?.blurb || '';
 
 const W = 560, H = 150, PL = 30, PR = 10, PT = 10, PB = 22;
 const n = trends.days.length;
 const px = (i) => PL + (i * (W - PL - PR)) / (n - 1);
 const py = (v) => PT + (1 - v / 100) * (H - PT - PB);
 const line = (vals) => vals.map((v, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)} ${py(v).toFixed(1)}`).join(' ');
-// Weekly ticks from the first day; drop a weekly tick that would crowd the last day's label.
 const ticks = [...[0, 7, 14, 21, 28].filter((t) => t < n - 1 - 4), n - 1];
-// First label hangs right, last label hangs left, so neither is cut off at the chart edge.
 const tickAnchor = (t) => (t === 0 ? 'start' : t === n - 1 ? 'end' : 'middle');
+const guides = [0, 50, 100].map((g) => ({ y: Number(py(g).toFixed(1)), label: String(g) }));
+const tickMarks = ticks.map((t) => ({ x: Number(px(t).toFixed(1)), label: trends.days[t], anchor: tickAnchor(t) }));
+const comboGuides = [0, 25, 50, 75, 100];
 const lastWeekAvg = (vals) => Math.round(vals.slice(-7).reduce((a, b) => a + b, 0) / 7);
 const peakDay = (vals) => trends.days[vals.indexOf(Math.max(...vals))];
-// Order 1 (2026-11-27): the page stamp reads the newest data time on the page
-// (chart or case cards), and says which part was checked when.
-// Stamp rule (Dec 2, 2026): the page shows the date of the newest DATA, never just the run time.
-// If the chart's last full day is more than 2 days older than the refresh, say "Data as of <date>" in plain words.
 const dayNum = (iso) => Date.parse(String(iso) + 'T00:00:00Z') / 86400000;
 const chartLag = dayNum(trends.refreshedAt || trends.asOf) - dayNum(trends.lastFullDay);
 const chartIsStale = chartLag > 2;
@@ -52,22 +44,191 @@ const stampText = chartIsStale
   ? `Data as of ${trends.asOfText}. The search chart is more than 2 days old. Case cards last checked ${data.updatedText}.`
   : `Updated through ${trends.asOfText} (newest full day of search data). Case cards last checked ${data.updatedText}.`;
 const colors = ['#e0563b', '#6aa9ff', '#e6c04a', '#7bd88f', '#c792ea'];
+
+const formatPct = (n) => {
+  const body = Math.abs(n).toFixed(1);
+  if (n > 0) return `+${body}%`;
+  if (n < 0) return `−${body}%`;
+  return '0.0%';
+};
+
+function heroFor(sig, c) {
+  const options = [];
+  const add = (n, label, detail) => {
+    if (!Number.isFinite(n)) return;
+    options.push({
+      kind: 'pct',
+      n,
+      label,
+      detail,
+      text: formatPct(n),
+      state: n > 0 ? 'up' : n < 0 ? 'down' : 'flat',
+    });
+  };
+  const trendsPct = sig?.googleTrends;
+  if (trendsPct?.pctUnstable !== true) add(trendsPct?.pctRise, 'Google Trends', 'Google Trends percent change, last 3 full days versus the 7 days before them.');
+  const grok = sig?.grokRadar;
+  if (grok?.pctUnstable !== true) {
+    const posts = grok?.posts24h;
+    const label = Number.isFinite(posts) ? `X posts · ${posts} in 24h` : 'X posts';
+    const detail = Number.isFinite(posts)
+      ? `Grok Radar percent change in X posts. ${posts} posts in 24 hours.`
+      : 'Grok Radar percent change in X posts.';
+    add(grok?.pctRise, label, detail);
+  }
+  const meta = sig?.metaRadar;
+  if (meta?.pctRiseAvailable && meta?.pctUnstable !== true) add(meta?.pctRise, 'Meta Radar', 'Meta Radar percent change.');
+  if (options.length) {
+    options.sort((a, b) => Math.abs(b.n) - Math.abs(a.n) || b.n - a.n);
+    return options[0];
+  }
+  if (c.scale && c.scale !== 'none' && Number.isFinite(c.avg7)) {
+    return {
+      kind: 'avg',
+      n: c.avg7,
+      label: '7-day search',
+      detail: 'Google Trends 7-day average. On the shared chart, 100 is the peak across these cases.',
+      text: String(c.avg7),
+      state: 'flat',
+    };
+  }
+  return null;
+}
+
+function accentOf(hero, move) {
+  if (hero?.kind === 'pct' && (hero.state === 'up' || hero.state === 'down')) return hero.state;
+  if (move?.dayText?.startsWith('↑')) return 'up';
+  if (move?.dayText?.startsWith('↓')) return 'down';
+  return 'flat';
+}
+
+function quietSlot(vals) {
+  const rw = 270, rh = 112, chipW = 148, chipH = 42;
+  const vw = chipW / rw * W;
+  const vh = chipH / rh * H;
+  const top = 4 / rh * H;
+  const bottomInset = 18 / rh * H;
+  const yTop0 = top;
+  const yTop1 = top + vh;
+  const yBot1 = H - bottomInset;
+  const yBot0 = yBot1 - vh;
+  const rightX1 = W - (6 / rw * W);
+  const cols = [
+    { name: 'left', x0: W * 0.08, x1: W * 0.08 + vw },
+    { name: 'center', x0: W / 2 - vw / 2, x1: W / 2 + vw / 2 },
+    { name: 'right', x0: rightX1 - vw, x1: rightX1 },
+  ];
+  const rects = cols.flatMap((c) => [
+    { slot: c.name, x0: c.x0, x1: c.x1, y0: yTop0, y1: yTop1 },
+    { slot: `bottom-${c.name}`, x0: c.x0, x1: c.x1, y0: yBot0, y1: yBot1 },
+  ]);
+  const pts = vals.map((v, i) => [px(i), py(Number(v) || 0)]);
+  let best = { slot: 'right', score: -Infinity };
+  for (const r of rects) {
+    let minD = Infinity;
+    let hits = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [ax, ay] = pts[i];
+      const [bx, by] = pts[i + 1];
+      for (let s = 0; s <= 16; s++) {
+        const t = s / 16;
+        const x = ax + (bx - ax) * t;
+        const y = ay + (by - ay) * t;
+        const dx = x < r.x0 ? r.x0 - x : x > r.x1 ? x - r.x1 : 0;
+        const dy = y < r.y0 ? r.y0 - y : y > r.y1 ? y - r.y1 : 0;
+        const d = Math.hypot(dx, dy);
+        if (d === 0) hits += 1;
+        if (d < minD) minD = d;
+      }
+    }
+    const score = hits === 0 ? 1000 + minD : -hits;
+    if (score > best.score) best = { slot: r.slot, score };
+  }
+  return best.slot;
+}
+
+function sparkPath(vals) {
+  const sw = 160, sh = 36, pad = 2;
+  const count = vals.length;
+  const x = (i) => pad + (i * (sw - pad * 2)) / (count - 1);
+  const y = (v) => pad + (1 - Math.min(100, Math.max(0, Number(v) || 0)) / 100) * (sh - pad * 2);
+  return vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+}
+
+function present(c, { prominent, listRank, medals }) {
+  const sig = caseSignals(c, trends, external);
+  const hero = heroFor(sig, c);
+  const delta = sincePeakFor(c, trends, external, sig);
+  const move = peakDayMove(delta);
+  const series = c.trendKey && trends.solo?.[c.trendKey] ? trends.solo[c.trendKey] : null;
+  const avgText = c.scale && c.scale !== 'none' && Number.isFinite(c.avg7) ? String(c.avg7) : null;
+  return {
+    prominent,
+    accent: accentOf(hero, move),
+    medal: medals && listRank <= 3 ? MEDALS[listRank - 1] : null,
+    medalIcon: medals && listRank <= 3 ? MEDAL_ICON[MEDALS[listRank - 1]] : null,
+    listRank,
+    phase: phaseLabelOf(c) || '',
+    phaseBlurb: phaseBlurbOf(c),
+    title: c.title,
+    explainer: c.explainer || null,
+    status: c.status,
+    why: c.why,
+    courtId: c.courtId,
+    linkLabel: c.linkLabel || '',
+    sourceUrl: c.sourceUrl || null,
+    sourceLabel: c.sourceLabel || '',
+    certainty: c.certainty || 'unconfirmed',
+    checked: c.checked || data.updated,
+    hero,
+    avgText,
+    move,
+    hasChart: Boolean(series),
+    line: series ? line(series) : '',
+    spark: series ? sparkPath(series) : '',
+    slot: series ? quietSlot(series) : 'right',
+    seriesName: (c.trendKey && trends.caseNames?.[c.trendKey]) || c.title,
+    peakWhen: series ? peakDay(series) : '',
+    asOf: trends.asOf,
+  };
+}
+
+const trendingCards = trendingRows.map((row, i) => {
+  const base = searchByTitle.get(row.title) || {};
+  return present({
+    ...base,
+    ...row,
+    trendKey: base.trendKey,
+    why: base.why,
+    explainer: base.explainer,
+    courtId: base.courtId,
+    linkLabel: base.linkLabel,
+    sourceUrl: base.sourceUrl,
+    sourceLabel: base.sourceLabel,
+    certainty: base.certainty,
+    status: base.status || row.status,
+    phase: row.phase || base.phase,
+    phaseLabel: row.phaseLabel || base.phaseLabel,
+  }, { prominent: true, listRank: i + 1, medals: false });
+});
+const risingCards = topCases.map((c, i) => present(c, { prominent: false, listRank: i + 1, medals: true }));
+
 const jsonld = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Top cases — Cassian Creed",
-  "description": "The five biggest-following true-crime cases, each linked to its court date. Search interest is charted separately.",
+  "name": "Trending cases — Cassian Creed",
+  "description": "Most searched right now is the biggest U.S. search totals. Fastest rising is the 4-source hybrid.",
   "dateModified": pageUpdatedISO,
   "url": "https://cassiancreed.com/trending/"
 };
 ---
-<Base title="Top cases — Cassian Creed" description="The five biggest-following true-crime cases, each linked to its court date. Search interest is charted separately." jsonld={jsonld}>
+<Base title="Trending cases — Cassian Creed" description="Most searched right now is the biggest U.S. search totals. Fastest rising is the 4-source hybrid. Each card links to its court date." jsonld={jsonld}>
   <section class="hero wrap">
     <p class="trend-updated"><time datetime={trends.refreshedAt}>Updated {trends.refreshedText}</time></p>
     <p class="evidence evidence--accent">Trending Now</p>
-    <h1>Top cases</h1>
-    <p class="trend-kicker">The cases everyone's following.</p>
-    <p class="trend-lede">The cases getting attention right now, grouped by where each one is in its news cycle. <strong>Trending is not guilt:</strong> a case on this list is getting attention; that says nothing about who did what. Each one links to its court date, and to our victim-first case file where we have one.</p>
+    <h1>Cases right now</h1>
+    <p class="trend-kicker">What is rising, and what the most people are searching.</p>
+    <p class="trend-lede">Two lists. <strong>Most searched right now</strong> is who the most people are searching, even when that percent is down. <strong>Fastest rising</strong> is the fastest gainers on the 4-source hybrid. <strong>A place on either list is not guilt:</strong> it says where attention is, not who did what. Each card links to its court date, and to our victim-first case file where we have one.</p>
     <p class="trend-stamp"><span id="trend-stamp" data-last-day={trends.lastFullDay} data-last-text={trends.asOfText} data-cards={data.updatedText}>{stampText}</span> {data.method}</p>
     <script is:inline>
       (function () {
@@ -82,50 +243,40 @@ const jsonld = {
     </script>
   </section>
 
-
   <div class="wrap"><CertaintyLegend /></div>
 
-  <section class="wrap trend-combo">
-    <h2 class="trend-combo__title">Who is rising right now</h2>
-    <p class="trend-chart__cap">Search interest, U.S., last 30 days (Google Trends, 100 = peak). Five cases with the most search interest in the past 7 days, on one shared scale. Last full day {trends.asOfText}. {trends.note}</p>
-    <svg class="trend-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Line chart of Google Trends search interest in the U.S. over the last 30 days for five cases">
-      {[0, 25, 50, 75, 100].map((g) => (<g><line x1={PL} x2={W - PR} y1={py(g)} y2={py(g)} class="trend-grid-line" /><text x={PL - 4} y={py(g) + 3} class="trend-axis" text-anchor="end">{g}</text></g>))}
-      {ticks.map((t) => (<text x={px(t)} y={H - 6} class="trend-axis" text-anchor={tickAnchor(t)}>{trends.days[t]}</text>))}
-      {trends.top5.map((k, i) => (<path d={line(trends.shared[k])} fill="none" stroke={colors[i]} stroke-width="2" stroke-linejoin="round" />))}
-    </svg>
-    <ul class="trend-legend">
-      {trends.top5.map((k, i) => (<li><span class="trend-key" style={`background:${colors[i]}`}></span>{trends.caseNames[k]} <em>(7-day average {lastWeekAvg(trends.shared[k])})</em></li>))}
-    </ul>
+  <section class="wrap trend-phase">
+    <p class="trend-phase__name">Most searched right now</p>
+    <h2 class="trend-phase__title">Most people searching</h2>
+    <p class="trend-phase__blurb">Ranked by Google Trends search volume only: the 7-day average on one shared U.S. scale. A case stays here when its percent is down. This order is not the X post count. The chart compares these five. Each card’s own graph uses that case’s scale, where 100 is its own peak.</p>
+    <div class="trend-combo">
+      <h3 class="trend-combo__title">Search, last 30 days</h3>
+      <p class="trend-chart__cap">Search interest, U.S., last 30 days (Google Trends, 100 = peak). Five cases with the most search interest in the past 7 days, on one shared scale. Last full day {trends.asOfText}. {trends.note}</p>
+      <svg class="trend-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Line chart of Google Trends search interest in the U.S. over the last 30 days for five cases">
+        {comboGuides.map((g) => (<g><line x1={PL} x2={W - PR} y1={py(g)} y2={py(g)} class="trend-grid-line" /><text x={PL - 4} y={py(g) + 3} class="trend-axis" text-anchor="end">{g}</text></g>))}
+        {ticks.map((t) => (<text x={px(t)} y={H - 6} class="trend-axis" text-anchor={tickAnchor(t)}>{trends.days[t]}</text>))}
+        {trends.top5.map((k, i) => (<path d={line(trends.shared[k])} fill="none" stroke={colors[i]} stroke-width="2" stroke-linejoin="round" />))}
+      </svg>
+      <ul class="trend-legend">
+        {trends.top5.map((k, i) => (<li><span class="trend-key" style={`background:${colors[i]}`}></span>{trends.caseNames[k]} <em>(7-day average {lastWeekAvg(trends.shared[k])})</em></li>))}
+      </ul>
+    </div>
+    <ol class="trend-grid">
+      {risingCards.map((card) => <TrendCaseCard card={card} guides={guides} tickMarks={tickMarks} />)}
+    </ol>
   </section>
 
-  <section class="wrap trend-phase">
-    <p class="trend-phase__name">Top cases</p>
-    <h2 class="trend-phase__title">Ranked by searches this week</h2>
-    <p class="trend-phase__blurb">These five are the biggest-following cases, ordered by the 7-day average of posts on X (Grok Radar{followingAsOf ? `, ${followingAsOf}` : ''}). That order is separate from U.S. search volume. The chart above is the search comparison. Each card still shows its search average, how far the current reading sits from its previous peak, and whether it moved up, down, or held since the previous day. Each card&rsquo;s tag says where the case is in its news cycle: {data.phases.map((ph) => ph.label).join(', ')}.</p>
-    <ol class="trend-grid">
-      {ranked.map((c, i) => {
-        const move = moveByTitle.get(c.title);
-        return (
-        <li class={`trend-card${i < 3 ? ` trend-card--${MEDALS[i]}` : ''}`}>
-          <p class="trend-card__rank">{i < 3 && <span class="trend-card__medal" role="img" aria-label={`${MEDALS[i]} medal`}>{MEDAL_ICON[MEDALS[i]]}</span>} #{c.rank}{c.scale !== 'none' && <> &middot; 7-day average {c.avg7}{c.scale === 'solo' ? ' (own scale)' : ''}</>} {move && <span class="trend-card__delta" data-trend-move data-trend-title={c.title} data-sr-peak={move.srPeak} data-sr-day={move.srDay} data-title-peak={move.titlePeak} data-title-day={move.titleDay} title={move.title}><span aria-hidden="true"><span data-peak class={`trend-card__peak trend-card__peak--${move.state}`}>{move.peakText}</span><span data-day class="trend-card__day">{move.dayText}</span></span><span class="sr-only" data-sr>{move.sr}</span></span>} {phaseOf[c.phase] && <span class={`trend-card__phase trend-card__phase--${c.phase}`} title={phaseOf[c.phase].blurb}>{phaseLabelOf(c)}</span>}</p>
-          {c.trendKey && trends.solo[c.trendKey] && (
-            <figure class="trend-chart">
-              <svg class="trend-svg trend-svg--sm" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Search interest in ${trends.caseNames[c.trendKey]}, U.S., last 30 days. Peak on ${peakDay(trends.solo[c.trendKey])}.`}>
-                {[0, 50, 100].map((g) => (<g><line x1={PL} x2={W - PR} y1={py(g)} y2={py(g)} class="trend-grid-line" /><text x={PL - 4} y={py(g) + 3} class="trend-axis" text-anchor="end">{g}</text></g>))}
-                {ticks.map((t) => (<text x={px(t)} y={H - 6} class="trend-axis" text-anchor={tickAnchor(t)}>{trends.days[t]}</text>))}
-                <path d={line(trends.solo[c.trendKey])} fill="none" stroke="#e0563b" stroke-width="2" stroke-linejoin="round" />
-              </svg>
-              <figcaption>Search interest, U.S., last 30 days (Google Trends; 100 = this case&rsquo;s own peak, {peakDay(trends.solo[c.trendKey])}). Last full day {trends.asOf}.</figcaption>
-            </figure>
-          )}
-          <span class="trend-card__status">{c.status}</span> <CertaintyBadge level={c.certainty || 'unconfirmed'} checked={c.checked || data.updated} />
-          <h3 class="trend-card__title">{c.explainer ? <a href={c.explainer}>{c.title}</a> : c.title}</h3>
-          <p class="trend-card__why">{c.why}</p>
-          <p class="trend-card__links">{c.explainer && <a class="trend-card__cta" href={c.explainer}>Read the case file &rarr;</a>} <a class="trend-card__cta" href={`/court-calendar/#${c.courtId}`}>{c.linkLabel || "Court date"} &rarr;</a> {c.sourceUrl && <a class="trend-card__cta" href={c.sourceUrl} rel="noopener">{c.sourceLabel || "Official source"} &rarr;</a>}</p>
-        </li>
-        );
-      })}
-    </ol>
+  <section class="wrap trend-phase trend-phase--top">
+    <p class="trend-phase__name">Fastest rising</p>
+    <h2 class="trend-phase__title">Fastest gainers</h2>
+    <p class="trend-phase__blurb">Ranked by the 4-source hybrid: {HYBRID_SOURCE_LABEL}. X posts are the Grok Radar 24-hour count and percent change. News story counts are the fourth measured signal with Google Trends, X posts, and Meta Radar. Only cases whose agreeing signals are up are listed, ordered by how many signals agree, then by the average percent change. The number at the top of a card is the largest of those real percents.</p>
+    {trendingCards.length ? (
+      <ol class="trend-grid trend-grid--top">
+        {trendingCards.map((card) => <TrendCaseCard card={card} guides={guides} tickMarks={tickMarks} />)}
+      </ol>
+    ) : (
+      <p class="trend-phase__blurb">No case currently has two rising signals with an upward percent.</p>
+    )}
     <script>
       import { applyLiveTrendMoves } from '../data/trending-live.mjs';
       applyLiveTrendMoves();
@@ -150,11 +301,13 @@ const jsonld = {
   </section>
 
   <style>
-    .trend-combo{padding:10px 0 6px}
-    .trend-combo__title{font-family:var(--serif);font-weight:600;font-size:26px;margin:14px 0 4px}
+    .trend-combo{padding:4px 0 8px}
+    .trend-combo__title{font-family:var(--serif);font-weight:600;font-size:22px;margin:8px 0 4px}
     .trend-chart__cap,.trend-chart figcaption{color:var(--ink-3);font-size:13px;margin:4px 0 8px;max-width:70ch}
-    .trend-chart{margin:0 0 12px}
+    .trend-chart{margin:0 0 8px}
+    .trend-chart__plot{position:relative}
     .trend-svg{width:100%;height:auto;display:block;background:var(--bg-2);border:1px solid var(--line);border-radius:8px}
+    .trend-svg--sm{height:112px}
     .trend-grid-line{stroke:var(--line);stroke-width:1}
     .trend-axis{fill:var(--ink-3);font-size:9px;font-family:var(--mono)}
     .trend-legend{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink-2)}
@@ -165,32 +318,50 @@ const jsonld = {
     .trend-kicker{color:var(--ink-2);font-size:18px;margin:12px 0 0}
     .trend-lede{color:var(--ink-2);max-width:62ch;font-size:18px;margin:10px 0 0}
     .trend-phase{padding-top:6px}
-    .trend-phase__name{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.4vw,44px);line-height:1.1;margin:22px 0 2px;letter-spacing:-.02em}
-    .trend-phase__title{font-family:var(--serif);font-weight:600;font-size:26px;margin:8px 0 4px}
+    .trend-phase__name{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:18px 0 2px;letter-spacing:-.02em}
+    .trend-phase--top .trend-phase__name{font-size:clamp(34px,5vw,48px);margin-top:8px}
+    .trend-phase__title{font-family:var(--serif);font-weight:600;font-size:22px;margin:6px 0 4px}
+    .trend-phase--top .trend-phase__title{font-size:26px}
     .trend-phase__blurb{color:var(--ink-3);font-size:15px;max-width:68ch;margin:0 0 12px}
-    .trend-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:8px 0 28px}
-    .trend-card{display:block;background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:20px 22px;transition:border-color .2s,transform .2s}
-    .trend-card:hover{border-color:rgba(224,86,59,.55);transform:translateY(-2px)}
-    .trend-card__rank{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-2);margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-    .trend-card__medal{font-size:20px;line-height:1}
-    .trend-card__phase{font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink-3)}
-    .trend-card__delta{position:relative;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink);white-space:nowrap;font-weight:600}
-    .trend-card__peak--cool{color:#ff8f80}
-    .trend-card__peak--rise{color:#7bd88f}
-    .trend-card__day{color:var(--ink)}
-    .trend-card__delta .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .trend-grid{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0 22px}
+    .trend-card{display:block;background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:10px;padding:14px 14px 16px}
+    .trend-card--prominent{padding:16px 14px 18px}
+    .trend-card--up{border-left-color:#1f8a4c;background:linear-gradient(180deg, rgba(31,138,76,.16), var(--bg-2) 56px)}
+    .trend-card--down{border-left-color:#c4382a;background:linear-gradient(180deg, rgba(196,56,42,.18), var(--bg-2) 56px)}
     .trend-card--gold{border-left-color:#c9a227}
     .trend-card--silver{border-left-color:#a7adb5}
     .trend-card--bronze{border-left-color:#b87333}
-    .trend-card__status{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--accent)}
-    .trend-card__title{font-family:var(--serif);font-weight:600;font-size:23px;margin:8px 0 8px;color:var(--ink)}
-    .trend-card__why{color:var(--ink-2);font-size:15px;margin:0 0 12px}
-    .trend-card__chip{display:block;margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:4px;padding:5px 9px;cursor:pointer;transition:background .15s,color .15s}
-    .trend-card__chip:hover{background:rgba(224,86,59,.1);color:var(--accent)}
-.trend-stamp{color:var(--ink-3);font-size:14px;max-width:70ch;margin:10px 0 0}
+    .trend-card--up.trend-card--gold,.trend-card--up.trend-card--silver,.trend-card--up.trend-card--bronze{border-left-color:#1f8a4c}
+    .trend-card--down.trend-card--gold,.trend-card--down.trend-card--silver,.trend-card--down.trend-card--bronze{border-left-color:#c4382a}
+    .trend-hero-stat{margin:0 0 8px}
+    .trend-hero-stat__value{display:inline-block;padding:2px 8px 3px;border-radius:6px;background:#f4efe8;color:#16120f;font-family:var(--mono);font-weight:700;font-size:32px;line-height:1.05;letter-spacing:-.03em}
+    .trend-card--prominent .trend-hero-stat__value{font-size:36px}
+    .trend-hero-stat--up .trend-hero-stat__value{background:#d8ffe8;color:#085c30}
+    .trend-hero-stat--down .trend-hero-stat__value{background:#ffe1dc;color:#8d1c14}
+    .trend-hero-stat__label{display:block;margin-top:4px;font-family:var(--mono);font-size:12px;font-weight:650;letter-spacing:.02em;color:var(--ink)}
+    .trend-card__rank{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink-2);margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+    .trend-card__medal{font-size:16px;line-height:1}
+    .trend-card__phase{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--ink)}
+    .trend-card__title{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.15;margin:0 0 8px;color:var(--ink)}
+    .trend-card--prominent .trend-card__title{font-size:26px}
     .trend-card__title a{color:inherit}
-    .trend-card__links{display:flex;gap:18px;flex-wrap:wrap;margin:0}
-    .trend-card__cta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
+    .trend-readout{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:0;padding:3px 6px 4px;background:#f7f3ec;color:#16120f;border:1px solid #16120f;border-radius:4px;font-family:var(--mono);font-size:12px;font-weight:700;line-height:1.15;letter-spacing:0;white-space:nowrap}
+    .trend-readout--left,.trend-readout--center,.trend-readout--right{position:absolute;z-index:2;top:4px}
+    .trend-readout--left{left:8%}
+    .trend-readout--center{left:50%;transform:translateX(-50%)}
+    .trend-readout--right{right:6px}
+    .trend-readout--flow{position:static;display:inline-flex;margin:0 0 8px}
+    .trend-card__peak--cool{color:#9d1c12}
+    .trend-card__peak--rise{color:#0d6a32}
+    .trend-card__day{color:#16120f}
+    .trend-card__delta .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .trend-spark{width:100%;height:36px;display:block;color:#f4efe8;margin:0 0 8px}
+    .trend-spark-note{margin:0 0 8px;font-family:var(--mono);font-size:12px;font-weight:650;color:var(--ink)}
+    .trend-card__status{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--accent)}
+    .trend-card__why{color:var(--ink-2);font-size:15px;margin:8px 0 10px}
+    .trend-stamp{color:var(--ink-3);font-size:14px;max-width:70ch;margin:10px 0 0}
+    .trend-card__links{display:flex;gap:14px;flex-wrap:wrap;margin:0}
+    .trend-card__cta{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink)}
     .trend-card:hover .trend-card__cta{color:var(--accent)}
     .trend-dossier{padding:4px 0 20px}
     .trend-dossier__inner{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:16px 22px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -202,6 +373,16 @@ const jsonld = {
     .trend-tracker p{color:var(--ink-2);max-width:60ch;margin:0 0 10px}
     .trend-tracker a{color:var(--accent);text-decoration:underline}
     .trend-sub{font-size:15px}
-    @media(max-width:680px){.trend-grid{grid-template-columns:1fr}}
+    @media(min-width:800px){
+      .trend-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+      .trend-svg--sm{height:auto}
+      .trend-card{padding:16px 16px 18px}
+      .trend-card--prominent{padding:20px 20px 22px}
+      .trend-card--prominent .trend-hero-stat__value{font-size:40px}
+    }
+    @media (hover:hover) and (pointer:fine){
+      .trend-card{transition:border-color .2s,transform .2s}
+      .trend-card:hover{border-color:rgba(224,86,59,.55);transform:translateY(-2px)}
+    }
   </style>
 </Base>

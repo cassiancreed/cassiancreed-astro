@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  rankCases, rankByFollowing, TOP_CASES_LIMIT, MEDALS, recentRise, risingFeed, risingHeader, risingBoard, grokSignal, newsSignal, metaSignal, caseSignals, normCaseName, rowForTitle,
+  rankCases, rankByFollowing, rankTrendingHybrid, HYBRID_SOURCE_LABEL, TOP_CASES_LIMIT, MEDALS, recentRise, risingFeed, risingHeader, risingBoard, grokSignal, newsSignal, metaSignal, caseSignals, normCaseName, rowForTitle,
   X_POSTS_24H_FLOOR, NEWS_24H_FLOOR, META_POSTS_24H_FLOOR, RISING_FLOORS, RISING_RANK,
   sincePeakFor, round1, spikeDayFor, spikeDayProximityScore, caseDeltaFeed, DELTA_BASIS, SPIKE_PROXIMITY_HORIZON_DAYS,
 } from '../src/data/trending-rank.mjs';
@@ -1079,40 +1079,51 @@ test('peak versus previous peak is red when cooling and green at or above the pe
   const cool = peakDayMove({ sincePeakDelta: -10, blendedValue: 10, peakValue: 20, peakDate: '2026-12-15', dailyMove: -10, previousDayValue: 20 });
   assert.equal(cool.peakText, '−10.0');
   assert.equal(cool.state, 'cool');
-  assert.equal(cool.dayText, ', ↓');
+  assert.equal(cool.dayText, '↓ 10.0');
   assert.match(cool.sr, /10\.0 below previous peak, down 10\.0 from the previous day/);
 
   const atPeakUp = peakDayMove({ sincePeakDelta: 0, blendedValue: 20, peakValue: 20, peakDate: '2026-12-16', dailyMove: 8, previousDayValue: 12 });
   assert.equal(atPeakUp.peakText, '0.0');
   assert.equal(atPeakUp.state, 'rise');
-  assert.equal(atPeakUp.dayText, ', ↑');
+  assert.equal(atPeakUp.dayText, '↑ 8.0');
   assert.match(atPeakUp.sr, /at previous peak, up 8\.0 from the previous day/);
 
   const above = peakDayMove({ sincePeakDelta: 2.5, blendedValue: 12.5, peakValue: 10, dailyMove: 2.5, previousDayValue: 10 });
   assert.equal(above.state, 'rise');
   assert.equal(above.peakText, '+2.5');
-  assert.equal(above.dayText, ', ↑');
+  assert.equal(above.dayText, '↑ 2.5');
 
   const flat = peakDayMove({ sincePeakDelta: -4, blendedValue: 6, peakValue: 10, dailyMove: 0, previousDayValue: 6 });
   assert.equal(flat.state, 'cool');
-  assert.equal(flat.dayText, ', →');
+  assert.equal(flat.dayText, '→ 0.0');
   assert.match(flat.sr, /unchanged from the previous day/);
 
   const noDay = peakDayMove({ sincePeakDelta: 0, blendedValue: 10, peakValue: 10 });
   assert.equal(noDay.dayText, '');
   assert.equal(noDay.state, 'rise');
+  const blownMove = peakDayMove({ sincePeakDelta: 0, blendedValue: 2329.2, peakValue: 2329.2, dailyMove: 2329.2, previousDayValue: 0 });
+  assert.equal(blownMove.dayText, '');
+  assert.doesNotMatch(blownMove.sr, /2329\.2/);
+  assert.doesNotMatch(blownMove.title, /2329\.2/);
   assert.equal(peakDayMove({ sincePeakDelta: null }), null);
-  assert.equal(viewFromFeedRow({ title: 'Demo', sincePeakDelta: '-4.2', dailyMove: '3.8', blendedValue: '15.8', peakValue: '20', previousDayValue: '12' }).dayText, ', ↑');
+  assert.equal(viewFromFeedRow({ title: 'Demo', sincePeakDelta: '-4.2', dailyMove: '3.8', blendedValue: '15.8', peakValue: '20', previousDayValue: '12' }).dayText, '↑ 3.8');
+  assert.equal(viewFromFeedRow({ title: 'The Richard Glossip case', sincePeakDelta: 0, dailyMove: 2329.2, blendedValue: 2329.2, peakValue: 2329.2, previousDayValue: 0 }), null);
   assert.equal(viewFromFeedRow({ title: 'Demo' }), null);
 });
 
 test('the trending page pulls the live medals feed first and keeps the painted fallback when that pull fails', async () => {
   assert.equal(TRENDING_MEDALS_URL, 'https://cassiancreed.com/trending-medals.json');
-  const page = readFileSync(new URL('../src/pages/trending.astro', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../src/pages/trending.astro', import.meta.url), 'utf8')
+    + readFileSync(new URL('../src/components/TrendCaseCard.astro', import.meta.url), 'utf8');
   assert.match(page, /applyLiveTrendMoves/);
   assert.match(page, /data-trend-move/);
   assert.match(page, /trend-card__peak--cool/);
   assert.match(page, /trend-card__peak--rise/);
+  assert.match(page, /rankTrendingHybrid/);
+  assert.match(page, /HYBRID_SOURCE_LABEL/);
+  assert.match(page, /Most searched right now/);
+  assert.match(page, /Fastest rising/);
+  assert.doesNotMatch(page, /rankByFollowing/);
   assert.doesNotMatch(page, /data\.updatedText = |updated": "2026-12-17"/);
 
   const title = 'The Lindsay Clancy case';
@@ -1127,7 +1138,7 @@ test('the trending page pulls the live medals feed first and keeps the painted f
   assert.equal(applyLiveBoard(doc, body), 1);
   assert.equal(el.querySelector('[data-peak]').textContent, '−10.0');
   assert.ok(el.querySelector('[data-peak]').classList.names.has('trend-card__peak--cool'));
-  assert.equal(el.querySelector('[data-day]').textContent, ', ↑');
+  assert.equal(el.querySelector('[data-day]').textContent, '↑ 2.0');
   assert.match(el.querySelector('[data-sr]').textContent, /10\.0 below previous peak, up 2\.0 from the previous day/);
 
   const partial = moveEl(title);
@@ -1161,4 +1172,38 @@ test('the trending page pulls the live medals feed first and keeps the painted f
   assert.ok(feed.some((row) => row.dailyMove != null && row.dailyDirection));
   assert.ok(feed.every((row) => Object.prototype.hasOwnProperty.call(row, 'dailyMove')));
   assert.ok(feed.every((row) => row.sincePeakDelta == null || row.peakValue != null));
+});
+
+test('a news percent off a sub-one-story baseline does not become a four-digit daily move', () => {
+  assert.equal(HYBRID_SOURCE_LABEL, 'Google Trends, Grok Radar, Meta Radar, and X posts');
+  const unstable = newsSignal({ news24h: 97, priorCount: 3 });
+  assert.equal(unstable.rising, true);
+  assert.equal(unstable.pctUnstable, true);
+  assert.ok(unstable.pctRise > 1000);
+
+  const blown = sincePeakFor(peakCase(), peakTrends([100, 0, 0, 0, 20]), {
+    radarAvailable: true,
+    newsAvailable: true,
+    radarByTitle: { [normCaseName('Demo')]: { posts24h: 111, pctRise: 558.5, avg7: 16.86 } },
+    newsByTitle: { [normCaseName('Demo')]: { available: true, news24h: 97, priorCount: 3 } },
+  });
+  assert.notEqual(blown.dailyMove, 2329.2);
+  assert.ok(Math.abs(blown.dailyMove) < 1000);
+  assert.equal(blown.blendSources.includes('news'), false);
+  assert.equal(blown.proprietaryMeanPct, 558.5);
+
+  const ranked = rankCases(cards.cases, trends).filter((c) => c.scale === 'shared').slice(0, TOP_CASES_LIMIT);
+  assert.equal(ranked.length, 5);
+  assert.ok(ranked.every((c, i) => i === 0 || c.avg7 <= ranked[i - 1].avg7));
+  const hybrid = rankTrendingHybrid(rankCases(cards.cases, trends), trends, cards.updated, cards.phases, {
+    radarAvailable: true,
+    newsAvailable: false,
+    metaAvailable: false,
+    radarByTitle: {
+      [normCaseName('The Lindsay Clancy case')]: { posts24h: 20, pctRise: 15.6, avg7: 4 },
+      [normCaseName('The Richard Glossip case')]: { posts24h: 12, pctRise: 40, avg7: 2 },
+    },
+  }, { asOf: '2026-12-17' });
+  assert.ok(hybrid.every((row) => row.flatBoardFallback !== true));
+  assert.ok(hybrid.length <= 5);
 });

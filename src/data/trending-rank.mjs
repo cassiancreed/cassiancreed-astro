@@ -19,8 +19,9 @@ export function rankCases(cases, trends) {
   return scored.map((c, i) => ({ ...c, rank: i + 1, avg7: Math.round(c._score * 10) / 10, scale: c._tier === 0 ? 'shared' : c._tier === 1 ? 'solo' : 'none' }));
 }
 
-// Top cases on /trending/ are the biggest-following cases, not the search sort above.
-// rankCases stays the Google Trends order. Medals and trending-medals.json still use it.
+// rankByFollowing is the Grok Radar 7-day post average. The /trending/ page does
+// not use it. Most searched right now uses rankCases: Google Trends search
+// volume, 7-day average, shared scale first. Medals still use rankCases too.
 // Following size is the Grok Radar 7-day average post count (field avg7) on each row.
 // A case with no radar row sorts last. Ties keep the order in trending.json.
 export const TOP_CASES_LIMIT = 5;
@@ -207,6 +208,11 @@ export function newsSignal(row, { available = true } = {}) {
   const rising = metFloor && positive;
   const fromZero = rising && !(baseline > 0);
   const pctRise = baseline != null && baseline > 0 && news24h != null ? Math.round(((news24h - baseline) / baseline) * 1000) / 10 : null;
+  // A prior-week baseline under one story a day turns an ordinary news day into a
+  // four-digit percent (97 stories vs 0.43/day → +22533%). That ratio is not a
+  // stable rate, so it must not be averaged into the search-index blend or the
+  // hybrid speed. The signal can still vote "rising" for the 2-of-4 gate.
+  const pctUnstable = pctRise != null && baseline != null && baseline < 1;
   return {
     available: true,
     rising,
@@ -218,6 +224,7 @@ export function newsSignal(row, { available = true } = {}) {
     floor: NEWS_24H_FLOOR,
     provider: row?.provider === 'gdelt' || row?.provider === 'google-news-rss' ? row.provider : null,
     ...(pctRise == null ? {} : { pctRise }),
+    ...(pctUnstable ? { pctUnstable: true } : {}),
     ...(row?.gdeltError ? { gdeltError: row.gdeltError } : {}),
     ...(fromZero ? { fromZero: true } : {}),
   };
@@ -274,7 +281,7 @@ export function caseSignals(c, trends, external = {}) {
 }
 
 function signalPct(detail) {
-  if (!detail?.rising || !Number.isFinite(detail.pctRise)) return null;
+  if (!detail?.rising || detail.pctUnstable === true || !Number.isFinite(detail.pctRise)) return null;
   return detail.pctRise;
 }
 
@@ -320,7 +327,7 @@ const scaleRank = (s) => (s === 'shared' ? 0 : s === 'solo' ? 1 : 2);
 // from a missing series.
 export const DELTA_BASIS = 'since-last-peak';
 
-export const DELTA_SCALE = 'Since last peak on the blended scale. Google Trends daily values (shared chart when the case is on it, otherwise that case\'s own chart) are the backbone. Past days stay on that reading because Grok Radar, news, and Meta Radar have no daily history in this feed; they are not backfilled and they are not taken from a previous rebuild. The latest point multiplies that day\'s Trends value by (1 + the equal-weight mean percent rise of the proprietary signals that are available, clear their existing floor, and have a finite percent rise). A null percent rise is omitted. If none qualify, the latest point stays on the Trends value. The Google Trends 3-day-versus-prior-7 rise is internalTrendsRise and is not applied twice. peakValue is the highest blended point and peakDate is the last day that reached it. sincePeakDelta is the latest blended point minus peakValue, rounded to 1 decimal. sincePeakPct is that change as a percent of peakValue, rounded to 1 decimal. A case with no Trends series is null. previousDayValue is the Google Trends reading on the day before the latest full day. Proprietary signals are not applied to past days, so they are not applied to previousDayValue. previousDayDate is that day. dailyMove is the latest blended point minus previousDayValue, rounded to 1 decimal. dailyDirection is up when that move is positive, down when it is negative, and flat when it is zero. A series with no prior day leaves previousDayValue, previousDayDate, dailyMove, and dailyDirection null.';
+export const DELTA_SCALE = 'Since last peak on the blended scale. Google Trends daily values (shared chart when the case is on it, otherwise that case\'s own chart) are the backbone. Past days stay on that reading because Grok Radar, news, and Meta Radar have no daily history in this feed; they are not backfilled and they are not taken from a previous rebuild. The latest point multiplies that day\'s Trends value by (1 + the equal-weight mean percent rise of the proprietary signals that are available, clear their existing floor, and have a finite percent rise). A null percent rise is omitted. If none qualify, the latest point stays on the Trends value. The Google Trends 3-day-versus-prior-7 rise is internalTrendsRise and is not applied twice. peakValue is the highest blended point and peakDate is the last day that reached it. sincePeakDelta is the latest blended point minus peakValue, rounded to 1 decimal. sincePeakPct is that change as a percent of peakValue, rounded to 1 decimal. A case with no Trends series is null. previousDayValue is the Google Trends reading on the day before the latest full day. Proprietary signals are not applied to past days, so they are not applied to previousDayValue. previousDayDate is that day. dailyMove is the latest blended point minus previousDayValue, rounded to 1 decimal. dailyDirection is up when that move is positive, down when it is negative, and flat when it is zero. A series with no prior day leaves previousDayValue, previousDayDate, dailyMove, and dailyDirection null. A news percent whose prior-week baseline is below one story a day is left out of the blend and out of the hybrid speed, because that ratio is not a stable day-over-day rate.';
 
 // Among cases that passed the gate, spike day breaks a tie only when two or
 // more share the same signalCount and the same speed. It never outranks a
@@ -425,7 +432,7 @@ function proprietaryAdjustments(sig) {
     sources.push(id);
   };
   take('grokRadar', sig?.grokRadar, sig?.grokRadar?.available === true && sig?.grokRadar?.metFloor === true);
-  take('news', sig?.news, sig?.news?.available === true && sig?.news?.metFloor === true);
+  take('news', sig?.news, sig?.news?.available === true && sig?.news?.metFloor === true && sig?.news?.pctUnstable !== true);
   take('metaRadar', sig?.metaRadar, sig?.metaRadar?.available === true && sig?.metaRadar?.metFloor === true && sig?.metaRadar?.pctRiseAvailable === true);
   const meanPct = parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 0;
   return { meanPct, sources };
@@ -679,6 +686,21 @@ export function risingBoard(ranked, trends, updated, phases = [], external = {},
 
 export function risingFeed(ranked, trends, updated, phases = [], external = {}, opts = {}) {
   return risingBoard(ranked, trends, updated, phases, external, opts).rising;
+}
+
+// Trending cases on /trending/. Same 4-source hybrid as the rising board:
+// Google Trends, Grok Radar (X post count and percent change), news, and Meta Radar.
+// X posts are the Grok Radar measurement, not a fifth source. Flat-board fillers
+// are not gainers, so they stay off this list. Order is the hybrid order:
+// more agreeing signals first, then the higher average percent of those signals.
+export const HYBRID_SOURCE_LABEL = 'Google Trends, Grok Radar, Meta Radar, and X posts';
+export const TRENDING_CASES_LIMIT = 5;
+
+export function rankTrendingHybrid(ranked, trends, updated, phases = [], external = {}, opts = {}) {
+  const limit = opts.limit == null ? TRENDING_CASES_LIMIT : opts.limit;
+  const board = risingBoard(ranked, trends, updated, phases, external, opts);
+  const gainers = board.rising.filter((row) => row.flatBoardFallback !== true && row.speed > 0);
+  return gainers.slice(0, Math.max(0, limit));
 }
 
 // Every ranked case, including cases that are not in medals or rising.

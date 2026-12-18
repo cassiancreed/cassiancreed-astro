@@ -1,0 +1,138 @@
+---
+import CertaintyBadge from './CertaintyBadge.astro';
+// Card chart geometry matches the paths built in src/pages/trending.astro.
+const W = 560, H = 150, PL = 30, PR = 10;
+const { card, guides, tickMarks } = Astro.props;
+const move = card.move;
+const inChart = card.hasChart && (move || card.avgText);
+---
+<li class:list={[
+  'trend-card',
+  card.prominent && 'trend-card--prominent',
+  card.accent === 'up' && 'trend-card--up',
+  card.accent === 'down' && 'trend-card--down',
+  card.medal && `trend-card--${card.medal}`,
+]}>
+  {card.hero && (
+    <p class={`trend-hero-stat trend-hero-stat--${card.hero.state}`} title={card.hero.detail}>
+      <span class="trend-hero-stat__value">{card.hero.text}</span>
+      <span class="trend-hero-stat__label">{card.hero.label}</span>
+    </p>
+  )}
+  <p class="trend-card__rank">
+    {card.medal && <span class="trend-card__medal" role="img" aria-label={`${card.medal} medal`}>{card.medalIcon}</span>}
+    <span>#{card.listRank}</span>
+    {card.phase && <span class="trend-card__phase" title={card.phaseBlurb}>{card.phase}</span>}
+  </p>
+  <h3 class="trend-card__title">{card.explainer ? <a href={card.explainer}>{card.title}</a> : card.title}</h3>
+  {card.hasChart && (
+    <figure class="trend-chart">
+      <div class="trend-chart__plot">
+        <svg class="trend-svg trend-svg--sm" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`Search interest in ${card.seriesName}, U.S., last 30 days. Peak on ${card.peakWhen}.`}>
+          {guides.map((g) => (
+            <g><line x1={PL} x2={W - PR} y1={g.y} y2={g.y} class="trend-grid-line" /><text x={PL - 4} y={g.y + 3} class="trend-axis" text-anchor="end">{g.label}</text></g>
+          ))}
+          {tickMarks.map((t) => (
+            <text x={t.x} y={H - 6} class="trend-axis" text-anchor={t.anchor}>{t.label}</text>
+          ))}
+          <path d={card.line} fill="none" stroke="#e0563b" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+        {inChart && (
+          <span class:list={['trend-card__delta', 'trend-readout', `trend-readout--${card.slot}`]} data-trend-move={move ? '' : undefined} data-trend-title={move ? card.title : undefined} data-sr-peak={move?.srPeak} data-sr-day={move?.srDay} data-title-peak={move?.titlePeak} data-title-day={move?.titleDay} title={move?.title}>
+            {card.avgText && <span class="trend-readout__avg">7-day avg {card.avgText}</span>}
+            {move && (
+              <span aria-hidden="true">
+                <span class="trend-readout__vs">vs peak <span data-peak class={`trend-card__peak trend-card__peak--${move.state}`}>{move.peakText}</span></span>
+                {move.dayText && <span class="trend-readout__day">1-day <span data-day class="trend-card__day">{move.dayText}</span></span>}
+              </span>
+            )}
+            {move && <span class="sr-only" data-sr>{move.sr}</span>}
+          </span>
+        )}
+      </div>
+      <figcaption>Search interest, U.S., last 30 days (Google Trends; 100 = this case&rsquo;s own peak, {card.peakWhen}). Last full day {card.asOf}.</figcaption>
+    </figure>
+  )}
+  {!card.hasChart && (move || card.avgText) && (
+    <span class="trend-card__delta trend-readout trend-readout--flow" data-trend-move={move ? '' : undefined} data-trend-title={move ? card.title : undefined} data-sr-peak={move?.srPeak} data-sr-day={move?.srDay} data-title-peak={move?.titlePeak} data-title-day={move?.titleDay} title={move?.title}>
+      {card.avgText && <span class="trend-readout__avg">7-day avg {card.avgText}</span>}
+      {move && (
+        <span aria-hidden="true">
+          <span class="trend-readout__vs">vs peak <span data-peak class={`trend-card__peak trend-card__peak--${move.state}`}>{move.peakText}</span></span>
+          {move.dayText && <span class="trend-readout__day">1-day <span data-day class="trend-card__day">{move.dayText}</span></span>}
+        </span>
+      )}
+      {move && <span class="sr-only" data-sr>{move.sr}</span>}
+    </span>
+  )}
+  {card.spark ? (
+    <svg class="trend-spark" viewBox="0 0 160 36" preserveAspectRatio="none" role="img" aria-label={`Search interest shape for ${card.title}, last 30 days`}>
+      <path d={card.spark} fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+    </svg>
+  ) : (
+    <p class="trend-spark-note">No search series</p>
+  )}
+  <span class="trend-card__status">{card.status}</span> <CertaintyBadge level={card.certainty || 'unconfirmed'} checked={card.checked} />
+  <p class="trend-card__why">{card.why}</p>
+  <p class="trend-card__links">
+    {card.explainer && <a class="trend-card__cta" href={card.explainer}>Read the case file &rarr;</a>}
+    <a class="trend-card__cta" href={`/court-calendar/#${card.courtId}`}>{card.linkLabel || 'Court date'} &rarr;</a>
+    {card.sourceUrl && <a class="trend-card__cta" href={card.sourceUrl} rel="noopener">{card.sourceLabel || 'Official source'} &rarr;</a>}
+  </p>
+</li>
+<style>
+  .trend-card{display:block;background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:10px;padding:14px 14px 16px}
+  .trend-card--prominent{padding:16px 14px 18px}
+  .trend-card--up{border-left-color:#1f8a4c;background:linear-gradient(180deg, rgba(31,138,76,.16), var(--bg-2) 56px)}
+  .trend-card--down{border-left-color:#c4382a;background:linear-gradient(180deg, rgba(196,56,42,.18), var(--bg-2) 56px)}
+  .trend-card--gold{border-left-color:#c9a227}
+  .trend-card--silver{border-left-color:#a7adb5}
+  .trend-card--bronze{border-left-color:#b87333}
+  .trend-card--up.trend-card--gold,.trend-card--up.trend-card--silver,.trend-card--up.trend-card--bronze{border-left-color:#1f8a4c}
+  .trend-card--down.trend-card--gold,.trend-card--down.trend-card--silver,.trend-card--down.trend-card--bronze{border-left-color:#c4382a}
+  .trend-hero-stat{margin:0 0 8px}
+  .trend-hero-stat__value{display:inline-block;padding:2px 8px 3px;border-radius:6px;background:#f4efe8;color:#16120f;font-family:var(--mono);font-weight:700;font-size:32px;line-height:1.05;letter-spacing:-.03em}
+  .trend-card--prominent .trend-hero-stat__value{font-size:36px}
+  .trend-hero-stat--up .trend-hero-stat__value{background:#d8ffe8;color:#085c30}
+  .trend-hero-stat--down .trend-hero-stat__value{background:#ffe1dc;color:#8d1c14}
+  .trend-hero-stat__label{display:block;margin-top:4px;font-family:var(--mono);font-size:12px;font-weight:650;letter-spacing:.02em;color:var(--ink)}
+  .trend-card__rank{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink-2);margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+  .trend-card__medal{font-size:16px;line-height:1}
+  .trend-card__phase{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--ink)}
+  .trend-card__title{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.15;margin:0 0 8px;color:var(--ink)}
+  .trend-card--prominent .trend-card__title{font-size:26px}
+  .trend-card__title a{color:inherit}
+  .trend-chart{margin:0 0 8px}
+  .trend-chart__plot{position:relative}
+  .trend-svg{width:100%;height:auto;display:block;background:var(--bg-2);border:1px solid var(--line);border-radius:8px}
+  .trend-svg--sm{height:112px}
+  .trend-chart figcaption{color:var(--ink-3);font-size:13px;margin:4px 0 8px;max-width:70ch}
+  .trend-readout{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:0;padding:3px 6px 4px;background:#f7f3ec;color:#16120f;border:1px solid #16120f;border-radius:4px;font-family:var(--mono);font-size:12px;font-weight:700;line-height:1.15;letter-spacing:0;white-space:nowrap}
+  .trend-readout--left,.trend-readout--center,.trend-readout--right,.trend-readout--bottom-left,.trend-readout--bottom-center,.trend-readout--bottom-right{position:absolute;z-index:2;top:4px}
+  .trend-readout--left,.trend-readout--bottom-left{left:8%}
+  .trend-readout--center,.trend-readout--bottom-center{left:50%;transform:translateX(-50%)}
+  .trend-readout--right,.trend-readout--bottom-right{right:6px}
+  .trend-readout--bottom-left,.trend-readout--bottom-center,.trend-readout--bottom-right{top:auto;bottom:18px}
+  .trend-readout--flow{position:static;display:inline-flex;margin:0 0 8px}
+  .trend-card__peak--cool{color:#9d1c12}
+  .trend-card__peak--rise{color:#0d6a32}
+  .trend-card__day{color:#16120f}
+  .trend-card__delta .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .trend-spark{width:100%;height:36px;display:block;color:#f4efe8;margin:0 0 8px}
+  .trend-spark-note{margin:0 0 8px;font-family:var(--mono);font-size:12px;font-weight:650;color:var(--ink)}
+  .trend-card__status{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--accent)}
+  .trend-card__why{color:var(--ink-2);font-size:15px;margin:8px 0 10px}
+  .trend-card__links{display:flex;gap:14px;flex-wrap:wrap;margin:0}
+  .trend-card__cta{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink)}
+  @media(min-width:800px){
+    .trend-svg--sm{height:auto}
+    .trend-card{padding:16px 16px 18px}
+    .trend-card--prominent{padding:20px 20px 22px}
+    .trend-card--prominent .trend-hero-stat__value{font-size:40px}
+  }
+  @media (hover:hover) and (pointer:fine){
+    .trend-card{transition:border-color .2s,transform .2s}
+    .trend-card:hover{border-color:rgba(224,86,59,.55);transform:translateY(-2px)}
+    .trend-card:hover .trend-card__cta{color:var(--accent)}
+  }
+</style>
