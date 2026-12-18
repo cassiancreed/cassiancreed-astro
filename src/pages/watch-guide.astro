@@ -1,80 +1,45 @@
 ---
-// MOCKUP v2 (Nov 20, 2026): cable-guide MATRIX (channels down the left, days across the top, shows as blocks). Earlier v1 was a day list.
-// (was) TV-guide layout for upcoming true crime on TV and streaming.
-// Preview only. Every row below was reported by a research seat and NOT yet opened by us,
-// so each shows "Unconfirmed" or "2 sources" as the seats reported. Plain channel names, no logos yet.
+// Cable-guide matrix: channels down the left, days across the top, shows as blocks.
+// Rows rechecked December 17, 2026. Air dates before that day were removed.
+// lvl 'confirmed' = three listings, or the network plus two others.
+// lvl 'reported' = two listings agree (a network page or press release, plus
+// TheFutonCritic, TV Insider, the Geeky Hobbies grid, or another schedule page).
+// lvl 'unconfirmed' = one source. A reprint of the same report counts as one.
+// A court date is not a row unless a channel has announced a broadcast or stream.
 import Base from '../layouts/Base.astro';
 import CertaintyBadge from '../components/CertaintyBadge.astro';
 import CertaintyLegend from '../components/CertaintyLegend.astro';
 const rows = [
-  { d:'2026-11-21', t:'9:00 PM', ch:'Oxygen', show:'Prosecuting Evil with Kelly Siegler: "Blood Against Blood" (new)', src:1 },
-  { d:'2026-11-21', t:'10:00 PM', ch:'Oxygen', show:'Homicide for the Holidays: "Season of Secrets" (new)', src:1 },
-  { d:'2026-11-21', t:'8:00 PM', ch:'CBS', show:'48 Hours: no episode, football-style preemption listed (NWSL Championship)', src:2, note:true },
-  { d:'2026-11-22', t:'All day', ch:'Peacock', show:'Homicide for the Holidays, season 6A arrives', src:2 },
-  { d:'2026-11-22', t:'9:00 PM', ch:'Oxygen', show:'Snapped: Killer Moms: "Sarah Hartsfield" (new)', src:1 },
-  { d:'2026-11-23', t:'All day', ch:'Netflix', show:'The Trials of Karen Read (docuseries)', case:'Karen Read', link:'/post/karen-read-was-acquitted-of-killing-john-o-keefe-his-family-is-still-waiting-for-answers/', spike:'One day before the O’Keefe family civil-case hearing (Nov. 24, on our Court Calendar).', calLink:'/court-dates/karen-read/', src:3 },
-  { d:'2026-11-23', t:'10:00 PM', ch:'Investigation Discovery', show:'Murder University: "Screams in the Snow" (new)', src:1 },
-  { d:'2026-11-24', t:'9:00 PM', ch:'Investigation Discovery', show:'Deadly Women 2.0: "Fantasy Land" (new)', src:1 },
-  { d:'2026-11-24', t:'10:00 PM', ch:'Investigation Discovery', show:'I Want to Kill My Boss: "Top Gunned" (series premiere)', src:1 },
-  { d:'2026-11-26', t:'All day', ch:'Netflix', show:'Toos: The Van der Valk Kidnapping (scripted, based on a real case)', src:2 },
-  // Nov. 28 CBS pair rechecked Dec. 16, 2026 against the CBS News 48 Hours schedule and cbs.com.
-  // The 9 p.m. encore is "Jade Colvin is Missing." "Jade Benning's Final Call" is the Oct. 31 episode.
-  { d:'2026-11-28', t:'9:00 PM', ch:'CBS', show:'48 Hours: "Jade Colvin is Missing" (encore)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-11-28', t:'10:00 PM', ch:'CBS', show:'48 Hours: "Sarah Mattered" (new, Anne-Marie Green reports)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-11-28', t:'10:00 PM', ch:'Oxygen', show:'Homicide for the Holidays: "Murder Under the Christmas Tree" (new)', src:1 },
-  { d:'2026-11-30', t:'All day', ch:'Prime Video', show:'The Boy Who Stole Billions?', src:1 },
-  { d:'2026-12-01', t:'10:00 PM', ch:'Investigation Discovery', show:'I Want to Kill My Boss: "Terror in the Toy Store" (new)', src:2 },
-  { d:'2026-12-03', t:'9:00 PM', ch:'Investigation Discovery', show:'My Brother’s Killer (TV premiere; 1990 West Hollywood murder)', src:2 },
-  { d:'2026-12-03', t:'All day', ch:'Hulu', show:'Meet, Marry, Murder, season 2 arrives (older show)', src:2 },
-  { d:'2026-12-04', t:'All day', ch:'Netflix', show:'Who Killed the Banker’s Widow? (documentary, Spain)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-04', t:'10:16 PM', ch:'NBC', show:'Dateline NBC: "Heart of Darkness" (repeat)', src:2, lvl:'reported', checked:'Dec. 16' },
-  // Rows with checked:'Dec. 16' were opened Dec. 16, 2026. lvl 'reported' means two listings agree
-  // (a network page or press release, plus CBS News, cbs.com, NBC.com, Netflix Tudum, Prime Video,
-  // TheFutonCritic, TV Insider, or the Geeky Hobbies grid). "The Missing Horseman" stays at one source.
-  // A row left on an older checked date was not fully reconfirmed.
-  { d:'2026-12-05', t:'9:00 PM', ch:'CBS', show:'48 Hours: "Keeping the Porch Light on for Kiplyn" (new, Peter Van Sant reports)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-05', t:'10:00 PM', ch:'CBS', show:'48 Hours: "Who Shot MJ?" (new, Erin Moriarty reports)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-05', t:'9:00 PM', ch:'Oxygen', show:'Prosecuting Evil with Kelly Siegler: "Point of View" (new)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-05', t:'10:00 PM', ch:'Oxygen', show:'Homicide for the Holidays: "The Last New Year" (new, season finale)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-06', t:'9:00 PM', ch:'Oxygen', show:'Snapped: Killer Moms: "Jessica Keene"', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-06', t:'10:00 PM', ch:'Oxygen', show:'Catfish Murders: "The Man Behind the Profile"', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-08', t:'9:00 PM', ch:'Investigation Discovery', show:'Deadly Women 2.0: "Happily Never After" (new)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-08', t:'10:00 PM', ch:'Investigation Discovery', show:'I Want to Kill My Boss: "The Missing Horseman" (new)', src:1, lvl:'unconfirmed', checked:'Dec. 16' },
-  { d:'2026-12-09', t:'9:00 PM', ch:'Investigation Discovery', show:'Andrew Tate: Toxic Empire: "Toxic Takedown" (about allegations against him)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-09', t:'10:00 PM', ch:'Investigation Discovery', show:'Staged: Deadly Deceptions: "Missing Kayaker"', src:1, lvl:'unconfirmed', checked:'Dec. 5' },
-  { d:'2026-12-11', t:'10:00 PM', ch:'NBC', show:'Dateline NBC: "The Watch" (new)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-12', t:'9:00 PM', ch:'NBC', show:'Dateline NBC: "Ghost Rider"', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-12', t:'9:00 PM', ch:'Oxygen', show:'Prosecuting Evil with Kelly Siegler: "Line of Duty" (new, season finale)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-12', t:'10:00 PM', ch:'CBS', show:'48 Hours: "The Missing Fiancée" (new, Natalie Morales reports)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-12', t:'All day', ch:'Netflix', show:'Phoenix Jones: The Rise and Fall of a Real Life Superhero (Seattle)', src:2 },
-  { d:'2026-12-13', t:'9:00 PM', ch:'Oxygen', show:'Snapped: Killer Moms: "Peggy Sue Hall"', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-13', t:'10:00 PM', ch:'Oxygen', show:'Catfish Murders: "Buyer Beware"', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-15', t:'9:00 PM', ch:'Investigation Discovery', show:'Deadly Women 2.0 (new episode)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-15', t:'10:00 PM', ch:'Investigation Discovery', show:'I Want to Kill My Boss (new episode)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-16', t:'All day', ch:'Netflix', show:'A Deadly Affair: The Pamela Smart Story (documentary)', case:'Pamela Smart', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-18', t:'9:01 PM', ch:'NBC', show:'Dateline NBC (new; title not yet announced)', src:2, tba:true, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-19', t:'9:00 PM', ch:'NBC', show:'Dateline NBC (repeat; title not publicly listed)', src:2, tba:true, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-19', t:'9:00 PM', ch:'Oxygen', show:'The Siders 16: Ohio House of Horrors (new, two-hour documentary)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-20', t:'9:00 PM', ch:'Oxygen', show:'Snapped: Killer Moms: "Stephanie Hudnall" (season finale)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-20', t:'10:00 PM', ch:'Oxygen', show:'Catfish Murders (season finale)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-26', t:'8:00 PM', ch:'NBC', show:'Dateline NBC (repeat; title not publicly listed)', src:2, tba:true, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-28', t:'All day', ch:'Prime Video', show:'One Night in Idaho: Catching a Killer', case:'The Idaho student murders', link:'/post/what-happened-in-the-idaho-student-murders-the-bryan-kohberger-case-explained/', src:2, lvl:'reported', checked:'Dec. 16', later:true },
-  { d:'2026-12-29', t:'9:00 PM', ch:'Investigation Discovery', show:'Deadly Women 2.0: "Devious Desires" (season finale)', src:2, lvl:'reported', checked:'Dec. 16' },
-  { d:'2026-12-29', t:'10:00 PM', ch:'Investigation Discovery', show:'I Want to Kill My Boss (season finale; title not publicly listed)', src:2, tba:true, lvl:'reported', checked:'Dec. 16' },
+  // Friday title is on NBC News (Dec. 17). TV Insider and TheFutonCritic confirm a new
+  // Dateline at 9:01 p.m. ET but do not print the title, so this block stays at one source.
+  { d:'2026-12-18', t:'9:01 PM', ch:'NBC', show:'Dateline NBC: "The Widow of Woodland Hills" (new, Josh Mankiewicz reports)', case:'Fabio Sementilli', src:1, lvl:'unconfirmed', checked:'Dec. 17' },
+  { d:'2026-12-18', t:'9:00 PM', ch:'ABC', show:'20/20: "Don\'t Come Looking For Me" (new, Juju Chang reports)', case:'Talina Galloway', src:2, lvl:'reported', checked:'Dec. 17' },
+  { d:'2026-12-18', t:'9:00 PM', ch:'Discovery Channel', show:'Breaking Alcatraz: New Evidence (new, three-hour special)', src:3, lvl:'confirmed', checked:'Dec. 17' },
+  { d:'2026-12-19', t:'9:00 PM', ch:'NBC', show:'Dateline NBC (repeat; title not publicly listed)', src:2, tba:true, lvl:'reported', checked:'Dec. 17' },
+  { d:'2026-12-19', t:'9:00 PM', ch:'Oxygen', show:'The Siders 16: Ohio House of Horrors (new, two-hour documentary)', src:3, lvl:'confirmed', checked:'Dec. 17' },
+  { d:'2026-12-19', t:'All day', ch:'Hulu', show:'20/20: "Don\'t Come Looking For Me" (streams the day after ABC; also on Disney+)', case:'Talina Galloway', src:2, lvl:'reported', checked:'Dec. 17' },
+  { d:'2026-12-20', t:'9:00 PM', ch:'Oxygen', show:'Snapped: Killer Moms: "Stephanie Hudnall" (season finale)', src:3, lvl:'confirmed', checked:'Dec. 17' },
+  { d:'2026-12-20', t:'10:00 PM', ch:'Oxygen', show:'Catfish Murders: "The Girl At The End Of The Road" (season finale)', src:2, lvl:'reported', checked:'Dec. 17' },
+  { d:'2026-12-22', t:'9:00 PM', ch:'Investigation Discovery', show:'Deadly Women 2.0: "Toxic Love" (new)', src:3, lvl:'confirmed', checked:'Dec. 17' },
+  { d:'2026-12-22', t:'10:00 PM', ch:'Investigation Discovery', show:'I Want to Kill My Boss: "A Senator\'s Secret" (new)', src:3, lvl:'confirmed', checked:'Dec. 17' },
+  { d:'2026-12-26', t:'8:00 PM', ch:'NBC', show:'Dateline NBC (repeat; title not publicly listed)', src:2, tba:true, lvl:'reported', checked:'Dec. 17' },
+  { d:'2026-12-26', t:'10:00 PM', ch:'CBS', show:'48 Hours: "Help Find Molly Bish\'s Killer" (encore)', src:2, lvl:'reported', checked:'Dec. 17' },
+  { d:'2026-12-28', t:'All day', ch:'Prime Video', show:'One Night in Idaho: Catching a Killer', case:'The Idaho student murders', link:'/post/what-happened-in-the-idaho-student-murders-the-bryan-kohberger-case-explained/', src:3, lvl:'confirmed', checked:'Dec. 17' },
+  { d:'2026-12-29', t:'All day', ch:'Netflix', show:'High Korea: Under the Influence (docuseries, drug crime in South Korea)', src:2, lvl:'reported', checked:'Dec. 17' },
+  { d:'2026-12-29', t:'9:00 PM', ch:'Investigation Discovery', show:'Deadly Women 2.0: "Devious Desires" (season finale)', src:3, lvl:'confirmed', checked:'Dec. 17' },
+  { d:'2026-12-29', t:'10:00 PM', ch:'Investigation Discovery', show:'I Want to Kill My Boss (season finale; title not publicly listed)', src:2, tba:true, lvl:'reported', checked:'Dec. 17' },
 ];
-const CH = ['Oxygen','Investigation Discovery','NBC','CBS','Netflix','Peacock','Hulu','Prime Video'];
+const CH = ['ABC','NBC','CBS','Discovery Channel','Oxygen','Investigation Discovery','Netflix','Hulu','Prime Video'];
 const chans = CH.filter(c => rows.some(r => r.ch === c));
 const iso = d => d.toISOString().slice(0,10);
 const addDays = (s,n) => { const d = new Date(s+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return iso(d); };
 const weeks = [];
-for (let s='2026-11-21'; s <= '2026-12-28'; s = addDays(s,7)) weeks.push({ start:s, days:[0,1,2,3,4,5,6].map(i => addDays(s,i)) });
+for (let s='2026-12-12'; s <= '2026-12-28'; s = addDays(s,7)) weeks.push({ start:s, days:[0,1,2,3,4,5,6].map(i => addDays(s,i)) });
 const fmt = (s,o) => new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',...o});
 const weekHas = w => rows.some(r => w.days.includes(r.d));
-// Certainty (checked Nov 21, 2026 against the Court Date Watcher schedule): air dates are seat-reported, so every row starts Unconfirmed.
-// A row is Reported only where that schedule lists two independent sources for it.
-const REPORTED = ['Sarah Mattered','Terror in the Toy Store','Jade Benning'];
-const level = r => r.lvl || (REPORTED.some(t => r.show.includes(t)) ? 'reported' : 'unconfirmed');
-// SITE-UPDATED-1216: page date line. Taken from the rows' own "checked" values
+// Fallback only. Every current row sets its own lvl from the December 17, 2026 check.
+const level = r => r.lvl || 'unconfirmed';
+// SITE-UPDATED-1217: page date line. Taken from the rows' own "checked" values
 // (rows without one use the Nov. 21 schedule check), never from the build date
 // or from git, so a code-only edit to this file cannot make the page look fresh.
 // The year comes from the row's air date (a December check for a January row is the year before).
@@ -98,7 +63,7 @@ const timeKey = r => r.t==='All day' ? 0 : (()=>{const m=r.t.match(/(\d+):(\d+) 
     <header>
       {lastCheckedText && <p class="evidence evidence--accent" id="wg-stamp">{stampLabel} {lastCheckedText}</p>}
       <h1>Watch Guide</h1>
-      <p>Upcoming true crime on TV and streaming, laid out like the cable guide: channels down the left, days across the top, each show a block. Times are Eastern. Schedules change, and TV lists only about two weeks ahead.</p>
+      <p>Upcoming true crime on TV and streaming, laid out like the cable guide: channels down the left, days across the top, each show a block. Times are Eastern. Schedules change, and TV lists only about two weeks ahead. A court date is listed here only when a channel has announced a broadcast or stream. Other dates stay on the Court Calendar.</p>
       <p class="wg-note">Each block carries a badge for how sure we are. "1 source" means we have not yet seen a second listing. Names and logos belong to their owners; this site is not affiliated with these channels. People who are charged or accused are presumed innocent unless and until proven guilty.</p>
       <CertaintyLegend />
       <nav class="wg-jump" aria-label="Jump to a week">
