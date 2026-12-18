@@ -1,20 +1,20 @@
 {
-  "capturedAt": "2026-12-17T08:00:00Z",
+  "capturedAt": "2026-12-18T04:36:27Z",
   "sheetId": "1SvrivfHAm1RGYSWbFCmCZPazo7pUXlAsTkLSaZMmPyw",
   "gid": 178699321,
   "tab": "Meta Radar",
-  "note": "Day-1 Meta AI baseline for Dec 17, 2026. Percent rise is null until a second daily run exists, so none of these rows are a verified rise. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable. A capped count is the platform ceiling, not a rise.",
+  "note": "Newest Meta Radar batch, 2026-12-17 04:00 PT. Every 24h count and percent rise in that batch is Unverified, so those cells stay the word Unverified and are not a rise. A capped flag is the sheet's own cap note, not a count. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable.",
   "rows": [
-    { "date": "2026-12-17", "case": "Rodrigo Duterte (ICC)", "posts24h": 50, "capped": true, "pctRise": null },
-    { "date": "2026-12-17", "case": "Bryan Kohberger", "posts24h": 48, "capped": false, "pctRise": null },
-    { "date": "2026-12-17", "case": "Alex Murdaugh", "posts24h": 40, "capped": false, "pctRise": null },
-    { "date": "2026-12-17", "case": "Lindsay Clancy", "posts24h": 24, "capped": false, "pctRise": null },
-    { "date": "2026-12-17", "case": "Susan Smith", "posts24h": 7, "capped": false, "pctRise": null },
-    { "date": "2026-12-17", "case": "Naresh Bhatt", "posts24h": 3, "capped": false, "pctRise": null },
-    { "date": "2026-12-17", "case": "Richard Glossip", "posts24h": 2, "capped": false, "pctRise": null },
-    { "date": "2026-12-17", "case": "Dwain Hall", "posts24h": 1, "capped": false, "pctRise": null },
-    { "date": "2026-12-17", "case": "Jared Bridegan", "posts24h": 0, "capped": false, "pctRise": null },
-    { "date": "2026-12-17", "case": "Tomasz Kosowski", "posts24h": 0, "capped": false, "pctRise": null },
-    { "date": "2026-12-17", "case": "Jonathan Rinderknecht", "posts24h": 0, "capped": false, "pctRise": null }
+    { "date": "2026-12-17 04:00 PT", "case": "The Lindsay Clancy case", "posts24h": "Unverified", "capped": true, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "The Idaho student murders: the Bryan Kohberger case", "posts24h": "Unverified", "capped": false, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "The Susan Smith parole hearing", "posts24h": "Unverified", "capped": true, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "Maggie and Paul Murdaugh: Alex Murdaugh's retrial", "posts24h": "Unverified", "capped": false, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "The Naresh Bhatt case", "posts24h": "Unverified", "capped": false, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "The Jared Bridegan case", "posts24h": "Unverified", "capped": false, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "The Tomasz Kosowski case", "posts24h": "Unverified", "capped": false, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "The Dwain Hall case", "posts24h": "Unverified", "capped": false, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "The Palisades Fire case: Jonathan Rinderknecht", "posts24h": "Unverified", "capped": false, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "The Richard Glossip case", "posts24h": "Unverified", "capped": false, "pctRise": "Unverified" },
+    { "date": "2026-12-17 04:00 PT", "case": "The Rodrigo Duterte ICC case", "posts24h": "Unverified", "capped": true, "pctRise": "Unverified" }
   ]
 }
