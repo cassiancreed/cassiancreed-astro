@@ -390,14 +390,29 @@ function decorate(row) {
   };
 }
 
+function cardKey(name) {
+  const card = cardFor(name);
+  if (card) return card.match.toString();
+  const extra = TRENDING_EXTRAS.find((item) => item.match(name));
+  return extra ? extra.match.toString() : name.toLowerCase();
+}
+
 export function buildCaseSummaryCards(active, trendingCases = []) {
-  const cards = active.map(decorate);
-  const seen = new Set(cards.map((row) => row.name.toLowerCase()));
+  const cards = [];
+  const seen = new Set();
+
+  for (const row of active.map(decorate)) {
+    const key = cardKey(row.name);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    cards.push(row);
+  }
 
   for (const trend of trendingCases) {
     const extra = TRENDING_EXTRAS.find((item) => item.match(trend.title));
     if (extra) {
-      if ([...seen].some((name) => extra.match(name) || extra.name.toLowerCase() === name)) continue;
+      const key = extra.match.toString();
+      if (seen.has(key) || cards.some((row) => extra.match(row.name))) continue;
       cards.push({
         name: extra.name,
         href: extra.href,
@@ -408,14 +423,17 @@ export function buildCaseSummaryCards(active, trendingCases = []) {
         freeHref: extra.freeHref || null,
         paid: paidGuide(extra.paid, extra.paidContent || 'case_summaries_card'),
       });
-      seen.add(extra.name.toLowerCase());
+      seen.add(key);
       continue;
     }
-    const already = cards.some((row) => cardFor(row.name)?.match(trend.title) || row.name.toLowerCase().includes(trend.title.toLowerCase().slice(0, 12)));
+    const already = cards.some((row) => cardFor(row.name)?.match(trend.title));
     if (!already && !CARDS.some((card) => card.match(trend.title))) {
       throw new Error(`case-summaries: trending case "${trend.title}" is not listed`);
     }
   }
 
-  return cards;
+  return cards.sort((a, b) => {
+    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+    return (a.sort || '9999-99-99').localeCompare(b.sort || '9999-99-99') || a.name.localeCompare(b.name);
+  });
 }

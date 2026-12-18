@@ -123,14 +123,14 @@ const summariesUpdatedText = summariesUpdatedISO ? formatCalendarDate(summariesU
   .case-index h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; margin: 0 0 1rem; }
   .case-index__active, .case-index__results { list-style: none; margin: 0; padding: 0; }
   .case-index__card { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .case-index__heading, .case-index__results a {
+  .case-index__heading, .case-index__results :global(a) {
     display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
     color: var(--ink); text-decoration: none;
   }
-  .case-index__results a { padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .case-index__results :global(a) { padding: 11px 0; border-bottom: 1px solid var(--line); }
   .case-index__name { min-width: 0; }
-  .case-index__heading:hover .case-index__name, .case-index__results a:hover .case-index__name { text-decoration: underline; text-underline-offset: 3px; }
-  .case-index__date { flex: 0 0 auto; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .case-index__heading:hover .case-index__name, .case-index__results :global(a:hover) .case-index__name { text-decoration: underline; text-underline-offset: 3px; }
+  .case-index__date, .case-index__results :global(.case-index__date) { flex: 0 0 auto; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
   .case-index__bullets { margin: 10px 0 0; padding-left: 1.15rem; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
   .case-index__bullets li { margin: 0.25rem 0; }
   .case-index__links { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 10px 0 0; }
@@ -141,6 +141,6 @@ const summariesUpdatedText = summariesUpdatedISO ? formatCalendarDate(summariesU
   .case-index__results { margin-top: 8px; }
   .case-index__empty { margin: 10px 0 0; color: var(--ink-3); font-size: 15px; }
   @media (max-width: 560px) {
-    .case-index__heading, .case-index__results a { flex-direction: column; gap: 2px; align-items: flex-start; }
+    .case-index__heading, .case-index__results :global(a) { flex-direction: column; gap: 2px; align-items: flex-start; }
   }
 </style>
