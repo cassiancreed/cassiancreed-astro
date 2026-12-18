@@ -1,5 +1,12 @@
 ---
 import CaseCourtPage from '../../components/CaseCourtPage.astro';
+import { JURY_CHESS_PRICE_TEXT } from '../../data/book-prices.mjs';
+import { RETAIL_STORE_LINKS } from '../../data/retail-store-links.mjs';
+
+// Jury Chess cross-links live only on this page. The $1.99 case guide above
+// stays the case read. These two buttons are the same $4.99 book, sold in two places.
+const juryChessBeehiiv = 'https://cassiancreed.beehiiv.com/products/jury-chess-authority-edition-v3-2?utm_source=cassiancreed.com&utm_medium=court_dates&utm_campaign=jury_chess&utm_content=court_dates_mangione_jury_chess';
+const juryChessAmazon = RETAIL_STORE_LINKS['jury-chess-authority-edition-v3-2'].amazon;
 ---
 <CaseCourtPage
   title="When Is Luigi Mangione's Next Court Date? | Court Calendar"
@@ -25,4 +32,31 @@ import CaseCourtPage from '../../components/CaseCourtPage.astro';
     freeUrl: '/post/luigi-mangione-psychiatric-defense-withdrawn-trial-2026/',
     freeText: 'Read the free Brian Thompson case explainer',
   }}
-/>
+>
+  <aside class="jury-cross" aria-label="Jury Chess book">
+    <p class="jury-cross__k">How a criminal jury trial works</p>
+    <p>The $1.99 guide above is about Brian Thompson's case. <em>Jury Chess: How Criminal Jury Trials Actually Work</em> ({JURY_CHESS_PRICE_TEXT}) is a different book. It explains how a criminal jury trial works, in plain words. It does not say what a jury should decide. In the New York case, Luigi Mangione has pleaded not guilty and is presumed innocent.</p>
+    <div class="jury-cross__offer">
+      <a class="jury-cross__btn" data-link-type="book" href={juryChessAmazon} target="_blank" rel="noopener noreferrer" data-book-key="jury-chess" data-retail-store="amazon" data-cta-placement="court_dates_mangione_jury_chess_amazon"><span class="calendar-badge" data-link-type="book" aria-hidden="true">{JURY_CHESS_PRICE_TEXT} KINDLE</span><span>Get Jury Chess on Amazon: {JURY_CHESS_PRICE_TEXT} Kindle &rarr;</span></a>
+      <a class="jury-cross__btn" data-link-type="book" href={juryChessBeehiiv} target="_blank" rel="noopener noreferrer" data-book-key="jury-chess" data-cta-placement="court_dates_mangione_jury_chess"><span class="calendar-badge" data-link-type="book" aria-hidden="true">{JURY_CHESS_PRICE_TEXT} BOOK</span><span>Get Jury Chess on beehiiv: {JURY_CHESS_PRICE_TEXT} Authority Edition &rarr;</span></a>
+    </div>
+  </aside>
+</CaseCourtPage>
+
+<style>
+  .jury-cross { margin: .85rem 0 0; padding: 1.1rem 1.15rem; background: var(--bg-3, #1d1916); border: 1px solid #d8b4fe; border-radius: 10px; }
+  .jury-cross__k { font-family: var(--mono, monospace); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #d8b4fe; margin: 0 0 .6rem; }
+  .jury-cross p { margin: 0 0 .8rem; }
+  .jury-cross__offer { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; }
+  .jury-cross__btn { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; padding: 12px 16px; border-radius: 8px; background: #f6c76b; color: #14110f; font-family: var(--sans); font-size: 16px; font-weight: 700; line-height: 1.35; text-align: left; text-decoration: none; }
+  .jury-cross__btn > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .jury-cross__btn:hover { background: #ffd98a; color: #14110f; text-decoration: none; }
+  .jury-cross__btn:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+  .jury-cross__btn:focus-visible { outline: 3px solid #f4efe8; outline-offset: 3px; }
+  .jury-cross__btn .calendar-badge { background: #14110f; color: #d8b4fe !important; }
+  @media (max-width: 560px) {
+    .jury-cross { padding: 1rem; }
+    .jury-cross__btn { display: flex; width: 100%; font-size: 15px; padding: 12px 14px; }
+    .jury-cross__btn .calendar-badge { display: none; }
+  }
+</style>

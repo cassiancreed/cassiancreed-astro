@@ -126,6 +126,10 @@ const expectedJuryChessCheckoutCtas = new Map([
   ['/post/what-actually-happens-when-a-jury-deliberates/', [
     `${juryChessProductUrl}?utm_source=website&utm_medium=book_cta&utm_campaign=what-actually-happens-when-a-jury-deliberates&utm_content=what-actually-happens-when-a-jury-deliberates_end`,
   ]],
+  // Mangione court-dates page only. Same $4.99 Authority Edition, under the $1.99 case guide.
+  ['/court-dates/luigi-mangione/', [
+    `${juryChessProductUrl}?utm_source=cassiancreed.com&utm_medium=court_dates&utm_campaign=jury_chess&utm_content=court_dates_mangione_jury_chess`,
+  ]],
 ]);
 
 let juryChessCheckoutCtaCount = 0;
@@ -140,7 +144,7 @@ for (const [route, file] of routes) {
     failures.push(`${route}: Jury Chess checkout CTAs do not match the attribution contract; expected ${JSON.stringify(expected)}, found ${JSON.stringify(actual)}`);
   }
 }
-if (juryChessCheckoutCtaCount !== 16) failures.push(`expected 16 Jury Chess checkout CTAs, found ${juryChessCheckoutCtaCount}`);
+if (juryChessCheckoutCtaCount !== 17) failures.push(`expected 17 Jury Chess checkout CTAs, found ${juryChessCheckoutCtaCount}`);
 
 const beehiivProductUrlPrefix = 'https://cassiancreed.beehiiv.com/products/';
 const expectedProductMetadata = new Map([
@@ -192,6 +196,13 @@ const expectedProductMetadata = new Map([
       href: `${juryChessProductUrl}?utm_source=cassiancreed.com&utm_medium=day_one_explainer&utm_campaign=jury_chess&utm_content=closing_cta`,
       bookKey: 'jury-chess',
       placement: 'day_one_explainer_closing',
+    },
+  ]],
+  ['/court-dates/luigi-mangione/', [
+    {
+      href: `${juryChessProductUrl}?utm_source=cassiancreed.com&utm_medium=court_dates&utm_campaign=jury_chess&utm_content=court_dates_mangione_jury_chess`,
+      bookKey: 'jury-chess',
+      placement: 'court_dates_mangione_jury_chess',
     },
   ]],
 ]);
