@@ -1,0 +1,212 @@
+---
+import Base from '../layouts/Base.astro';
+import { pageSchema } from '../utils/page-schema.mjs';
+import '../styles/calendar-explainer-links.css';
+
+const TITLE = 'Mangione Rolling Updates';
+const DESCRIPTION = 'Live court log for Brian Thompson\'s case. Federal sentence: 425 months. New York trial set for Feb. 9, 2027. He pleaded not guilty to the state charges.';
+const STRIPE_URL = 'https://buy.stripe.com/aFaaEX2LvgGp81c6Ee7IY03?' + new URLSearchParams({
+  client_reference_id: 'site-mangione-rolling-updates-buy',
+});
+const GUIDE_URL = 'https://cassiancreed.beehiiv.com/products/brian-thompson-luigi-mangione-two-courts?' + new URLSearchParams({
+  utm_source: 'cassiancreed.com',
+  utm_medium: 'mangione_rolling_updates',
+  utm_campaign: 'explainer_luigi_v1',
+  utm_content: 'mangione_rolling_updates',
+});
+const jsonld = pageSchema({
+  type: 'WebPage',
+  title: TITLE,
+  headline: 'Brian Thompson\'s case: live court log',
+  description: DESCRIPTION,
+  path: '/mangione-rolling-updates/',
+  source: 'src/pages/mangione-rolling-updates.astro',
+});
+---
+<Base title={TITLE} description={DESCRIPTION} jsonld={jsonld}>
+  <script is:inline>
+    try {
+      if (new URLSearchParams(location.search).get('paid') === '1') {
+        document.documentElement.classList.add('mangione-paid');
+      }
+    } catch (e) {}
+  </script>
+
+  <article class="post rolling">
+    <div class="rolling__banner" id="paid-banner" role="status" hidden>
+      <p class="evidence evidence--accent">Pass active</p>
+      <h2>Thank you. Your Mangione Rolling Update Pass is active.</h2>
+      <p>Bookmark this page. This is where the live rolling updates stay. Watch your email for alerts when a new court filing is made.</p>
+    </div>
+
+    <p class="evidence evidence--accent">Rolling updates</p>
+    <h1>Brian Thompson&rsquo;s case: live court log</h1>
+    <p class="post__note">Updated December 18, 2026. Court dates can move. This page is general information, not legal advice.</p>
+
+    <div class="post__content">
+      <p>Brian Thompson was 50. He was the chief executive of UnitedHealthcare. He was a husband and a father of two sons. He was shot and killed in Manhattan on December 4, 2024.</p>
+      <p>This page is the live court log for his case. It covers the federal sentence and the New York state case that is still ahead.</p>
+
+      <section class="rolling__buy" id="buy-pass" aria-labelledby="buy-pass-title">
+        <p class="rolling__k">One-time pass</p>
+        <h2 id="buy-pass-title">Mangione Rolling Update Pass &mdash; $2.99</h2>
+        <p>Pay once. This pass includes:</p>
+        <ul>
+          <li>Email alerts when a major court filing is made</li>
+          <li>This live-updating court log through the New York state trial and any appeals</li>
+        </ul>
+        <p>
+          <a class="rolling__cta" href={STRIPE_URL} data-cta-placement="mangione_rolling_updates_buy">
+            <span class="calendar-badge" data-link-type="paid" aria-hidden="true">$2.99 PASS</span>
+            <span>Get the $2.99 Rolling Update Pass &rarr;</span>
+          </a>
+        </p>
+        <p class="rolling__fine">Secure checkout by Stripe. After you pay, you come back to this page. Questions: email <a href="mailto:cassiancreed@cassiancreed.com">cassiancreed@cassiancreed.com</a>.</p>
+      </section>
+
+      <section class="rolling__log" aria-labelledby="rolling-log-title">
+        <h2 id="rolling-log-title">Live rolling updates</h2>
+        <p class="rolling__stamp">Updated December 18, 2026</p>
+
+        <article class="rolling__entry">
+          <p class="rolling__when"><time datetime="2026-12-18">Dec. 18, 2026</time> &mdash; Federal sentencing (SDNY)</p>
+          <p>U.S. District Judge Margaret Garnett sentenced Luigi Mangione to <strong>425 months (35 years, 5 months)</strong> in federal prison. The sentence is for federal stalking charges that resulted in the death of UnitedHealthcare CEO Brian Thompson. The judge stated the federal sentence should run concurrently with any future state sentence.</p>
+          <p>The federal plea and this sentence are facts. The time to challenge them is still open. No challenge has been recorded as of December 18, 2026.</p>
+        </article>
+
+        <article class="rolling__entry">
+          <p class="rolling__when">Next major date &mdash; New York state murder trial</p>
+          <p>The separate New York state murder trial remains scheduled for <strong>Feb. 9, 2027</strong>. The start time has not been publicly verified. The date can still move.</p>
+          <p>Mangione has pleaded not guilty to the state charges and is presumed innocent on those counts unless proven guilty in court.</p>
+        </article>
+      </section>
+
+      <section class="rolling__links" aria-labelledby="rolling-links-title">
+        <h2 id="rolling-links-title">More on this case</h2>
+        <p>
+          <a class="calendar-resource" data-link-type="free" href="/court-dates/luigi-mangione/">
+            <span class="calendar-badge" data-link-type="free">FREE</span>
+            <span>Free Mangione court timeline &rarr;</span>
+          </a>
+        </p>
+        <p>
+          <a class="calendar-resource" data-link-type="paid" href={GUIDE_URL} target="_blank" rel="noopener noreferrer" data-book-key="brian-thompson-luigi-mangione-two-courts" data-cta-placement="mangione_rolling_updates_guide">
+            <span class="calendar-badge" data-link-type="paid" aria-hidden="true">$1.99 GUIDE</span>
+            <span>Get the $1.99 case guide &rarr;</span>
+          </a>
+        </p>
+      </section>
+
+      <section class="rolling__sources" aria-labelledby="rolling-sources-title">
+        <h2 id="rolling-sources-title">Sources</h2>
+        <ul>
+          <li><a href="https://www.justice.gov/usao-sdny/pr/statement-us-attorney-jamie-mcdonald-sentencing-luigi-mangione" target="_blank" rel="noopener noreferrer">U.S. Attorney&rsquo;s Office, Southern District of New York, Dec. 18, 2026</a> &mdash; sentenced to 425 months in prison.</li>
+          <li><a href="https://www.theguardian.com/us-news/live/2026/dec/18/luigi-mangione-sentencing-updates" target="_blank" rel="noopener noreferrer">The Guardian, Dec. 18, 2026</a> &mdash; 425 months, or 35 years and five months.</li>
+          <li><a href="https://www.fox5ny.com/news/luigi-mangione-sentenced-what-know-state-trial" target="_blank" rel="noopener noreferrer">FOX 5 New York, Dec. 18, 2026</a> &mdash; the judge stated the federal sentence should run concurrently with any state sentence.</li>
+          <li><a href="/court-dates/luigi-mangione/">Cassian Creed court-date page</a> &mdash; New York state trial set for Feb. 9, 2027. He has pleaded not guilty to the state charges and is presumed innocent.</li>
+        </ul>
+      </section>
+    </div>
+  </article>
+
+  <script is:inline>
+    (function () {
+      var paid = false;
+      try { paid = new URLSearchParams(location.search).get('paid') === '1'; } catch (e) {}
+      var banner = document.getElementById('paid-banner');
+      var buy = document.getElementById('buy-pass');
+      if (paid) {
+        if (banner) banner.hidden = false;
+        if (buy) buy.hidden = true;
+      }
+    })();
+  </script>
+</Base>
+
+<style>
+  .rolling { padding-bottom: 3rem; }
+  .rolling__banner {
+    margin: 0 0 1.5rem;
+    padding: 1.1rem 1.15rem;
+    background: var(--bg-3);
+    border: 1px solid #86efac;
+    border-radius: 10px;
+  }
+  .rolling__banner h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(24px, 3.4vw, 32px);
+    line-height: 1.15;
+    margin: 0.35rem 0 0.6rem;
+  }
+  .rolling__banner p { margin: 0; }
+  .rolling__buy {
+    margin: 1.4rem 0 1.8rem;
+    padding: 1.15rem 1.2rem;
+    background: var(--bg-3);
+    border: 1px solid #f6c76b;
+    border-radius: 10px;
+  }
+  .rolling__k {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f6c76b;
+    margin: 0 0 0.45rem;
+  }
+  .rolling__buy h2 { margin-top: 0; }
+  .rolling__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #f6c76b;
+    color: #14110f;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+  }
+  .rolling__cta:hover { background: #ffd98a; color: #14110f; text-decoration: none; }
+  .rolling__cta:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+  .rolling__cta:focus-visible { outline: 3px solid #f4efe8; outline-offset: 3px; }
+  .rolling__cta .calendar-badge { background: #14110f; color: #f6c76b !important; }
+  .rolling__fine { font-size: 14px; color: var(--ink-2); }
+  .rolling__stamp {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 1rem;
+  }
+  .rolling__entry {
+    margin: 0 0 1rem;
+    padding: 1rem 1.1rem;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+  }
+  .rolling__when {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin: 0 0 0.55rem;
+  }
+  .rolling__entry p:last-child { margin-bottom: 0; }
+  .rolling__links p { margin: 0 0 0.7rem; }
+  html.mangione-paid .rolling__banner { display: block; }
+  html.mangione-paid .rolling__banner[hidden] { display: block; }
+  html.mangione-paid .rolling__buy { display: none; }
+  @media (max-width: 560px) {
+    .rolling__cta { display: flex; width: 100%; }
+  }
+</style>
