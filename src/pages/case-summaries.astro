@@ -4,6 +4,8 @@ import { pageSchema } from '../utils/page-schema.mjs';
 import liveTsv from '../data/court-calendar.tsv?raw';
 import archiveTsv from '../data/court-calendar-archive.tsv?raw';
 import { buildCaseSummaryIndex } from '../data/case-summaries.mjs';
+import { gitLastmod } from '../utils/search-index.mjs';
+import { formatCalendarDate } from '../data/court-calendar-parser.mjs';
 
 const { active, past } = buildCaseSummaryIndex(liveTsv, archiveTsv);
 const description = 'Active cases we follow, each with its next date, and a search of older cases.';
@@ -16,9 +18,13 @@ const jsonld = pageSchema({
   source: 'src/pages/case-summaries.astro',
 });
 const pastJson = JSON.stringify(past).replace(/</g, '\\u003c');
+// Visible freshness line uses the same git last-modified date as JSON-LD.
+const summariesUpdatedISO = gitLastmod('src/pages/case-summaries.astro');
+const summariesUpdatedText = summariesUpdatedISO ? formatCalendarDate(summariesUpdatedISO) : '';
 ---
 <Base title="Case Summaries" description={description} jsonld={jsonld}>
   <div class="wrap case-index">
+    {summariesUpdatedText && <p class="evidence evidence--accent case-index__updated">Updated {summariesUpdatedText}</p>}
     <h1>Active cases</h1>
     <ul class="case-index__active">
       {active.map((row) => (
@@ -92,6 +98,7 @@ const pastJson = JSON.stringify(past).replace(/</g, '\\u003c');
 
 <style>
   .case-index { max-width: 760px; padding-block: 2rem 3.5rem; }
+  .case-index__updated { margin: 0 0 .65rem; }
   .case-index h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; margin: 0 0 1rem; }
   .case-index__active, .case-index__results { list-style: none; margin: 0; padding: 0; }
   .case-index__active a, .case-index__results a {
