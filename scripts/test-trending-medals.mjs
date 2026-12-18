@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  rankCases, MEDALS, recentRise, risingFeed, risingHeader, risingBoard, grokSignal, newsSignal, metaSignal, caseSignals, normCaseName, rowForTitle,
+  rankCases, rankByFollowing, TOP_CASES_LIMIT, MEDALS, recentRise, risingFeed, risingHeader, risingBoard, grokSignal, newsSignal, metaSignal, caseSignals, normCaseName, rowForTitle,
   X_POSTS_24H_FLOOR, NEWS_24H_FLOOR, META_POSTS_24H_FLOOR, RISING_FLOORS, RISING_RANK,
   sincePeakFor, round1, spikeDayFor, spikeDayProximityScore, caseDeltaFeed, DELTA_BASIS, SPIKE_PROXIMITY_HORIZON_DAYS,
 } from '../src/data/trending-rank.mjs';
@@ -478,6 +478,30 @@ test('day-1 Meta baseline matches short names and does not count a null rise', a
   assert.equal(batch.rows.length, 1);
   assert.equal(metaSignal(batch.rows[0]).rising, true);
   assert.equal(metaSignal(batch.rows[0]).pctRise, 25);
+});
+
+test('top cases are the five biggest followings by Grok Radar 7-day average, and search rank is unchanged', () => {
+  assert.equal(TOP_CASES_LIMIT, 5);
+  const radar = read('grok-radar.snapshot.json');
+  const top = rankByFollowing(cards.cases, radar.rows);
+  assert.equal(top.length, 5);
+  assert.deepEqual(top.map((c) => c.title), [
+    'The Lindsay Clancy case',
+    'The Idaho student murders: the Bryan Kohberger case',
+    'The Rodrigo Duterte ICC case',
+    "Maggie and Paul Murdaugh: Alex Murdaugh's retrial",
+    'The Naresh Bhatt case',
+  ]);
+  assert.deepEqual(top.map((c) => c.followingAvg7), [316.57, 48.71, 38, 13.71, 2.29]);
+  assert.deepEqual(top.map((c) => c.rank), [1, 2, 3, 4, 5]);
+  const tied = rankByFollowing(
+    [{ title: 'Low' }, { title: 'Tied B' }, { title: 'High' }, { title: 'Tied A' }, { title: 'Missing' }, { title: 'Mid' }],
+    [{ case: 'Low', avg7: 1 }, { case: 'Tied B', avg7: 5 }, { case: 'High', avg7: 9 }, { case: 'Tied A', avg7: '5' }, { case: 'Mid', avg7: 3 }],
+  );
+  assert.deepEqual(tied.map((c) => c.title), ['High', 'Tied B', 'Tied A', 'Mid', 'Low']);
+  const search = rankCases(cards.cases, trends);
+  assert.equal(search.length, cards.cases.length);
+  assert.equal(search.filter((c) => c.scale === 'shared').length, 5);
 });
 
 test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of-4 list', () => {

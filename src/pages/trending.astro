@@ -6,16 +6,24 @@ import CertaintyBadge from '../components/CertaintyBadge.astro';
 import CertaintyLegend from '../components/CertaintyLegend.astro';
 import snapshot from '../data/grok-radar.snapshot.json';
 import metaSnapshot from '../data/meta-radar.snapshot.json';
-import { rankCases, MEDALS, MEDAL_ICON, sincePeakFor } from '../data/trending-rank.mjs';
+import { rankCases, rankByFollowing, MEDALS, MEDAL_ICON, sincePeakFor } from '../data/trending-rank.mjs';
 import { peakDayMove } from '../data/trending-live.mjs';
 import { loadHybridExternal } from '../data/trending-signals.mjs';
-// JOB 234-1211: one ranked list by 7-day search interest (see trending-rank.mjs); the phase is a tag on each card.
+// JOB 234-1211: rankCases is still the Google Trends order used by the medals feed.
+// The Top cases grid uses rankByFollowing: Grok Radar 7-day average posts (avg7).
 // JOB 493: each card shows the current value versus its previous peak, then the daily move.
 // Those figures are painted here as the fallback. The client script below replaces them
 // from the live medals feed when that fetch succeeds.
-const ranked = rankCases(data.cases, trends);
+const searchRanked = rankCases(data.cases, trends);
+const searchByTitle = new Map(searchRanked.map((c) => [c.title, c]));
+// Order is biggest-following. Search avg7, scale, and the peak series stay on the card.
+const ranked = rankByFollowing(data.cases, snapshot.rows).map((c) => {
+  const search = searchByTitle.get(c.title);
+  return search ? { ...search, rank: c.rank, followingAvg7: c.followingAvg7 } : c;
+});
 const external = await loadHybridExternal(data.cases, trends, { snapshot, metaSnapshot });
 const moveByTitle = new Map(ranked.map((c) => [c.title, peakDayMove(sincePeakFor(c, trends, external))]));
+const followingAsOf = snapshot.rows?.[0]?.date || snapshot.capturedAt || '';
 const phaseOf = Object.fromEntries(data.phases.map((ph) => [ph.key, ph]));
 // Shared phase labels stay on the catalog. A card may set phaseLabel to change only its tag.
 const phaseLabelOf = (c) => c.phaseLabel || phaseOf[c.phase]?.label;
@@ -47,16 +55,18 @@ const colors = ['#e0563b', '#6aa9ff', '#e6c04a', '#7bd88f', '#c792ea'];
 const jsonld = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Trending True Crime Cases — Cassian Creed",
-  "description": "True-crime cases getting attention right now, grouped by where each one is in its news cycle, each linked to its court date.",
+  "name": "Top cases — Cassian Creed",
+  "description": "The five biggest-following true-crime cases, each linked to its court date. Search interest is charted separately.",
   "dateModified": pageUpdatedISO,
   "url": "https://cassiancreed.com/trending/"
 };
 ---
-<Base title="Trending True Crime Cases — Cassian Creed" description="True-crime cases getting attention right now, grouped by where each one is in its news cycle, each linked to its court date." jsonld={jsonld}>
+<Base title="Top cases — Cassian Creed" description="The five biggest-following true-crime cases, each linked to its court date. Search interest is charted separately." jsonld={jsonld}>
   <section class="hero wrap">
+    <p class="trend-updated"><time datetime={trends.refreshedAt}>Updated {trends.refreshedText}</time></p>
     <p class="evidence evidence--accent">Trending Now</p>
-    <h1>The cases everyone's following.</h1>
+    <h1>Top cases</h1>
+    <p class="trend-kicker">The cases everyone's following.</p>
     <p class="trend-lede">The cases getting attention right now, grouped by where each one is in its news cycle. <strong>Trending is not guilt:</strong> a case on this list is getting attention; that says nothing about who did what. Each one links to its court date, and to our victim-first case file where we have one.</p>
     <p class="trend-stamp"><span id="trend-stamp" data-last-day={trends.lastFullDay} data-last-text={trends.asOfText} data-cards={data.updatedText}>{stampText}</span> {data.method}</p>
     <script is:inline>
@@ -89,8 +99,9 @@ const jsonld = {
   </section>
 
   <section class="wrap trend-phase">
+    <p class="trend-phase__name">Top cases</p>
     <h2 class="trend-phase__title">Ranked by searches this week</h2>
-    <p class="trend-phase__blurb">Cases in order of U.S. search interest over the past 7 days (Google Trends, through {trends.asOfText}). The top five are compared on one shared scale; the rest have small search numbers, so their order is rough. Each card&rsquo;s tag says where the case is in its news cycle: {data.phases.map((ph) => ph.label).join(', ')}.</p>
+    <p class="trend-phase__blurb">These five are the biggest-following cases, ordered by the 7-day average of posts on X (Grok Radar{followingAsOf ? `, ${followingAsOf}` : ''}). That order is separate from U.S. search volume. The chart above is the search comparison. Each card still shows its search average, how far the current reading sits from its previous peak, and whether it moved up, down, or held since the previous day. Each card&rsquo;s tag says where the case is in its news cycle: {data.phases.map((ph) => ph.label).join(', ')}.</p>
     <ol class="trend-grid">
       {ranked.map((c, i) => {
         const move = moveByTitle.get(c.title);
@@ -149,9 +160,13 @@ const jsonld = {
     .trend-legend{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink-2)}
     .trend-legend em{color:var(--ink-3);font-style:normal;font-size:12px}
     .trend-key{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
-    .trend-lede{color:var(--ink-2);max-width:62ch;font-size:18px;margin:18px 0 0}
+    .trend-updated{margin:4px 0 16px;padding:16px 18px;background:var(--bg-2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+    .trend-updated time{font:inherit;color:inherit}
+    .trend-kicker{color:var(--ink-2);font-size:18px;margin:12px 0 0}
+    .trend-lede{color:var(--ink-2);max-width:62ch;font-size:18px;margin:10px 0 0}
     .trend-phase{padding-top:6px}
-    .trend-phase__title{font-family:var(--serif);font-weight:600;font-size:26px;margin:22px 0 4px}
+    .trend-phase__name{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.4vw,44px);line-height:1.1;margin:22px 0 2px;letter-spacing:-.02em}
+    .trend-phase__title{font-family:var(--serif);font-weight:600;font-size:26px;margin:8px 0 4px}
     .trend-phase__blurb{color:var(--ink-3);font-size:15px;max-width:68ch;margin:0 0 12px}
     .trend-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:8px 0 28px}
     .trend-card{display:block;background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:20px 22px;transition:border-color .2s,transform .2s}
