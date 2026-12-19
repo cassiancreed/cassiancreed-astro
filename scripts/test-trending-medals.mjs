@@ -1247,8 +1247,8 @@ test('fastest rising excludes a negative headline and a Past the peak badge', ()
     'The Luigi Mangione federal sentencing',
     'The Lindsay Clancy case',
     'The Richard Glossip case',
-    'The Susan Smith parole hearing',
     'The Delphi murders: the Richard Allen appeal',
+    'The Idaho student murders: the Bryan Kohberger case',
   ]);
   const extra = [
     { trendKey: 'neghead', title: 'Negative headline gainer', phase: 'buildup', status: 'STILL BUILDING', avg7: 11, scale: 'solo', rank: 20, _i: 20, checked: '2026-12-16' },
@@ -1282,9 +1282,9 @@ test('fastest rising excludes a negative headline and a Past the peak badge', ()
   assert.ok(smith.speed > 0);
   assert.equal(smith.phaseLabel, 'Past the peak');
   const smithHeadline = headlineStatFor(smith, smith);
-  assert.equal(smithHeadline.n, 40);
-  assert.equal(smithHeadline.text, '+40.0%');
-  assert.match(smithHeadline.label, /Google Trends/);
+  assert.equal(smithHeadline.n, 16.7);
+  assert.equal(smithHeadline.text, '+16.7%');
+  assert.match(smithHeadline.label, /X posts/);
   assert.equal(smith.grokRadar.posts24h, 2);
   assert.equal(isFastestRisingGainer(smith), false);
 

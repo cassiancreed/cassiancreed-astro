@@ -1,9 +1,9 @@
 {
-  "capturedAt": "2026-12-19T04:37:43Z",
+  "capturedAt": "2026-12-19T10:38:39Z",
   "sheetId": "1SvrivfHAm1RGYSWbFCmCZPazo7pUXlAsTkLSaZMmPyw",
   "gid": 221806935,
   "tab": "Grok Radar",
-  "note": "Newest Grok Radar batch on the sheet, 2026-12-18 17:59 PT. The sheet listed 7 rows: Richard Glossip twice and Lindsay Clancy twice, with identical numbers, and no row for Rodrigo Duterte, Tomasz Kosowski, Naresh Bhatt, Jared Bridegan, Dwain Hall, Jonathan Rinderknecht, Luigi Mangione, or Richard Allen. This file keeps one row per case that was present. A case with no row gets no X vote. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable.",
+  "note": "Newest Grok Radar batch on the sheet, re-read for the Dec. 19 2:33 a.m. PT failover, remains 2026-12-18 17:59 PT. The sheet listed 7 rows: Richard Glossip twice and Lindsay Clancy twice, with identical numbers, and no row for Rodrigo Duterte, Tomasz Kosowski, Naresh Bhatt, Jared Bridegan, Dwain Hall, Jonathan Rinderknecht, Luigi Mangione, or Richard Allen. This file keeps one row per case that was present. A case with no row gets no X vote. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable.",
   "rows": [
     { "date": "2026-12-18 17:59 PT", "case": "The Richard Glossip case", "posts24h": 204, "avg7": 42.86, "pctRise": 376.0, "topPostId": "2133929168542847343", "topPostViews": 73844, "rank": 1 },
     { "date": "2026-12-18 17:59 PT", "case": "Maggie and Paul Murdaugh: Alex Murdaugh's retrial", "posts24h": 26, "avg7": 14.57, "pctRise": 78.4, "topPostId": "2133940378109661571", "topPostViews": 10452, "rank": 3 },
