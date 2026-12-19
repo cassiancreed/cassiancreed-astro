@@ -2,7 +2,7 @@
 title: "Nancy Guthrie Update: What We Know About the Tucson Abduction"
 description: "The latest on the Nancy Guthrie case: what is verified in the active search for the missing 84-year-old, where the investigation stands, the $100,000 FBI reward — and the scams now exploiting it."
 pubDate: 2026-06-23
-updatedDate: 2026-08-06
+updatedDate: 2026-12-19
 tag: "Case Files"
 featured: false
 victim: "Nancy Guthrie, 84"
@@ -22,7 +22,7 @@ listen:
 
 Before she was a headline, Nancy Guthrie was a mother and a grandmother. She is 84 years old. She is the mother of "TODAY" co-anchor Savannah Guthrie and of her older daughter, Annie Guthrie. On the last night anyone in her family saw her, she had spent the evening at Annie's home outside Tucson. Hours later, she was gone.
 
-> **Case status — updated August 6, 2026:** Nancy Guthrie remains missing, and the investigation is active. No person has been publicly identified or charged in her abduction. The masked individual shown in released doorbell footage remains unidentified. In a separate federal case, Derrick Callella pleaded guilty to harassing communications sent to the family; he has not been charged in Guthrie's disappearance. The FBI currently offers a reward of up to $100,000, while the family has separately announced a reward of up to $1 million for information leading to her recovery.
+> **Case status — updated August 6, 2026:** Nancy Guthrie remains missing, and the investigation is active. No person has been publicly identified or charged in her abduction. The masked individual shown in released doorbell footage remains unidentified. In a separate federal case, Derrick Callella pleaded guilty to harassing communications sent to the family and was sentenced on Aug. 31, 2026 to probation; he has not been charged in Guthrie's disappearance and is not an abduction suspect. The FBI currently offers a reward of up to $100,000, while the family has separately announced a reward of up to $1 million for information leading to her recovery.
 
 ## What is verified
 
@@ -48,7 +48,7 @@ The two rewards in this case are separate offers. Nancy's family has separately 
 
 It is important not to confuse a related federal case with the abduction itself.
 
-Derrick Callella, a California man, pleaded guilty on July 2, 2026 to two federal counts of harassment for sending fake, "imposter" ransom communications to members of Nancy Guthrie's family. His sentencing is scheduled for September 10, 2026.
+Derrick Callella, a California man, pleaded guilty on July 2, 2026 to two federal counts of harassment for sending fake, "imposter" ransom communications to members of Nancy Guthrie's family. He was sentenced on August 31, 2026 to probation, Courthouse News, TheWrap, KGUN and KOLD reported.
 
 To be clear about what this is and what it is not: Callella has **not** been charged in Nancy Guthrie's abduction or disappearance. He is not a suspect in her abduction, and prosecutors have described his conduct as harassing the family — not taking part in her disappearance. The masked individual seen in the doorbell footage remains unidentified, and the search for whoever is responsible for Nancy's abduction is ongoing.
 

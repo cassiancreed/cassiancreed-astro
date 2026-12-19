@@ -242,7 +242,7 @@ export const CALENDAR_EXPLAINER_CASES = [
     "free": [
       {
         "url": "/post/what-happens-at-d4vds-monday-hearing/",
-        "text": "What Happens at D4vd's Monday Hearing"
+        "text": "What Happened at D4vd's Oct. 19 Hearing"
       }
     ],
     "paid": [
@@ -519,7 +519,7 @@ export const CALENDAR_EXPLAINER_CASES = [
     "free": [
       {
         "url": "/post/tyler-robinson-trial-date-charlie-kirk-case/",
-        "text": "When Is Tyler Robinson's Trial? No Date Yet in the Charlie Kirk Case"
+        "text": "When Is Tyler Robinson's Trial? Jury Selection Set for June 21, 2028"
       },
       {
         "url": "/post/inconclusive-ballistics-explained/",

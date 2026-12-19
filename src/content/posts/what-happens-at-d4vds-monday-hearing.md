@@ -1,8 +1,9 @@
 ---
-title: "What Happens at D4vd's Monday Hearing"
-seoTitle: "D4vd Court Hearing Oct. 19: What Happens Monday"
-description: "D4vd is due in an LA court Monday, Oct. 19, for a status conference. Here is what that means, where the case stands, and what could happen next."
+title: "What Happened at D4vd's Oct. 19 Hearing"
+seoTitle: "D4vd Court Hearing Oct. 19: What Happened, Next Date Jan. 11"
+description: "D4vd's Oct. 19 status conference was held. The next status conference is Jan. 11, 2027. He has pleaded not guilty and is presumed innocent."
 pubDate: 2026-10-17
+updatedDate: 2026-12-19
 tag: "Explainers"
 featured: false
 capture: "jury"
@@ -16,15 +17,15 @@ status: "Charged; pleaded not guilty; presumed innocent"
 
 **Update, October 20, 2026:** Monday's hearing took just minutes. Court TV reported that lawyers for both sides agreed to a trial date in February. CW39 reported on October 20, 2026 that the trial is scheduled for February 2027. The exact day was not reported. The next status conference is January 11, 2027 (LA Magazine; NBC Los Angeles). He has pleaded not guilty and is presumed innocent.
 
-The singer D4vd goes back to court on Monday, October 19, 2026. It is a short check-in hearing in downtown Los Angeles. It is not a trial. No verdict will come Monday.
+The singer D4vd went back to court on Monday, October 19, 2026. It was a short check-in hearing in downtown Los Angeles. It was not a trial. No verdict came that day. The next status conference is January 11, 2027.
 
 His legal name is David Anthony Burke. He is charged in the death of a girl in Los Angeles. She was 14 years old. He has pleaded not guilty. He is presumed innocent unless a jury finds him guilty.
 
-## What's happening Monday
+## What happened on Oct. 19
 
-News reports call Monday's hearing a status conference. ABC News described it as a check on whether both sides are ready for trial.
+News reports called the Oct. 19 hearing a status conference. ABC News described it as a check on whether both sides are ready for trial. The hearing was held. The next status conference is January 11, 2027.
 
-The time has not been publicly verified. Court times can change. Check our Court Calendar before Monday.
+The January 11 start time has not been publicly verified. Court times can change. Check our [Court Calendar](/court-calendar/#burke-status-2027-01-11).
 
 ## Who she was
 
@@ -53,14 +54,14 @@ Prosecutors have a theory about why this happened. A theory is not proof. A jury
 
 A status conference is a short meeting in court. The judge asks both sides, "Where are we?"
 
-**What could happen Monday:**
+**What a status conference can cover:**
 
-- The judge could set a trial date, or set another hearing.
-- The lawyers could ask for more time. New defense lawyers often need time to learn a big case.
-- Both sides could talk about evidence they still need to share.
-- Prosecutors could say whether they will seek the death penalty. That is possible, but no one has said it will happen Monday.
+- The judge can set a trial date, or set another hearing.
+- The lawyers can ask for more time. New defense lawyers often need time to learn a big case.
+- Both sides can talk about evidence they still need to share.
+- Prosecutors can say whether they will seek the death penalty.
 
-**What will not happen Monday:**
+**What a status conference does not do:**
 
 - No trial. No jury. No verdict.
 - Status conferences usually do not include witness testimony.
@@ -72,7 +73,7 @@ A status conference is a short meeting in court. The judge asks both sides, "Whe
 - **Delays.** A new defense team may ask for more time.
 - **The civil case.** The girl's parents filed a separate wrongful death lawsuit in September 2026. That is a different case from the criminal one.
 
-Our Court Calendar lists the January 11, 2027 status conference.
+Our Court Calendar lists the January 11, 2027 status conference as the next date.
 
 ## Want the full case in one place?
 
