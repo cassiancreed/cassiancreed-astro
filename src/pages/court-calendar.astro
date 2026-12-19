@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import CalendarExplainerLink from '../components/CalendarExplainerLink.astro';
 import CalendarCostBadge from '../components/CalendarCostBadge.astro';
 import HomeCourtCalendar from '../components/HomeCourtCalendar.astro';
+import MangioneRollingPass from '../components/MangioneRollingPass.astro';
 import CaptureBlock from '../components/CaptureBlock.astro';
 import SourceTierNote from '../components/SourceTierNote.astro';
 import CertaintyBadge from '../components/CertaintyBadge.astro';
@@ -110,6 +111,9 @@ const localDateParts = Object.fromEntries(
     .map((part) => [part.type, part.value]),
 );
 const BUILD_DATE = `${localDateParts.year}-${localDateParts.month}-${localDateParts.day}`;
+const rollingPassCheckout = 'https://buy.stripe.com/aFaaEX2LvgGp81c6Ee7IY03?' + new URLSearchParams({
+  client_reference_id: 'site-court-calendar-pass',
+});
 
 const NO_DATE = 'No confirmed upcoming court date found.';
 const TIME_NOT_VERIFIED = 'The time has not been publicly verified.';
@@ -309,6 +313,14 @@ const jsonld = {
 >
   <p class="wrap"><a href="/true-crime-watch-calendar/">What to watch: True Crime Watch Calendar →</a></p>
   <p class="wrap cal-sub" id="case-pages">Case pages: <a href="/court-dates/luigi-mangione/">Luigi Mangione</a> &middot; <a href="/court-dates/karen-read/">Karen Read</a> &middot; <a href="/court-dates/tyler-robinson/">Tyler Robinson</a> &middot; <a href="/court-dates/matthew-farwell/">Matthew Farwell</a> &middot; <a href="/court-dates/yella-beezy/">Yella Beezy (MO3 case)</a> &middot; <a href="/court-dates/">all case pages</a></p>
+  <div class="wrap">
+    <MangioneRollingPass
+      compact
+      checkoutHref={rollingPassCheckout}
+      placement="court_calendar_rolling_pass"
+      juryChessHref="/books/#jury-chess"
+    />
+  </div>
   <div class="wrap"><CertaintyLegend /></div>
   <HomeCourtCalendar fullPage>
     <div slot="after-first-week" id="court-updates">
