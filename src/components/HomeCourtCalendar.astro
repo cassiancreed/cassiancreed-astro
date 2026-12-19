@@ -103,6 +103,7 @@ const clientEntries = visibleEntries.map((entry) => ({
   sourceTier: entry.sourceTier || null,
   sourceTierLabel: entry.sourceTierLabel || null,
   certainty: certaintyFor(entry),
+  verified: entry.verified || '',
   tellUsHref: CORRECTION_MAILTO,
   link: entry.link,
   linkText: entry.linkText,
@@ -274,7 +275,7 @@ const visibleDayEntries = (entries) => {
             )}
             <p class="home-calendar__agenda-court">{entry.court}</p>
             <p class="home-calendar__agenda-source"><span>Source:</span> <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceLabel}</a></p>
-            <SourceTierNote entry={{ sourceTier: entry.sourceTier, sourceTierLabel: entry.sourceTierLabel, certainty: entry.certainty, src: entry.sourceUrl, srcLabel: entry.sourceLabel }} />
+            <SourceTierNote entry={{ sourceTier: entry.sourceTier, sourceTierLabel: entry.sourceTierLabel, certainty: entry.certainty, src: entry.sourceUrl, srcLabel: entry.sourceLabel, verified: entry.verified }} />
             <div class="home-calendar__agenda-actions">
               {entry.explainerLinks.map((link) => <CalendarExplainerLink link={link} />)}
               <a href={`/court-calendar/#${entry.id}`}>Calendar details &rarr;</a>
@@ -497,16 +498,20 @@ const visibleDayEntries = (entries) => {
         certBadge.href = '/how-we-check-our-facts/';
         certBadge.title = 'How we check our facts';
         certBadge.textContent = CERT_WORD[certLevel];
+        const checked = entry.verified || '';
+        const checkedWhen = /^\d{4}-\d{2}-\d{2}/.test(checked)
+          ? new Date(checked.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })
+          : checked;
+        if (checkedWhen) certBadge.textContent += ' \u00b7 checked ' + checkedWhen;
         const tierNote = document.createElement('p');
         if (entry.sourceTierLabel) {
           tierNote.className = 'source-tier';
           tierNote.dataset.sourceTier = entry.sourceTier || '';
-          tierNote.append(certBadge);
-          tierNote.append(document.createTextNode(' '));
           const tierLabel = document.createElement('strong');
           tierLabel.className = 'source-tier__label';
           tierLabel.textContent = entry.sourceTierLabel;
           tierNote.append(tierLabel);
+          if (checkedWhen) tierNote.append(document.createTextNode(' \u00b7 checked ' + checkedWhen));
           if (entry.sourceTier === 'news-single') {
             const more = document.createElement('span');
             more.className = 'source-tier__more';
@@ -831,6 +836,21 @@ const visibleDayEntries = (entries) => {
   .home-calendar__alert-noscript{color:var(--accent)}
   .case-alert__fallback a{color:var(--accent)}
   .case-alert__success{margin:20px 0 0;padding:14px;border-left:3px solid var(--accent);background:rgba(232,93,61,.08)}
+  @media(max-width:1366px){
+    .home-calendar--full .home-calendar__top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px}
+    .home-calendar--full .home-calendar__heading{flex:1 1 100%;min-width:0;max-width:100%}
+    .home-calendar--full .home-calendar__heading>div{min-width:0;max-width:100%;flex-wrap:wrap}
+    .home-calendar--full .home-calendar__controls{flex:1 1 100%;width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:8px 12px}
+    .home-calendar--full .home-calendar__search-wrap{min-width:0;width:100%;max-width:220px}
+    .home-calendar--full .home-calendar__controls h3{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:clamp(16px,2.1vw,24px)}
+    .home-calendar--full .home-calendar__controls-right{flex-wrap:wrap;min-width:0;max-width:100%}
+  }
+  @media(max-width:980px){
+    .home-calendar--full .home-calendar__controls{grid-template-columns:minmax(0,1fr) auto}
+    .home-calendar--full .home-calendar__controls h3{grid-column:1/-1;grid-row:1}
+    .home-calendar--full .home-calendar__search-wrap{grid-column:1;grid-row:2;max-width:none}
+    .home-calendar--full .home-calendar__controls-right{grid-column:2;grid-row:2}
+  }
   @media(max-width:760px){
     .home-calendar{margin-top:24px;padding:22px 14px}
     .home-calendar--full{margin-top:8px;padding:12px}
@@ -839,11 +859,11 @@ const visibleDayEntries = (entries) => {
     .home-calendar--full .home-calendar__heading h1{font-size:28px}
     .home-calendar--full .home-calendar__heading .evidence{margin:0 0 4px}
     .home-calendar--full .home-calendar__top{display:block;padding-bottom:8px}
-    .home-calendar--full .home-calendar__controls{margin-top:8px}
+    .home-calendar--full .home-calendar__controls{margin-top:8px;grid-template-columns:minmax(0,1fr) auto;gap:8px}
     .home-calendar__controls{grid-template-columns:1fr auto;gap:8px}
-    .home-calendar__controls h3{grid-column:1/-1;grid-row:1}
-    .home-calendar__search-wrap{grid-column:1;grid-row:2;width:100%}
-    .home-calendar__controls-right{grid-column:2;grid-row:2;gap:4px}
+    .home-calendar__controls h3,.home-calendar--full .home-calendar__controls h3{grid-column:1/-1;grid-row:1}
+    .home-calendar__search-wrap,.home-calendar--full .home-calendar__search-wrap{grid-column:1;grid-row:2;width:100%;max-width:none}
+    .home-calendar__controls-right,.home-calendar--full .home-calendar__controls-right{grid-column:2;grid-row:2;gap:4px}
     .home-calendar__controls button span{display:none}
     .home-calendar__today{display:inline-block!important;padding:7px 4px!important}
     .home-calendar__controls h3{font-size:21px}

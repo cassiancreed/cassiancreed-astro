@@ -1,6 +1,9 @@
 ---
 // Public source-count label for one calendar row. Confirmed rows and rows
 // whose sources do not clearly earn a tier render nothing.
+// When a source-tier label exists (for example "1 source, official"), that
+// label is the only source-count tag. The certainty badge is omitted so a
+// one-source official row cannot also say "3+ sources agree".
 // Badge sits inline beside nearby text — not a padded block.
 import { CORRECTION_MAILTO } from '../data/court-calendar-corrections.mjs';
 import { certaintyFor } from '../data/certainty.mjs';
@@ -10,13 +13,18 @@ const { entry } = Astro.props;
 const label = entry?.sourceTierLabel;
 const news = entry?.sourceTier === 'news-single';
 const level = entry ? (entry.certainty || certaintyFor(entry)) : null;
+const checked = entry?.verified || '';
+const when = /^\d{4}-\d{2}-\d{2}/.test(checked)
+  ? new Date(checked.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })
+  : checked;
 ---
 {level && !label && (
-  <p class="source-tier source-tier--badge"><CertaintyBadge level={level} checked={entry?.verified || ''} /></p>
+  <p class="source-tier source-tier--badge"><CertaintyBadge level={level} checked={checked} /></p>
 )}
 {label && (
   <p class="source-tier" data-source-tier={entry.sourceTier}>
-    <CertaintyBadge level={level} checked={entry?.verified || ''} /> <strong class="source-tier__label">{label}</strong>
+    <strong class="source-tier__label">{label}</strong>
+    {when && <> &middot; checked {when}</>}
     {news && (
       <span class="source-tier__more">
         Source: <a href={entry.src} target="_blank" rel="noopener noreferrer">{entry.srcLabel}</a>.
