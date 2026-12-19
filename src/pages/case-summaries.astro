@@ -21,6 +21,10 @@ const jsonld = pageSchema({
 });
 const pastJson = JSON.stringify(past).replace(/</g, '\\u003c');
 // Visible freshness line uses the same git last-modified date as JSON-LD.
+// Dec. 19, 2026 review: re-checked active cards against the live court calendar
+// and current reporting. Mangione’s Dec. 18 federal sentence and the Allen
+// appeal reversal still stand. The Gendron card now notes that testimony ended
+// Dec. 17 and closing arguments are set for Dec. 21. No verdict has been reported.
 const summariesUpdatedISO = gitLastmod('src/pages/case-summaries.astro');
 const summariesUpdatedText = summariesUpdatedISO ? formatCalendarDate(summariesUpdatedISO) : '';
 ---

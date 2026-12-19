@@ -1,8 +1,88 @@
 {
-  "updated": "2026-12-18",
-  "updatedText": "Dec. 18, 2026",
-  "windowText": "news from Dec. 8 to Dec. 18, 2026",
+  "updated": "2026-12-19",
+  "updatedText": "Dec. 19, 2026",
+  "windowText": "news from Dec. 8 to Dec. 19, 2026",
   "items": [
+    {
+      "id": "arona-tenerife-girl-found",
+      "kind": "A safe return",
+      "title": "A 13-year-old missing from Arona, Tenerife, was found in good condition",
+      "body": [
+        "The Guardia Civil said a 13-year-old girl who had been missing from Arona, Tenerife, since Dec. 12, 2026, was found in good condition on Dec. 19. The girl is not named here."
+      ],
+      "status": "found safe",
+      "sources": [
+        {
+          "label": "Europa Press, Dec. 19, 2026",
+          "url": "https://www.europapress.es/islas-canarias/noticia-localizada-buen-estado-menor-13-anos-desaparecida-12-diciembre-tenerife-20261219103338.html"
+        },
+        {
+          "label": "Canal 4 Tenerife, Dec. 19, 2026",
+          "url": "https://www.canal4tenerife.tv/final-feliz-en-arona-localizada-en-buen-estado-la-menor-de-13-anos-desaparecida/"
+        }
+      ]
+    },
+    {
+      "id": "squamish-missing-man-located",
+      "kind": "A safe return",
+      "title": "A 20-year-old man missing from Squamish was found safe",
+      "body": [
+        "Squamish RCMP said a 20-year-old man who was the subject of a missing-person appeal on Dec. 16, 2026, has been located and is safe. Police did not release his name."
+      ],
+      "status": "found safe",
+      "sources": [
+        {
+          "label": "Squamish RCMP, Dec. 19, 2026",
+          "url": "https://rcmp.ca/en/bc/squamish/news/2026/12/4359879"
+        }
+      ]
+    },
+    {
+      "id": "andrew-hayes",
+      "kind": "In court",
+      "title": "Andrew Hayes went free after a judge vacated his conviction",
+      "body": [
+        "Danny Harris was killed in Memphis in 2007. On Dec. 18, 2026, a Shelby County judge vacated Andrew Hayes’s conviction in that death and dismissed the charges. Hayes was released from jail the same day. He had spent nearly 20 years in prison. The Tennessee attorney general’s office said it would decide whether to appeal after reviewing the ruling."
+      ],
+      "status": "conviction vacated",
+      "sources": [
+        {
+          "label": "Action News 5, Dec. 18, 2026",
+          "url": "https://www.actionnews5.com/2026/12/19/andrew-hayes-freed-prison-after-judge-vacates-conviction/"
+        },
+        {
+          "label": "FOX13 Memphis, Dec. 18, 2026",
+          "url": "https://www.fox13memphis.com/news/andrew-hayes-to-be-freed-convictions-vacated-court-rules/article_cb97e141-a482-4dc4-a564-7397cdd9b1da.html"
+        },
+        {
+          "label": "WREG, Dec. 18, 2026",
+          "url": "https://wreg.com/news/local/man-da-says-was-wrongfully-convicted-due-back-in-court/"
+        }
+      ]
+    },
+    {
+      "id": "clara-marrone",
+      "kind": "A name given back",
+      "title": "Clara Marrone was named 52 years after she was found",
+      "body": [
+        "Clara Marrone was found dead in Altamonte Springs, Florida, in 1974. No one knew her name for more than 50 years. On Dec. 18, 2026, police announced that DNA tests had shown the remains were hers. Gerald Stano later confessed to killing her. He was convicted and executed in 1998."
+      ],
+      "status": "named",
+      "sources": [
+        {
+          "label": "Ramapo College, Dec. 18, 2026",
+          "url": "https://www.ramapo.edu/news/press-releases/after-51-years-ramapo-college-helps-identify-new-jersey-woman-found-slain-in-florida/"
+        },
+        {
+          "label": "WFTV, Dec. 18, 2026",
+          "url": "https://www.wftv.com/news/local/woman-found-dead-altamonte-springs-1974-identified-clara-marrone/3YJUVX7IYFB4VM4C4QNSNZ3AFU/"
+        },
+        {
+          "label": "ClickOrlando, Dec. 18, 2026",
+          "url": "https://www.clickorlando.com/news/local/2026/12/18/altamonte-springs-police-solve-1974-cold-case-with-dna-breakthrough/"
+        }
+      ]
+    },
     {
       "id": "jesse-holmes",
       "kind": "A safe return",

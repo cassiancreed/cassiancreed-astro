@@ -194,7 +194,7 @@ const CARDS = [
     bullets: [
       'Payton Gendron faces federal hate-crime charges in the May 14, 2022, shooting at a Tops supermarket in Buffalo.',
       'Ten people were killed. Prosecutors are seeking the death penalty.',
-      'He is presumed innocent of the federal charges. The trial is under way.',
+      'He is presumed innocent of the federal charges. Testimony ended Dec. 17. Closing arguments are set for Dec. 21, 2026.',
     ],
   },
   {

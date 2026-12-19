@@ -15,6 +15,9 @@ const jsonld = pageSchema({
   source: 'src/pages/free-updates.astro',
 });
 // Visible freshness line uses the same git last-modified date as JSON-LD.
+// Dec. 19, 2026 review: the Court Calendar Updates Beehiiv form still loads,
+// and the page copy still matches that form’s promise of a short email when a
+// court date, time, location, or phase changes.
 const updatesUpdatedISO = gitLastmod('src/pages/free-updates.astro');
 const updatesUpdatedText = updatesUpdatedISO ? formatCalendarDate(updatesUpdatedISO) : '';
 ---
