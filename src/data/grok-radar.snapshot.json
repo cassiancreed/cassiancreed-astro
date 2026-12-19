@@ -1,14 +1,15 @@
 {
-  "capturedAt": "2026-12-19T10:38:39Z",
+  "capturedAt": "2026-12-19T16:28:02Z",
   "sheetId": "1SvrivfHAm1RGYSWbFCmCZPazo7pUXlAsTkLSaZMmPyw",
   "gid": 221806935,
   "tab": "Grok Radar",
-  "note": "Newest Grok Radar batch on the sheet, re-read for the Dec. 19 2:33 a.m. PT failover, remains 2026-12-18 17:59 PT. The sheet listed 7 rows: Richard Glossip twice and Lindsay Clancy twice, with identical numbers, and no row for Rodrigo Duterte, Tomasz Kosowski, Naresh Bhatt, Jared Bridegan, Dwain Hall, Jonathan Rinderknecht, Luigi Mangione, or Richard Allen. This file keeps one row per case that was present. A case with no row gets no X vote. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable.",
+  "note": "Newest Grok Radar batch on the sheet, re-read for the Dec. 19 8:25 a.m. PT failover, is 2026-12-19 05:55 PT. The sheet listed 9 rows: Luigi Mangione twice, Richard Glossip twice, and Lindsay Clancy twice, with identical numbers, and no row for Bryan Kohberger, Rodrigo Duterte, Tomasz Kosowski, Naresh Bhatt, Jared Bridegan, Dwain Hall, or Jonathan Rinderknecht. This file keeps one row per case that was present. A case with no row gets no X vote. Allen, Mangione, and Smith are under the 10-post floor. The public CSV export redirects to a Google sign-in, so the site build uses this snapshot when that export is unavailable.",
   "rows": [
-    { "date": "2026-12-18 17:59 PT", "case": "The Richard Glossip case", "posts24h": 204, "avg7": 42.86, "pctRise": 376.0, "topPostId": "2133929168542847343", "topPostViews": 73844, "rank": 1 },
-    { "date": "2026-12-18 17:59 PT", "case": "Maggie and Paul Murdaugh: Alex Murdaugh's retrial", "posts24h": 26, "avg7": 14.57, "pctRise": 78.4, "topPostId": "2133940378109661571", "topPostViews": 10452, "rank": 3 },
-    { "date": "2026-12-18 17:59 PT", "case": "The Idaho student murders: the Bryan Kohberger case", "posts24h": 39, "avg7": 24, "pctRise": 62.5, "topPostId": "2133758528368341290", "topPostViews": 21785, "rank": 4 },
-    { "date": "2026-12-18 17:59 PT", "case": "The Susan Smith parole hearing", "posts24h": 2, "avg7": 1.71, "pctRise": 16.7, "topPostId": "2134055979121574259", "topPostViews": 13, "rank": 5 },
-    { "date": "2026-12-18 17:59 PT", "case": "The Lindsay Clancy case", "posts24h": 317, "avg7": 307.57, "pctRise": 3.1, "topPostId": "2133997484632592578", "topPostViews": 2482, "rank": 6 }
+    { "date": "2026-12-19 05:55 PT", "case": "The Delphi murders: the Richard Allen appeal", "posts24h": 6, "avg7": 1.14, "pctRise": 425.0, "topPostId": "2133963668606140846", "topPostViews": 15888, "rank": 1 },
+    { "date": "2026-12-19 05:55 PT", "case": "The Luigi Mangione federal sentencing", "posts24h": 8, "avg7": 1.57, "pctRise": 409.1, "topPostId": "2134053440653279485", "topPostViews": 9948, "rank": 2 },
+    { "date": "2026-12-19 05:55 PT", "case": "The Richard Glossip case", "posts24h": 137, "avg7": 46.43, "pctRise": 195.1, "topPostId": "2134093901510107541", "topPostViews": 8038, "rank": 4 },
+    { "date": "2026-12-19 05:55 PT", "case": "The Susan Smith parole hearing", "posts24h": 4, "avg7": 2, "pctRise": 100.0, "topPostId": "2134102355087868333", "topPostViews": 27, "rank": 6 },
+    { "date": "2026-12-19 05:55 PT", "case": "Maggie and Paul Murdaugh: Alex Murdaugh's retrial", "posts24h": 26, "avg7": 15.86, "pctRise": 64.0, "topPostId": "2133940378109661571", "topPostViews": 11696, "rank": 7 },
+    { "date": "2026-12-19 05:55 PT", "case": "The Lindsay Clancy case", "posts24h": 308, "avg7": 301.86, "pctRise": 2.0, "topPostId": "2133997484632592578", "topPostViews": 5302, "rank": 8 }
   ]
 }
