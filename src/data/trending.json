@@ -155,7 +155,8 @@
       "courtId": "mangione-federal-sentencing",
       "linkLabel": "Court date",
       "certainty": "confirmed",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "trendKey": "mangione"
     },
     {
       "phase": "spike",
@@ -168,7 +169,8 @@
       "sourceUrl": "https://apnews.com/article/richard-allen-murder-conviction-overturned-delphi-indiana-963cc3506f848d0b76663183a4bc49ac",
       "sourceLabel": "Associated Press",
       "certainty": "confirmed",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "trendKey": "allen"
     }
   ]
 }
