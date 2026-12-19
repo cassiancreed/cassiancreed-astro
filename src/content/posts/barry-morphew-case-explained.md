@@ -1,21 +1,21 @@
 ---
-title: "The Barry Morphew Case: Nov. 3 Hearing and What Comes Next"
-seoTitle: "Barry Morphew Case: Nov. 3 Hearing, Charge, Trial Date"
-description: "Barry Morphew is charged in his wife Suzanne's death and is presumed innocent. A virtual status conference is set for Nov. 3, 2026. Charge, plea, trial date."
+title: "The Barry Morphew Case: March 2027 Motions Hearing and What Comes Next"
+seoTitle: "Barry Morphew Case: March 2027 Motions Hearing, Charge, Trial"
+description: "Barry Morphew is charged in his wife Suzanne's death and is presumed innocent. The court lists a motions hearing for March 10-11, 2027. Trial is targeted for July 2027."
 pubDate: 2026-11-01
-updatedDate: 2026-11-01
+updatedDate: 2026-12-19
 tag: "Explainers"
 featured: false
 victim: "Suzanne Morphew (49)"
 incidentDate: "May 10, 2020"
 location: "Chaffee County, Colorado"
 jurisdiction: "12th Judicial District, Alamosa County, Colorado"
-status: "Barry Morphew is charged with first-degree murder, has pleaded not guilty and is presumed innocent. Virtual status conference set for Nov. 3, 2026, 1:30 p.m. MT (12:30 p.m. PT). Jury trial reported for summer 2027."
+status: "Barry Morphew is charged with first-degree murder, has pleaded not guilty and is presumed innocent. The official court page lists a motions hearing for March 10-11, 2027, at 9:00 a.m. Trial is targeted for July 2027."
 ---
 
-*Status as of Nov. 1, 2026 (Pacific). Sources: Colorado Judicial Branch case page; Denver7, June 24 and July 6, 2026; The Gazette, Sept. 3, 2026; Denver Gazette, Sept. 8, 2026. Court dates can change. Check our [Court Calendar](/court-calendar/#morphew-status-conference) for the latest checked status.*
+*Status as of Dec. 19, 2026 (Pacific). Sources: Colorado Judicial Branch case page; Alamosa Citizen, July 6, 2026; Denver7, June 24 and July 6, 2026; The Gazette, Sept. 3, 2026; Denver Gazette, Sept. 8, 2026. Court dates can change. Check our [Court Calendar](/court-calendar/#morphew-status-conference) for the latest checked status.*
 
-Suzanne Morphew disappeared on Mother's Day, May 10, 2020. She was 49. Her remains were found in 2023. Her husband, Barry Morphew, is charged with first-degree murder in her death. He has pleaded not guilty. He is presumed innocent. A court check-in, called a status conference, is set for Tuesday, Nov. 3, 2026.
+Suzanne Morphew disappeared on Mother's Day, May 10, 2020. She was 49. Her remains were found in 2023. Her husband, Barry Morphew, is charged with first-degree murder in her death. He has pleaded not guilty. He is presumed innocent. The court's case page lists a motions hearing for March 10-11, 2027, at 9:00 a.m. Mountain Time, in person.
 
 ## Suzanne comes first
 
@@ -29,25 +29,23 @@ We keep this page to what court and news sources confirm. Her family and friends
 
 ## Where the case stands today
 
-| Item | Status as of Nov. 1, 2026 |
+| Item | Status as of Dec. 19, 2026 |
 |---|---|
 | Charge | First-degree murder. A grand jury indicted him in June 2025. This is an accusation, not a finding ([Colorado Judicial Branch](https://www.coloradojudicial.gov/node/13869); [KOAA, Jan. 12, 2026](https://www.koaa.com/news/crime/barry-morphew-pleads-not-guilty-in-the-murder-of-suzanne-morphew-tentative-trial-date-set)). |
 | Plea | Not guilty, entered Jan. 12, 2026 ([KOAA, Jan. 12, 2026](https://www.koaa.com/news/crime/barry-morphew-pleads-not-guilty-in-the-murder-of-suzanne-morphew-tentative-trial-date-set)). |
 | Legal status | Presumed innocent unless and until a court finds him guilty. No court has done that. |
 | Court | 12th Judicial District, Alamosa County, Colorado. Judge Amanda Hopkins. Case No. 25CR128 ([Denver7, July 6, 2026](https://www.denver7.com/news/local-news/barry-morphew-trial-pushed-to-next-summer-7-years-after-suzanne-morphew-went-missing); [Colorado Judicial Branch](https://www.coloradojudicial.gov/node/13869)). |
-| Next hearing | Status conference. Tuesday, Nov. 3, 2026, 1:30 p.m. Mountain Time (12:30 p.m. Pacific). Virtual ([Colorado Judicial Branch](https://www.coloradojudicial.gov/node/13869)). |
-| Trial | Jury trial reported for next summer (2027) in Alamosa. It is expected to last about six weeks ([Denver7, July 6, 2026](https://www.denver7.com/news/local-news/barry-morphew-trial-pushed-to-next-summer-7-years-after-suzanne-morphew-went-missing)). |
+| Next hearing | Motions hearing. March 10-11, 2027, 9:00 a.m. Mountain Time. In person ([Colorado Judicial Branch](https://www.coloradojudicial.gov/node/13869)). |
+| Trial | Targeted for July 2027 in Alamosa. Alamosa Citizen reported a July 19 start and about six weeks ([Alamosa Citizen, July 6, 2026](https://www.alamosacitizen.com/barry-morphew-trial-set-for-july-2027/)). |
 | Bond | $10 million, cash only, set Sept. 8, 2026 ([Denver Gazette, Sept. 8, 2026](https://www.denvergazette.com/2026/09/08/judge-ups-barry-morphews-bond-to-10-million/)). |
 
-## The Nov. 3 hearing, in plain words
+## The March 10-11 hearing, in plain words
 
-The court's own case page lists a status conference for **Tuesday, Nov. 3, 2026, at 1:30 p.m. Mountain Time (12:30 p.m. Pacific)**. It says the hearing is by virtual appearance ([Colorado Judicial Branch](https://www.coloradojudicial.gov/node/13869)). The Denver Gazette also reported a Nov. 3 status hearing ([Denver Gazette, Sept. 8, 2026](https://www.denvergazette.com/2026/09/08/judge-ups-barry-morphews-bond-to-10-million/)).
+The court's own case page lists a **motions hearing for March 10-11, 2027, at 9:00 a.m., in person** ([Colorado Judicial Branch](https://www.coloradojudicial.gov/node/13869)). A Nov. 13, 2026 court order set that two-day hearing and said counsel and Morphew are to appear in person both days.
 
-A status conference is a check-in. The judge and the lawyers talk about the schedule and open issues. It is not a trial. No verdict can come from it.
+A motions hearing is when the judge hears arguments on written requests, such as requests to exclude evidence. It is not a trial. No verdict can come from it.
 
-The court page does not say what will be discussed. We will not guess.
-
-Earlier reports listed a Sept. 17 status date ([Denver7, July 6, 2026](https://www.denver7.com/news/local-news/barry-morphew-trial-pushed-to-next-summer-7-years-after-suzanne-morphew-went-missing); [The Gazette, Sept. 3, 2026](https://gazette.com/2026/09/03/judge-orders-home-confinement-for-barry-morphew/)). The court's current page lists Nov. 3.
+A status conference previously listed for Nov. 3, 2026, has passed. The court's current page lists the March motions hearing.
 
 The court page also says you cannot join the court's Webex room without permission from the court.
 
@@ -60,7 +58,8 @@ The court page also says you cannot join the court's Webex room without permissi
 - **Jan. 12, 2026:** Barry Morphew pleads not guilty ([KOAA, Jan. 12, 2026](https://www.koaa.com/news/crime/barry-morphew-pleads-not-guilty-in-the-murder-of-suzanne-morphew-tentative-trial-date-set)).
 - **June 2026:** Judge Hopkins delays a trial that had been set for October. Defense lawyers cited "the mountain of discovery" ([Denver7, June 24, 2026](https://www.denver7.com/news/investigations/barry-morphew-murder-trial-delayed-until-2027); [Denver7, July 6, 2026](https://www.denver7.com/news/local-news/barry-morphew-trial-pushed-to-next-summer-7-years-after-suzanne-morphew-went-missing)).
 - **Sept. 8, 2026:** The judge raises his bond to $10 million, cash only ([Denver Gazette, Sept. 8, 2026](https://www.denvergazette.com/2026/09/08/judge-ups-barry-morphews-bond-to-10-million/)).
-- **Nov. 3, 2026:** Status conference.
+- **Nov. 3, 2026:** Status conference previously listed; that date has passed.
+- **March 10-11, 2027:** Motions hearing, 9:00 a.m. Mountain Time, in person.
 
 ## The bond change in September
 
@@ -74,11 +73,11 @@ We did not find a report that says whether the new bond has been posted. A bond 
 
 ### When is Barry Morphew's next court date?
 
-Tuesday, Nov. 3, 2026, at 1:30 p.m. Mountain Time (12:30 p.m. Pacific). It is a status conference by virtual appearance in Alamosa County, Colorado, per the court's case page. Dates can change, so check the [Colorado Judicial Branch case page](https://www.coloradojudicial.gov/node/13869) and our [Court Calendar](/court-calendar/#morphew-status-conference).
+March 10-11, 2027, at 9:00 a.m. Mountain Time. It is a two-day motions hearing in person in Alamosa County, Colorado, per the court's case page. Dates can change, so check the [Colorado Judicial Branch case page](https://www.coloradojudicial.gov/node/13869) and our [Court Calendar](/court-calendar/#morphew-status-conference).
 
-### What is a status conference?
+### What is a motions hearing?
 
-It is a check-in hearing. The judge and the lawyers go over the schedule and open issues. It is not a trial. Nov. 3 cannot end with a verdict.
+It is a hearing on written requests, such as requests to exclude evidence. The judge and the lawyers argue those requests. It is not a trial. March 10-11 cannot end with a verdict.
 
 ### What is Barry Morphew charged with?
 
@@ -90,15 +89,15 @@ No. No court has found him guilty. The charge is an accusation. He is presumed i
 
 ### When is the Barry Morphew trial?
 
-Denver7 reported on July 6, 2026 that a jury trial is set for next summer in Alamosa; its June 24 report says the trial was delayed until 2027. It is expected to last about six weeks. The Gazette reported a July 19 start date ([The Gazette, Sept. 3, 2026](https://gazette.com/2026/09/03/judge-orders-home-confinement-for-barry-morphew/)). The court's case-page header does not list a trial date, so treat the date as reported, not confirmed.
+Trial is targeted for July 2027. Alamosa Citizen reported on July 6, 2026 that the trial will begin July 19, 2027, and last about six weeks ([Alamosa Citizen](https://www.alamosacitizen.com/barry-morphew-trial-set-for-july-2027/)). Denver7 also reported a summer 2027 trial. The court's current case-page header lists the March 10-11, 2027 motions hearing.
 
 ### Why was the first case against Barry Morphew dismissed?
 
 It was dismissed in April 2022, before trial. The Gazette reported it was because no body had been found at that time ([The Gazette, Sept. 3, 2026](https://gazette.com/2026/09/03/judge-orders-home-confinement-for-barry-morphew/)). Suzanne's remains were found in September 2023. The current case began with a June 2025 grand jury indictment.
 
-### Can I watch the Nov. 3 hearing?
+### Can I watch the March hearing?
 
-The court's case page says you cannot join the court's Webex room without prior permission from the court. We do not have more detail than that.
+The March 10-11, 2027 motions hearing is listed as in person. The court's case page says you cannot join the court's Webex room without prior permission from the court. We do not have more detail than that.
 
 Cover this case? Our [court case kits for creators](/creators/).
 
@@ -110,7 +109,8 @@ Cover this case? Our [court case kits for creators](/creators/).
 
 ## Sources
 
-- Colorado Judicial Branch, "People of the State of Colorado v Barry Morphew" case page (Case No. 25CR128; Nov. 3 status conference; June 20, 2025 indictment), checked Nov. 1, 2026: https://www.coloradojudicial.gov/node/13869
+- Colorado Judicial Branch, "People of the State of Colorado v Barry Morphew" case page (Case No. 25CR128; Motions Hearing March 10-11, 2027 at 9:00 a.m.; June 20, 2025 indictment), checked Dec. 19, 2026: https://www.coloradojudicial.gov/node/13869
+- Alamosa Citizen, "Barry Morphew trial set for July 2027," July 6, 2026: https://www.alamosacitizen.com/barry-morphew-trial-set-for-july-2027/
 - KOAA, "Barry Morphew pleads not guilty in the murder of Suzanne Morphew," January 12, 2026: https://www.koaa.com/news/crime/barry-morphew-pleads-not-guilty-in-the-murder-of-suzanne-morphew-tentative-trial-date-set
 - Denver7, "Barry Morphew murder trial delayed until 2027," June 24, 2026: https://www.denver7.com/news/investigations/barry-morphew-murder-trial-delayed-until-2027
 - Denver7, "Barry Morphew trial pushed to next summer, 7 years after Suzanne Morphew went missing," July 6, 2026: https://www.denver7.com/news/local-news/barry-morphew-trial-pushed-to-next-summer-7-years-after-suzanne-morphew-went-missing

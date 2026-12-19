@@ -1,26 +1,27 @@
 ---
-title: "When Is Tyler Robinson's Trial? No Date Yet in the Charlie Kirk Case"
-seoTitle: "Tyler Robinson Trial Date: Charlie Kirk Case Update"
-description: "No trial date is set for Tyler Robinson, charged in Charlie Kirk's death. The judge set Nov. 9 to rule. The date plans, charges and what comes next."
+title: "When Is Tyler Robinson's Trial? Jury Selection Set for June 21, 2028"
+seoTitle: "Tyler Robinson Trial Date: Jury Selection June 21, 2028"
+description: "On Nov. 9, 2026, the judge set jury selection for June 21, 2028 in the Charlie Kirk case. Tyler Robinson has pleaded not guilty and is presumed innocent."
 pubDate: 2026-10-24
+updatedDate: 2026-12-19
 tag: "Explainers"
 featured: false
 victim: "Charlie Kirk"
 incidentDate: "September 10, 2025"
 location: "Utah Valley University, Utah County, Utah"
 jurisdiction: "Utah Fourth District Court, Provo, Utah County, Utah"
-status: "Tyler Robinson is charged with aggravated murder and six other counts. He pleaded not guilty and is presumed innocent. No trial date is set. The judge set Nov. 9, 2026 to rule on a trial schedule."
+status: "Tyler Robinson is charged with aggravated murder and six other counts. He pleaded not guilty and is presumed innocent. On Nov. 9, 2026, the judge set jury selection for June 21, 2028."
 cover: "/case-art/tyler-robinson-case-explainer.png"
-coverAlt: "Dark title card with the words: Case explainer, Neural Edge Publishing. The Tyler Robinson Case: No Trial Date Yet. cassiancreed.com."
+coverAlt: "Dark title card for the Tyler Robinson case explainer. Jury selection is set for June 21, 2028. cassiancreed.com."
 listen:
   spotifyEpisode: "5PBRxM5Cj9KtBwMby8U8gC"
   title: "Tyler Robinson Preliminary Hearing Explained: What Happens Next?"
   note: "Free. Our earlier episode on this case, from July 30, 2026."
 ---
 
-*Status as of Oct. 24, 2026, 12:00 PM PT. Court dates can change. Check our [Court Calendar](https://cassiancreed.com/court-calendar/) and its "last updated" date.*
+*Status as of Dec. 19, 2026. Court dates can change. Check our [Court Calendar](https://cassiancreed.com/court-calendar/#robinson-jury-selection-2028-06-21) and its "last updated" date.*
 
-There is no trial date yet in the Charlie Kirk case. Tyler Robinson is charged in Kirk's shooting death. At a hearing on Oct. 23, 2026, the judge heard three very different plans. He did not pick one. He set Monday, Nov. 9, 2026, to rule on a trial schedule. [[1]](#src-1)[[2]](#src-2)
+Jury selection in the Charlie Kirk case is set to begin June 21, 2028. Tyler Robinson is charged in Kirk's shooting death. On Nov. 9, 2026, Judge Tony Graf set that date and reserved 105 court days for the trial, NBC News, ABC News, the Salt Lake Tribune and CBS News reported. [[10]](#src-10)[[11]](#src-11)[[12]](#src-12)[[13]](#src-13)
 
 Robinson, 23, has pleaded not guilty. He is presumed innocent. [[4]](#src-4)
 
@@ -32,19 +33,21 @@ Some reports call him the founder of Turning Point USA. Others say co-founder. W
 
 ## Has a trial date been set?
 
-No. Judge Tony Graf heard arguments on Oct. 23 but did not set a date. [[1]](#src-1)[[2]](#src-2) He said: "I am not going to run back into my office and type quickly and kick something out." [[1]](#src-1)
+Yes. On Nov. 9, 2026, Judge Tony Graf set jury selection to begin June 21, 2028. [[10]](#src-10)[[11]](#src-11)[[12]](#src-12) He reserved 105 court days for the trial. A trial date is a schedule, not a finding about the charges.
 
-He set Nov. 9, 2026, to rule on a trial schedule. FOX 13 reports the lawyers return to court that day at 1 p.m. Mountain time. Only one outlet has reported that time, so treat it as tentative. A trial date may not be set that day. [[2]](#src-2)
+At an earlier hearing on Oct. 23, 2026, the judge heard three different plans and did not pick one that day. [[1]](#src-1)[[2]](#src-2)
 
-## When could the trial start?
+## When will the trial start?
 
-Three sides gave three plans. None of them is a set date. [[1]](#src-1)[[2]](#src-2)[[3]](#src-3)
+Jury selection is set for Wednesday, June 21, 2028, in Provo. The judge said the schedule can still change. Before that ruling, the sides had asked for different start dates:
 
 | Who asked | What they asked for |
 |---|---|
 | Prosecutors | Start Jan. 31, 2028. The trial would last about 17 weeks. They said they could be ready by Oct. 4, 2027. |
 | The defense | The third quarter of 2029. The trial would last six to seven months. |
 | Erika Kirk's lawyer | October 2027. |
+
+The June 21, 2028 date is the court's schedule. The earlier requests are not.
 
 ## Why does the defense want 2029?
 
@@ -90,15 +93,13 @@ The judge allowed cameras at the preliminary hearing in July 2026. [[9]](#src-9)
 
 ## What happens next?
 
-- **Nov. 9, 2026:** the judge plans to rule on a trial schedule. The 1 p.m. time is tentative. A trial date may not be set that day. [[1]](#src-1)[[2]](#src-2)
-- Whether the judge will rule before Nov. 9 is not known.
-- After a schedule is set, more pretrial steps are likely, such as jury selection and the venue question. (Theory: this is our reading of the defense's stated plans, not a court order.)
+- **June 21, 2028:** jury selection is set to begin. The judge reserved 105 court days. [[10]](#src-10)[[11]](#src-11)
+- Monthly pretrial conferences are expected before trial, NBC reported. [[10]](#src-10)
+- The defense has said it may study whether the trial should move to another county. No request to move the trial has been filed, as far as public reports show.
 
 ## What is still not known?
 
-- The trial date.
-- The confirmed time on Nov. 9.
-- The state case number. We have not checked it against a court record.
+- Whether the June 21, 2028 date will hold.
 - The felony label on the aggravated murder count.
 - Whether cameras will be allowed at trial.
 - What the defense will argue at trial.
@@ -125,7 +126,7 @@ No. There has been no trial and no verdict.
 
 ## Keep track of this case
 
-Court dates move. See the Nov. 9 date and its sources on our [Court Calendar](https://cassiancreed.com/court-calendar/), and check its "last updated" date.
+Court dates move. See the June 21, 2028 jury-selection date and its sources on our [Court Calendar](https://cassiancreed.com/court-calendar/#robinson-jury-selection-2028-06-21), and check its "last updated" date.
 
 **Get free case alerts:** sign up at [cassiancreed.beehiiv.com](https://cassiancreed.beehiiv.com).
 
@@ -142,3 +143,7 @@ Court dates move. See the Nov. 9 date and its sources on our [Court Calendar](ht
 7. <span id="src-7"></span>[NewsNation, Oct. 23, 2026 — Erika Kirk's lawyer on trial timing](https://www.newsnationnow.com/crime/charlie-kirks-tyler-robinson-trial-date-erika/)
 8. <span id="src-8"></span>[ABC13, Sept. 11, 2025 — Charlie Kirk's family](https://abc13.com/post/charlie-kirk-leaves-behind-wife-2-kids-what-know/17792609/)
 9. <span id="src-9"></span>[Deseret News, July 1, 2026 — cameras allowed at the preliminary hearing](https://www.deseret.com/utah/2026/07/01/judge-allows-cameras-for-robinson-prelim-as-his-attorneys-appeal-ruling-on-hearsay-evidence/)
+10. <span id="src-10"></span>[NBC News, Nov. 9, 2026 — jury selection set for June 21, 2028](https://www.nbcnews.com/news/us-news/tyler-robinson-trial-date-accused-charlie-kirk-assassin-stand-trial-su-rcna608314)
+11. <span id="src-11"></span>[ABC News, Nov. 9, 2026 — trial set to begin in mid-2028](https://abcnews.com/US/judge-expected-set-trial-date-man-accused-murdering/story?id=137916405)
+12. <span id="src-12"></span>[The Salt Lake Tribune, Nov. 9, 2026 — judge sets June 2028 trial](https://www.sltrib.com/news/2026/11/09/judge-sets-june-2028-trial-man/)
+13. <span id="src-13"></span>[CBS News, Nov. 9, 2026 — trial set to begin June 21, 2028](https://www.cbsnews.com/news/charlie-kirk-tyler-robinson-murder-trial-date/)

@@ -67,7 +67,7 @@ const CARDS = [
     bullets: [
       'Lindsay Clancy is charged with murder in the deaths of her three children. She has pleaded not guilty and is presumed innocent.',
       'Her first trial ended in a mistrial in September 2026. A mistrial is not a verdict.',
-      'The state high court is set to hear her request to dismiss the charges on Jan. 8, 2027. A retrial is still set for March 29, 2027.',
+      'Prosecutors filed their state-high-court brief ahead of Jan. 8, 2027 arguments. A retrial is still set for March 29, 2027.',
     ],
     freeHref: '/post/lindsay-clancy-trial/',
     paid: PAID.clancy,
@@ -139,11 +139,20 @@ const CARDS = [
     bullets: [
       'Tyler Robinson is charged with aggravated murder and six other counts in the Charlie Kirk case.',
       'He has pleaded not guilty and is presumed innocent. Prosecutors are seeking the death penalty.',
-      'The trial is set to start June 21, 2028. The judge said the schedule could change.',
+      'Jury selection is set to begin June 21, 2028. The judge said the schedule could change.',
     ],
     freeHref: '/post/tyler-robinson-trial-date-charlie-kirk-case/',
     paid: PAID.robinson,
     paidContent: 'case_summaries_robinson',
+  },
+  {
+    match: (name) => /morphew/i.test(name),
+    bullets: [
+      'Suzanne Morphew disappeared on Mother’s Day 2020. Her remains were found in 2023.',
+      'Barry Morphew is charged with first-degree murder, has pleaded not guilty and is presumed innocent.',
+      'The court lists a motions hearing for March 10-11, 2027. Trial is targeted for July 2027.',
+    ],
+    freeHref: '/post/barry-morphew-case-explained/',
   },
   {
     match: (name) => /kearney|turtleboy/i.test(name),
