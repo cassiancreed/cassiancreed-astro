@@ -284,7 +284,7 @@ test('a signed-out radar CSV falls back to the snapshot and does not throw', asy
   });
   assert.equal(denied.source, 'snapshot');
   assert.equal(denied.available, true);
-  assert.equal(denied.batch, '2026-12-18 17:59 PT');
+  assert.equal(denied.batch, '2026-12-19 05:55 PT');
   const live = await loadGrokRadar({
     snapshot,
     fetchImpl: async () => ({
@@ -300,7 +300,7 @@ test('a signed-out radar CSV falls back to the snapshot and does not throw', asy
   });
   assert.equal(down.source, 'unavailable');
   assert.equal(down.available, false);
-  assert.equal(radarRowsFromSnapshot(snapshot).length, 5);
+  assert.equal(radarRowsFromSnapshot(snapshot).length, 6);
 });
 
 test('GDELT raw timeline sums article counts and ignores the norm field', () => {
@@ -430,19 +430,20 @@ test('repeated GDELT timeouts stop further GDELT calls and keep the RSS backup',
 
 test('newest Meta batch stays Unverified and does not count as a rise', async () => {
   const metaSnapshot = read('meta-radar.snapshot.json');
-  assert.equal(metaRowsFromSnapshot(metaSnapshot).length, 11);
+  assert.equal(metaRowsFromSnapshot(metaSnapshot).length, 13);
   const denied = await loadMetaRadar({
     metaSnapshot,
     fetchImpl: async () => ({ ok: false, status: 302, text: async () => '<html>Sign in</html>' }),
   });
   assert.equal(denied.source, 'snapshot');
-  assert.equal(denied.batch, '2026-12-18 04:00 PT');
+  assert.equal(denied.batch, '2026-12-19 04:00 PT');
   const byTitle = {};
   for (const row of denied.rows) byTitle[normCaseName(row.case)] = row;
   const duterte = rowForTitle(byTitle, 'The Rodrigo Duterte ICC case');
   assert.equal(duterte.posts24h, 'Unverified');
   assert.equal(duterte.pctRise, 'Unverified');
-  assert.equal(metaSignal(duterte).capped, true);
+  assert.equal(metaSignal(duterte).capped, false);
+  assert.equal(metaSignal(rowForTitle(byTitle, 'The Lindsay Clancy case')).capped, true);
   assert.equal(metaSignal(duterte).metFloor, false);
   assert.equal(metaSignal(duterte).pctRiseAvailable, false);
   assert.equal(metaSignal(duterte).rising, false);
@@ -485,11 +486,11 @@ test('top cases are the five biggest followings by Grok Radar 7-day average, and
   assert.deepEqual(top.map((c) => c.title), [
     'The Lindsay Clancy case',
     'The Richard Glossip case',
-    'The Idaho student murders: the Bryan Kohberger case',
     "Maggie and Paul Murdaugh: Alex Murdaugh's retrial",
     'The Susan Smith parole hearing',
+    'The Luigi Mangione federal sentencing',
   ]);
-  assert.deepEqual(top.map((c) => c.followingAvg7), [307.57, 42.86, 24, 14.57, 1.71]);
+  assert.deepEqual(top.map((c) => c.followingAvg7), [301.86, 46.43, 15.86, 2, 1.57]);
   assert.deepEqual(top.map((c) => c.rank), [1, 2, 3, 4, 5]);
   const tied = rankByFollowing(
     [{ title: 'Low' }, { title: 'Tied B' }, { title: 'High' }, { title: 'Tied A' }, { title: 'Missing' }, { title: 'Mid' }],
@@ -584,14 +585,14 @@ test('live medals stay the top 3 by 7-day average, and rising is a separate 2-of
 
   const smith = snapshot.rows.find((r) => r.case === 'The Susan Smith parole hearing');
   assert.equal(grokSignal(smith).rising, false);
-  assert.equal(smith.posts24h, 2);
+  assert.equal(smith.posts24h, 4);
   const murdaugh = snapshot.rows.find((r) => r.case.startsWith('Maggie and Paul Murdaugh'));
   assert.equal(grokSignal(murdaugh).metFloor, true);
   assert.equal(grokSignal(murdaugh).rising, true);
   assert.equal(murdaugh.posts24h, 26);
   const glossip = snapshot.rows.find((r) => r.case === 'The Richard Glossip case');
   assert.equal(grokSignal(glossip).rising, true);
-  assert.equal(glossip.posts24h, 204);
+  assert.equal(glossip.posts24h, 137);
   const metaMurdaugh = rowForTitle(metaByTitle, "Maggie and Paul Murdaugh: Alex Murdaugh's retrial");
   assert.equal(metaMurdaugh.posts24h, 'Unverified');
   assert.equal(metaSignal(metaMurdaugh).rising, false);
@@ -1247,8 +1248,8 @@ test('fastest rising excludes a negative headline and a Past the peak badge', ()
     'The Luigi Mangione federal sentencing',
     'The Lindsay Clancy case',
     'The Richard Glossip case',
-    'The Susan Smith parole hearing',
     'The Delphi murders: the Richard Allen appeal',
+    'The Susan Smith parole hearing',
   ]);
   const extra = [
     { trendKey: 'neghead', title: 'Negative headline gainer', phase: 'buildup', status: 'STILL BUILDING', avg7: 11, scale: 'solo', rank: 20, _i: 20, checked: '2026-12-16' },
@@ -1282,10 +1283,10 @@ test('fastest rising excludes a negative headline and a Past the peak badge', ()
   assert.ok(smith.speed > 0);
   assert.equal(smith.phaseLabel, 'Past the peak');
   const smithHeadline = headlineStatFor(smith, smith);
-  assert.equal(smithHeadline.n, 40);
-  assert.equal(smithHeadline.text, '+40.0%');
-  assert.match(smithHeadline.label, /Google Trends/);
-  assert.equal(smith.grokRadar.posts24h, 2);
+  assert.equal(smithHeadline.n, 100);
+  assert.equal(smithHeadline.text, '+100.0%');
+  assert.match(smithHeadline.label, /X posts/);
+  assert.equal(smith.grokRadar.posts24h, 4);
   assert.equal(isFastestRisingGainer(smith), false);
 
   const negativeOnly = board.rising.find((row) => row.title === 'Negative headline gainer');
