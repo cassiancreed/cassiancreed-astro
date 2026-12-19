@@ -398,7 +398,6 @@ export const CALENDAR_EXPLAINER_CASES = [
     "entryIds": [
       "mangione-state-double-jeopardy-hearing",
       "mangione-state-prosecution-answer-oct9",
-      "mangione-state-defense-reply-oct30",
       "mangione-federal-sentencing"
     ],
     "free": [
